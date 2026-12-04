@@ -1,9 +1,7 @@
 export const SURVIVOR_ASSETS = {
   favicon: "/images/survi.png",
   headerLogo: "/images/com-video-to-gif-unscreen.gif",
-  heroBackground: "https://survivor.ws/images/backgroud-with-golden-particle-dust.jpg",
   bannerLogo: "/images/banner-logo.gif",
-  heroSideCrest: "/images/newimg.png",
   ornamentCrest: "/images/survi.png",
   welcomeMain: "/images/imgmain.jpg",
   welcomeRight: "/images/img_nsa.png",
