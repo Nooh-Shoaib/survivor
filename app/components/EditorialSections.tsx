@@ -8,7 +8,6 @@ import {
   NARRATIVE_PARAGRAPHS,
   POSSIBILITARIAN_LINES,
   SURVIVOR_ASSETS,
-  WELCOME_LINES,
 } from "../data/survivorContent";
 import {
   GoldDivider,
@@ -119,28 +118,6 @@ export function EditorialSections() {
                 className="w-28 h-28 object-contain drop-shadow-[0_0_16px_rgba(212,175,55,0.45)]"
               />
             </div>
-
-            {/* Welcome Editorial Copy Card */}
-            <LuxuryReveal direction="up" delay={0.15} className="mt-10 w-full max-w-4xl">
-              <div className="luxury-glass rounded-3xl p-7 sm:p-10 text-center space-y-3.5">
-                {WELCOME_LINES.map((line, idx) => (
-                  <motion.p
-                    key={idx}
-                    initial={{ opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: idx * 0.08, duration: 0.6 }}
-                    className={`font-[family-name:var(--font-lora)] text-base sm:text-xl leading-relaxed ${
-                      idx === 2
-                        ? "font-[family-name:var(--font-cinzel)] font-bold tracking-[0.16em] text-[#fceaa6] py-1"
-                        : "text-[#ebe3d0]"
-                    }`}
-                  >
-                    {line}
-                  </motion.p>
-                ))}
-              </div>
-            </LuxuryReveal>
 
             {/* Dual Luxury Gallery Row (survivor1.jpg & asdjkadl.jpg) */}
             <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 w-full max-w-4xl items-center">

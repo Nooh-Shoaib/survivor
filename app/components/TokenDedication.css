@@ -1,0 +1,393 @@
+.dedication-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 5vw, 5rem);
+  background:
+    radial-gradient(ellipse at 78% 41%, #13223b 0%, #0c1223 27%, transparent 57%),
+    linear-gradient(180deg, #080810, #090912 70%, #050507);
+  color: #f7efe2;
+}
+
+.dedication-section::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c79548 37%, #ffebbb 50%, #c79548 63%, transparent);
+  box-shadow: 0 0 2rem #e5a85470;
+  content: "";
+}
+
+.dedication-inner {
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.dedication-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(1.5rem, 4vw, 4.5rem);
+}
+
+.dedication-copy {
+  position: relative;
+  z-index: 1;
+  padding-block: 1rem;
+}
+
+.dedication-title {
+  font-family: var(--font-cinzel), Georgia, serif;
+  font-size: clamp(2.4rem, 6vw, 5.8rem);
+  font-weight: 600;
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+}
+
+.dedication-kicker {
+  display: block;
+  margin-block-end: 1.6rem;
+  color: #e8c990;
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: clamp(0.65rem, 1.13vw, 0.86rem);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.24em;
+}
+
+.dedication-title-line {
+  display: block;
+}
+
+.dedication-gold {
+  padding-block-end: 0.1em;
+  background: linear-gradient(110deg, #bc894a 6%, #fae5b0 35%, #e5ab61 58%, #fff0c8 78%, #bc894a 97%) 32% center / 180% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+.dedication-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: min(12rem, 50%);
+  margin-block: clamp(1.15rem, 2.5vw, 2rem);
+  transform-origin: left;
+}
+
+.dedication-rule::before {
+  width: 0.38rem;
+  aspect-ratio: 1;
+  flex: none;
+  rotate: 45deg;
+  background: #f2ce8f;
+  box-shadow: 0 0 0.8rem #e5ae7190;
+  content: "";
+}
+
+.dedication-rule::after {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, #dcb374, transparent);
+  content: "";
+}
+
+.dedication-description {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 35rem;
+  color: #e1d7ca;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1rem, 1.55vw, 1.24rem);
+  line-height: 1.7;
+}
+
+.dedication-description p:first-child {
+  color: #fff1d8;
+}
+
+.dedication-artwork {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.dedication-halo {
+  position: absolute;
+  inset: 2% 2% auto;
+  aspect-ratio: 1;
+  overflow: clip;
+  border: 1px solid #d9ac633d;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 1deg, #edc68a45 0deg 0.35deg, transparent 0.35deg 5deg),
+    radial-gradient(circle, #263555 3%, #111b30 58%, #0b101b 70%);
+  box-shadow: 0 0 3rem #e3a04416, inset 0 0 2rem #d9a05218;
+}
+
+.dedication-halo::after {
+  position: absolute;
+  inset: 5%;
+  border: 1px solid #e6b46d47;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 43%, #354569, #101929 71%);
+  content: "";
+}
+
+.dedication-orbit,
+.dedication-orbit-inner {
+  position: absolute;
+  z-index: 1;
+  inset: -1px;
+  border: 1px solid transparent;
+  border-top-color: #ffd392;
+  border-bottom-color: #c6864f91;
+  border-radius: 50%;
+  rotate: -27deg;
+}
+
+.dedication-orbit-inner {
+  inset: 10%;
+  border-color: #ddaf6430;
+  border-inline-color: #edc384af;
+  rotate: 34deg;
+}
+
+.dedication-portrait {
+  position: absolute;
+  z-index: 2;
+  inset: 1% -1% 0;
+  display: grid;
+  place-items: end center;
+  mask-image: linear-gradient(#000 78%, transparent 98%);
+}
+
+.dedication-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1.25rem 1rem #03050bd0);
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dedication-spark,
+.dedication-small-spark {
+  position: absolute;
+  z-index: 3;
+  top: 21%;
+  right: 8%;
+  width: clamp(1rem, 2.8vw, 2.35rem);
+  aspect-ratio: 1;
+  background: #ffe4ac;
+  clip-path: polygon(50% 0, 59% 42%, 100% 50%, 59% 58%, 50% 100%, 41% 58%, 0 50%, 41% 42%);
+}
+
+.dedication-small-spark {
+  top: 69%;
+  right: auto;
+  left: 6%;
+  width: clamp(0.65rem, 1.6vw, 1.3rem);
+  background: #dcab70;
+}
+
+.dedication-principles {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.65fr);
+  align-items: stretch;
+  margin-block-start: clamp(2rem, 5vw, 4.2rem);
+  border-block: 1px solid #e3b77740;
+  background: linear-gradient(100deg, #ca8c3d15, #151b2a75 53%, #c38b4720);
+}
+
+.dedication-statement {
+  display: flex;
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  color: #ffdda4;
+  font-family: var(--font-cinzel), Georgia, serif;
+  font-size: clamp(1.18rem, 2.25vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.dedication-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dedication-points li {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding: clamp(1rem, 2.1vw, 1.65rem);
+  border-inline-start: 1px solid #d9a36538;
+  color: #f0e3d0;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(0.9rem, 1.25vw, 1.05rem);
+  line-height: 1.55;
+  transition: background-color 450ms ease;
+}
+
+.dedication-icon {
+  display: grid;
+  width: clamp(2.25rem, 3.25vw, 3rem);
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  border: 1px solid #e2b37170;
+  border-radius: 50%;
+  background: #c7904514;
+  color: #f2ca8c;
+  transition: box-shadow 450ms ease;
+}
+
+.dedication-icon svg {
+  width: 48%;
+  height: 48%;
+  stroke-width: 1.4;
+}
+
+@media (max-width: 760px) {
+  .dedication-section {
+    background:
+      radial-gradient(ellipse at 50% 55%, #172640, #0c1223 32%, transparent 65%),
+      linear-gradient(180deg, #080810, #050507);
+  }
+
+  .dedication-feature,
+  .dedication-principles {
+    grid-template-columns: 1fr;
+  }
+
+  .dedication-copy {
+    padding-block: 0;
+  }
+
+  .dedication-title {
+    font-size: clamp(2.6rem, 10vw, 4.5rem);
+  }
+
+  .dedication-artwork {
+    width: min(100%, 29rem);
+    margin: 1.65rem auto 0;
+  }
+
+  .dedication-points {
+    border-block-start: 1px solid #d9a36538;
+  }
+
+  .dedication-points li:first-child {
+    border-inline-start: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .dedication-points {
+    grid-template-columns: 1fr;
+  }
+
+  .dedication-points li + li {
+    border-block-start: 1px solid #d9a36538;
+    border-inline-start: 0;
+  }
+}
+
+@media (hover: hover) {
+  .dedication-points li:hover {
+    background-color: #e8ac5d12;
+  }
+
+  .dedication-points li:hover .dedication-icon {
+    box-shadow: 0 0 1.25rem #e8ac5d52;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .dedication-artwork:hover .dedication-image {
+      transform: translateY(-0.6rem) scale(1.035);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .dedication-title,
+    .dedication-description,
+    .dedication-portrait,
+    .dedication-principles {
+      animation: dedication-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 78%;
+    }
+
+    .dedication-description {
+      animation-range: entry 8% entry 95%;
+    }
+
+    .dedication-rule {
+      animation: dedication-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    .dedication-gold {
+      animation: dedication-glint linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 62%;
+    }
+
+    .dedication-orbit,
+    .dedication-orbit-inner {
+      animation: dedication-turn linear both;
+      animation-timeline: view();
+    }
+
+    .dedication-orbit-inner {
+      animation-direction: reverse;
+    }
+
+    .dedication-spark,
+    .dedication-small-spark {
+      animation: dedication-flicker linear both;
+      animation-timeline: view();
+    }
+
+    .dedication-small-spark {
+      animation-direction: reverse;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dedication-icon,
+  .dedication-points li {
+    transition: none;
+  }
+}
+
+@keyframes dedication-rise {
+  from { opacity: 0.18; transform: translateY(1.6rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dedication-draw {
+  from { opacity: 0.2; transform: scaleX(0.1); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes dedication-glint {
+  from { background-position-x: 100%; }
+  to { background-position-x: 0%; }
+}
+
+@keyframes dedication-turn {
+  from { transform: rotate(-40deg); }
+  to { transform: rotate(115deg); }
+}
+
+@keyframes dedication-flicker {
+  0%, 65%, 100% { opacity: 0.45; scale: 0.7; }
+  30%, 83% { opacity: 1; scale: 1.25; }
+}

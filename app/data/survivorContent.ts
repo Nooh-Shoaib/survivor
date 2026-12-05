@@ -62,7 +62,7 @@ export const NAV_LINKS = [
   { label: "Dextools", href: SURVIVOR_LINKS.dextools, external: true },
 ] as const;
 
-export const WELCOME_LINES = [
+export const TOKEN_DEDICATION_LINES = [
   "SURVIVOR is the first Token ever dedicated, in honor of women from all parts of the world.",
   "A Token with a strong foundation that is built on solid Tokenomics.",
   "SURVIVOR TOKEN REDEFINES STANDARDS.",
