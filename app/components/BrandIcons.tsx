@@ -27,3 +27,39 @@ export function YoutubeBrandIcon({
     </svg>
   );
 }
+
+export function EthereumDiamondIcon({
+  className = "w-7 h-7",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M16 2.5L7.5 16.3L16 21.3L24.5 16.3L16 2.5Z"
+        fill="currentColor"
+        fillOpacity="0.92"
+      />
+      <path
+        d="M16 2.5V21.3L24.5 16.3L16 2.5Z"
+        fill="currentColor"
+        fillOpacity="0.55"
+      />
+      <path
+        d="M16 23.1L7.5 18.1L16 29.5L24.5 18.1L16 23.1Z"
+        fill="currentColor"
+        fillOpacity="0.88"
+      />
+      <path
+        d="M16 23.1V29.5L24.5 18.1L16 23.1Z"
+        fill="currentColor"
+        fillOpacity="0.5"
+      />
+    </svg>
+  );
+}

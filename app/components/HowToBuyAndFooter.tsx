@@ -1,32 +1,100 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
+  ArrowLeftRight,
   ArrowUpRight,
+  Check,
+  Copy,
+  Flame,
+  LineChart,
   Mail,
   Send,
   ShieldAlert,
+  ShieldCheck,
   Wallet,
 } from "lucide-react";
-import { TwitterXIcon, YoutubeBrandIcon } from "./BrandIcons";
 import {
+  EthereumDiamondIcon,
+  TwitterXIcon,
+  YoutubeBrandIcon,
+} from "./BrandIcons";
+import {
+  CONTRACT_ADDRESS,
   DISCLAIMER_TEXT,
   HOW_TO_BUY_STEPS,
   SURVIVOR_ASSETS,
   SURVIVOR_LINKS,
 } from "../data/survivorContent";
 import { GoldDivider, LuxuryReveal } from "./MotionPrimitives";
+import "./HowToBuy.css";
+
+function renderStepIcon(step: string, icon: string | null, title: string) {
+  if (icon) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={icon}
+        alt={title}
+        className="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]"
+      />
+    );
+  }
+
+  if (step === "02") {
+    return <EthereumDiamondIcon className="w-7 h-7 sm:w-8 sm:h-8 text-[#fceaa6]" />;
+  }
+
+  return <ArrowLeftRight className="w-6 h-6 sm:w-7 sm:h-7 text-[#fceaa6]" />;
+}
 
 export function HowToBuyAndFooter() {
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(resetTimer.current), []);
+
+  async function copyAddress() {
+    let copied = false;
+
+    try {
+      await navigator.clipboard.writeText(CONTRACT_ADDRESS);
+      copied = true;
+    } catch {
+      const selection = document.createElement("textarea");
+      selection.value = CONTRACT_ADDRESS;
+      selection.style.cssText = "position:fixed;left:-9999px;top:0";
+      const previousFocus = document.activeElement;
+      document.body.appendChild(selection);
+      try {
+        selection.select();
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      } finally {
+        selection.remove();
+        if (previousFocus instanceof HTMLElement) previousFocus.focus();
+      }
+    }
+
+    setCopyStatus(copied ? "copied" : "failed");
+    clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setCopyStatus("idle"), 2500);
+  }
+
   return (
     <>
       {/* HOW TO BUY SURVIVOR SECTION */}
       <section
         id="how-to-buy"
-        className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#060508]"
+        aria-labelledby="how-to-buy-title"
+        className="htb-section"
       >
-        {/* Golden Texture Background (images/gold-2.jpeg) */}
-        <div aria-hidden="true" className="absolute inset-0 z-0">
+        <div aria-hidden="true" className="htb-rings" />
+
+        {/* Subtle restrained texture backdrop */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={SURVIVOR_ASSETS.howToBuyBackground}
@@ -34,124 +102,317 @@ export function HowToBuyAndFooter() {
             onError={(e) => {
               e.currentTarget.style.display = "none";
             }}
-            className="w-full h-full object-contain opacity-30"
+            className="w-full h-full object-cover opacity-[0.07] mix-blend-soft-light"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#060508] via-[#0a080c]/75 to-[#060508]" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
-          {/* Heading */}
-          <div className="mb-12 text-center lg:text-left">
-            <LuxuryReveal direction="right">
-              <p className="font-[family-name:var(--font-cinzel)] text-4xl sm:text-6xl font-extrabold tracking-[0.12em] uppercase gold-text-gradient">
-                SURVIVOR
-              </p>
-            </LuxuryReveal>
-            <LuxuryReveal direction="right" delay={0.1}>
-              <p className="mt-2 font-[family-name:var(--font-cinzel)] text-xl sm:text-3xl font-semibold tracking-[0.14em] uppercase text-[#f7f4ec]">
-                HOW TO BUY SURVIVOR
-              </p>
-            </LuxuryReveal>
-            <GoldDivider className="lg:mx-0 max-w-md mt-5" />
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+            {/* LEFT COLUMN: Editorial Masthead + Contract & Swap Concierge */}
+            <div className="lg:col-span-5 space-y-7">
+              <div>
+                <LuxuryReveal direction="down" duration={0.6}>
+                  <span className="htb-kicker">Acquisition Guide</span>
+                </LuxuryReveal>
 
-          <div className="">
-            {/* 4 Alternating Luxury Step Cards */}
-            <div className="space-y-5">
-              {HOW_TO_BUY_STEPS.map((item, idx) => {
-                const isGold = item.accent === "gold";
-                return (
-                  <motion.div
+                <LuxuryReveal direction="up" delay={0.08}>
+                  <h2
+                    id="how-to-buy-title"
+                    className="mt-4 font-[family-name:var(--font-cinzel)] text-4xl sm:text-5xl xl:text-[3.35rem] font-bold tracking-[0.04em] uppercase leading-[0.98] text-[#f7f4ec]"
+                  >
+                    HOW TO BUY
+                    <span className="htb-display-gold text-5xl sm:text-6xl xl:text-[4.25rem]">
+                      SURVIVOR
+                    </span>
+                  </h2>
+                </LuxuryReveal>
+
+                <GoldDivider className="mx-0 max-w-[14rem] my-5" />
+
+                <LuxuryReveal direction="up" delay={0.14}>
+                  <p className="font-[family-name:var(--font-lora)] text-base sm:text-[17px] leading-relaxed text-[#dfd5c3]">
+                    Join the SURVIVOR movement on Ethereum in four straightforward
+                    steps. Prepare your wallet, copy the verified contract below,
+                    and complete your swap on Uniswap.
+                  </p>
+                </LuxuryReveal>
+              </div>
+
+              {/* Verified Contract & Swap Specs Concierge Card */}
+              <LuxuryReveal direction="up" delay={0.2}>
+                <div className="htb-concierge-card p-6 sm:p-7">
+                  {/* Corner Gold Hairline Brackets */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 left-3 w-3.5 h-3.5 border-t border-l border-[#fceaa6]/50"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 right-3 w-3.5 h-3.5 border-t border-r border-[#fceaa6]/50"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-3 left-3 w-3.5 h-3.5 border-b border-l border-[#fceaa6]/50"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-3 right-3 w-3.5 h-3.5 border-b border-r border-[#fceaa6]/50"
+                  />
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                    <span className="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#f2ce98]">
+                      Verified Contract
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#fceaa6]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      Ethereum ERC-20
+                    </span>
+                  </div>
+
+                  {/* Contract Address Box + Copy Action */}
+                  <div className="rounded-xl border border-[#d4af37]/30 bg-[#060509]/90 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <code className="font-[family-name:var(--font-mono)] text-xs sm:text-[13px] text-[#fff4d4] break-all select-all leading-relaxed">
+                      {CONTRACT_ADDRESS}
+                    </code>
+                    <button
+                      type="button"
+                      onClick={copyAddress}
+                      aria-label="Copy SURVIVOR contract address"
+                      className={`shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-[11px] font-bold tracking-[0.16em] uppercase transition-all duration-300 cursor-pointer ${
+                        copyStatus === "copied"
+                          ? "bg-emerald-500/20 border border-emerald-400/60 text-emerald-200"
+                          : "bg-[#d4af37]/15 border border-[#d4af37]/45 text-[#fceaa6] hover:bg-[#d4af37] hover:text-[#08070a]"
+                      }`}
+                    >
+                      {copyStatus === "copied" ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <span
+                    role="status"
+                    className={
+                      copyStatus === "failed"
+                        ? "block mt-2 text-xs text-amber-200"
+                        : "sr-only"
+                    }
+                  >
+                    {copyStatus === "copied" && "SURVIVOR contract address copied."}
+                    {copyStatus === "failed" &&
+                      "Could not copy automatically. Select the contract address to copy manually."}
+                  </span>
+
+                  {/* Quick Swap Specs */}
+                  <div className="mt-4 grid grid-cols-3 gap-2.5">
+                    <div className="rounded-xl border border-[#d4af37]/20 bg-[#08070c]/80 px-3 py-2.5 text-center">
+                      <span className="block text-[10px] tracking-[0.18em] uppercase text-[#cfc6b2]/75">
+                        Network
+                      </span>
+                      <span className="mt-0.5 block font-[family-name:var(--font-cinzel)] text-xs sm:text-sm font-bold text-[#f7f4ec]">
+                        Ethereum
+                      </span>
+                    </div>
+                    <div className="rounded-xl border border-[#d4af37]/20 bg-[#08070c]/80 px-3 py-2.5 text-center">
+                      <span className="block text-[10px] tracking-[0.18em] uppercase text-[#cfc6b2]/75">
+                        True Burn
+                      </span>
+                      <span className="mt-0.5 block font-[family-name:var(--font-cinzel)] text-xs sm:text-sm font-bold text-[#fceaa6]">
+                        1% Tax
+                      </span>
+                    </div>
+                    <div className="rounded-xl border border-[#d4af37]/35 bg-[#d4af37]/10 px-3 py-2.5 text-center">
+                      <span className="block text-[10px] tracking-[0.18em] uppercase text-[#f2ce98]">
+                        Slippage
+                      </span>
+                      <span className="mt-0.5 block font-[family-name:var(--font-cinzel)] text-xs sm:text-sm font-bold text-[#fff3c4]">
+                        Set 2%
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Primary & Secondary CTAs */}
+                  <div className="mt-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
+                    <motion.a
+                      href={SURVIVOR_LINKS.uniswap}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="group flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl btn-luxury-gold font-[family-name:var(--font-cinzel)] text-xs font-extrabold tracking-[0.14em] uppercase whitespace-nowrap"
+                    >
+                      <Wallet className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>BUY ON UNISWAP</span>
+                      <ArrowUpRight
+                        className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </motion.a>
+
+                    <a
+                      href={SURVIVOR_LINKS.dextools}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl btn-luxury-obsidian font-[family-name:var(--font-cinzel)] text-xs font-bold tracking-[0.14em] uppercase whitespace-nowrap"
+                    >
+                      <LineChart className="w-4 h-4 shrink-0 text-[#d4af37]" aria-hidden="true" />
+                      <span>DEXTOOLS</span>
+                      <ArrowUpRight
+                        className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+
+                  {/* Security Footnote */}
+                  <div className="mt-5 pt-4 border-t border-[#d4af37]/20 flex items-center gap-2.5 text-xs text-[#cfc6b2]/85 font-[family-name:var(--font-lora)]">
+                    <ShieldCheck
+                      className="w-4 h-4 shrink-0 text-[#d4af37]"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Contract renounced · Liquidity locked 100 years · No team tokens
+                    </span>
+                  </div>
+                </div>
+              </LuxuryReveal>
+            </div>
+
+            {/* RIGHT COLUMN: Connected 4-Step Luxury Journey */}
+            <div className="lg:col-span-7">
+              <ol className="htb-rail space-y-5">
+                {HOW_TO_BUY_STEPS.map((item, idx) => (
+                  <motion.li
                     key={item.step}
-                    initial={{ opacity: 0, x: -36 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, y: 28 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{
-                      duration: 0.7,
-                      delay: idx * 0.1,
+                      duration: 0.65,
+                      delay: idx * 0.08,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    whileHover={{ x: 6 }}
-                    className={`rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6 transition-all duration-300 ${isGold
-                      ? "bg-gradient-to-r from-[#d4af37] via-[#e2c052] to-[#b88f22] text-[#09080b] shadow-[0_18px_50px_-12px_rgba(212,175,55,0.45)]"
-                      : "luxury-glass text-[#f7f4ec] hover:border-[#fceaa6]/55"
-                      }`}
+                    className="group relative sm:pl-10"
                   >
-                    {/* Step Icon / Number */}
-                    <div
-                      className={`w-20 h-20 rounded-2xl shrink-0 flex items-center justify-center p-3 ${isGold
-                        ? "bg-[#09080b]/15 border border-[#09080b]/25"
-                        : "bg-[#07060a]/85 border border-[#d4af37]/35"
-                        }`}
-                    >
-                      {item.icon ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={item.icon}
-                          alt={item.title}
-                          className="w-14 h-14 object-contain"
-                        />
-                      ) : (
-                        <span
-                          className={`font-[family-name:var(--font-cinzel)] text-2xl font-extrabold tracking-widest ${isGold ? "text-[#09080b]" : "text-[#fceaa6]"
-                            }`}
-                        >
-                          {item.step}
-                        </span>
-                      )}
-                    </div>
+                    {/* Timeline Diamond Node */}
+                    <span
+                      aria-hidden="true"
+                      className="hidden sm:flex items-center justify-center absolute left-[0.5625rem] top-9 w-3.5 h-3.5 rotate-45 border border-[#d4af37]/75 bg-[#09080d] transition-all duration-300 group-hover:border-[#fff3c4] group-hover:bg-[#d4af37] group-hover:shadow-[0_0_16px_rgba(252,234,166,0.8)]"
+                    />
 
-                    <div className="flex-1 text-center sm:text-left">
-                      <div className="flex items-center justify-center sm:justify-start gap-2.5 mb-1.5">
-                        <span
-                          className={`text-[11px] font-bold tracking-[0.25em] uppercase px-2.5 py-0.5 rounded-full ${isGold
-                            ? "bg-[#09080b]/15 text-[#09080b]"
-                            : "bg-[#d4af37]/15 text-[#fceaa6]"
-                            }`}
-                        >
-                          Step {item.step}
-                        </span>
-                        <h3 className="font-[family-name:var(--font-cinzel)] text-base sm:text-lg font-bold tracking-[0.08em] uppercase">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <p
-                        className={`font-[family-name:var(--font-lora)] text-sm sm:text-base leading-relaxed ${isGold ? "text-[#141108] font-medium" : "text-[#e0d8c7]"
-                          }`}
+                    <div className="htb-step-card p-5 sm:p-6 lg:p-7">
+                      {/* Watermark Step Numeral */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none select-none absolute top-3 right-5 font-[family-name:var(--font-cormorant)] italic text-5xl sm:text-6xl font-bold leading-none text-[#d4af37]/[0.09] group-hover:text-[#fceaa6]/[0.18] transition-colors duration-500"
                       >
-                        {item.body}
-                      </p>
+                        {item.step}
+                      </span>
+
+                      <div className="flex flex-col sm:flex-row items-start gap-5">
+                        {/* Icon Medallion */}
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl shrink-0 border border-[#d4af37]/35 bg-gradient-to-br from-[#191522] to-[#08070c] flex items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,243,196,0.16)] group-hover:border-[#fceaa6]/65 transition-colors duration-300">
+                          {renderStepIcon(item.step, item.icon, item.title)}
+                        </div>
+
+                        <div className="flex-1 min-w-0 pr-8 sm:pr-10">
+                          <div className="flex flex-wrap items-center gap-2.5 mb-2">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/12 text-[10px] font-bold tracking-[0.24em] uppercase text-[#fceaa6]">
+                              Step {item.step}
+                            </span>
+                            <h3 className="font-[family-name:var(--font-cinzel)] text-base sm:text-lg font-bold tracking-[0.08em] uppercase text-[#f7f4ec] group-hover:text-[#fff3c4] transition-colors">
+                              {item.title}
+                            </h3>
+                          </div>
+
+                          <p className="font-[family-name:var(--font-lora)] text-sm sm:text-[15.5px] leading-relaxed text-[#dcd3c0]">
+                            {item.body}
+                          </p>
+
+                          {/* Contextual Step Micro-Actions */}
+                          <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
+                            {item.step === "01" && (
+                              <a
+                                href="https://metamask.io/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#d4af37]/30 bg-[#08070c]/80 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#f2ce98] hover:border-[#fceaa6] hover:text-[#fff3c4] transition-colors"
+                              >
+                                <span>metamask.io</span>
+                                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                              </a>
+                            )}
+
+                            {item.step === "02" && (
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#d4af37]/25 bg-[#08070c]/75 text-[11px] font-medium tracking-[0.1em] uppercase text-[#cfc6b2]">
+                                Gas &amp; Swap Asset: ETH
+                              </span>
+                            )}
+
+                            {item.step === "03" && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={copyAddress}
+                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/12 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#fceaa6] hover:bg-[#d4af37] hover:text-[#08070a] transition-colors cursor-pointer"
+                                >
+                                  {copyStatus === "copied" ? (
+                                    <>
+                                      <Check className="w-3 h-3" aria-hidden="true" />
+                                      <span>Address Copied</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Copy className="w-3 h-3" aria-hidden="true" />
+                                      <span>Copy Token Address</span>
+                                    </>
+                                  )}
+                                </button>
+                                <a
+                                  href={SURVIVOR_LINKS.uniswap}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#d4af37]/30 bg-[#08070c]/80 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#f2ce98] hover:border-[#fceaa6] hover:text-[#fff3c4] transition-colors"
+                                >
+                                  <span>app.uniswap.org</span>
+                                  <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                                </a>
+                              </>
+                            )}
+
+                            {item.step === "04" && (
+                              <>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#d4af37]/45 bg-[#d4af37]/15 text-[11px] font-bold tracking-[0.14em] uppercase text-[#fff3c4]">
+                                  Slippage: 2%
+                                </span>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-400/35 bg-amber-500/10 text-[11px] font-semibold tracking-[0.12em] uppercase text-amber-200">
+                                  <Flame className="w-3 h-3 text-amber-400" aria-hidden="true" />
+                                  1% Buy / Sell Tax
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </motion.div>
-                );
-              })}
+                  </motion.li>
+                ))}
+              </ol>
             </div>
           </div>
-
-          {/* Animated Diamond-Accented BUY SURVIVOR CTA */}
-          <LuxuryReveal
-            direction="up"
-            delay={0.2}
-            className="mt-14 flex justify-center"
-          >
-            <motion.a
-              href={SURVIVOR_LINKS.uniswap}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
-              className="group relative inline-flex items-center gap-4 px-10 py-5 rounded-2xl btn-luxury-gold font-[family-name:var(--font-cinzel)] text-base sm:text-xl font-extrabold tracking-[0.22em] uppercase"
-            >
-              <Wallet className="w-5 h-5" />
-              <span>BUY SURVIVOR</span>
-              <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </motion.a>
-          </LuxuryReveal>
         </div>
-      </section >
+      </section>
 
       {/* DISCLAIMER SECTION */}
-      < section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#131008] to-[#080705]" >
+      <section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#131008] to-[#080705]">
         <div className="max-w-5xl mx-auto text-center">
           <LuxuryReveal direction="down" className="flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#fceaa6] text-[11px] font-semibold tracking-[0.28em] uppercase mb-4">
@@ -171,10 +432,10 @@ export function HowToBuyAndFooter() {
             </div>
           </LuxuryReveal>
         </div>
-      </section >
+      </section>
 
       {/* LUXURY FOOTER */}
-      < footer className="relative py-12 px-4 sm:px-6 lg:px-8 bg-[#050507]" >
+      <footer className="relative py-12 px-4 sm:px-6 lg:px-8 bg-[#050507]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-wrap items-center justify-center gap-4">
             <div className="flex items-center gap-3">
@@ -229,7 +490,7 @@ export function HowToBuyAndFooter() {
             © 2024 By SURVIVORS. All Rights Reserved.
           </p>
         </div>
-      </footer >
+      </footer>
     </>
   );
 }

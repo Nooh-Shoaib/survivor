@@ -1,0 +1,159 @@
+.htb-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(5rem, 8.5vw, 8.5rem) clamp(1rem, 4vw, 2rem);
+  background:
+    radial-gradient(ellipse at 12% 16%, rgba(56, 34, 62, 0.36) 0%, transparent 52%),
+    radial-gradient(ellipse at 88% 82%, rgba(186, 134, 46, 0.14) 0%, transparent 50%),
+    linear-gradient(175deg, #09080d 0%, #060508 55%, #0b090e 100%);
+  color: #f7f4ec;
+}
+
+.htb-rings {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    ellipse at 8% 12%,
+    transparent 0 24px,
+    rgba(244, 199, 138, 0.08) 25px,
+    transparent 26px 40px
+  );
+  mask-image: radial-gradient(ellipse at 16% 18%, #000, transparent 62%);
+}
+
+.htb-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #f2ce98;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+.htb-kicker::after {
+  display: inline-block;
+  width: clamp(2rem, 6vw, 4.75rem);
+  height: 1px;
+  background: linear-gradient(90deg, #e7ba78, transparent);
+  content: "";
+}
+
+.htb-display-gold {
+  display: block;
+  padding-block: 0.04em 0.1em;
+  background: linear-gradient(
+    110deg,
+    #bd8951 8%,
+    #f6d197 32%,
+    #fff2ce 50%,
+    #e4b273 68%,
+    #cb9057 90%
+  );
+  background-size: 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.htb-concierge-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(230, 182, 112, 0.36);
+  background: linear-gradient(
+    152deg,
+    rgba(24, 20, 29, 0.92) 0%,
+    rgba(11, 10, 15, 0.96) 58%,
+    rgba(26, 20, 12, 0.9) 100%
+  );
+  box-shadow:
+    0 28px 70px -18px rgba(0, 0, 0, 0.85),
+    0 0 48px -18px rgba(212, 175, 55, 0.22),
+    inset 0 1px 0 rgba(255, 243, 196, 0.18);
+}
+
+.htb-concierge-card::before {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #fceaa6, transparent);
+  content: "";
+}
+
+.htb-rail {
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .htb-rail::before {
+    position: absolute;
+    top: 2.25rem;
+    bottom: 2.25rem;
+    left: 0.9375rem;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(252, 234, 166, 0.15) 0%,
+      rgba(212, 175, 55, 0.55) 20%,
+      rgba(212, 175, 55, 0.55) 80%,
+      rgba(252, 234, 166, 0.15) 100%
+    );
+    content: "";
+  }
+}
+
+.htb-step-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  background: linear-gradient(
+    145deg,
+    rgba(21, 18, 27, 0.84) 0%,
+    rgba(10, 9, 14, 0.92) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(252, 234, 166, 0.12);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.htb-step-card:hover {
+  border-color: rgba(252, 234, 166, 0.55);
+  box-shadow:
+    0 26px 60px -18px rgba(212, 175, 55, 0.22),
+    inset 0 1px 0 rgba(255, 243, 196, 0.24);
+}
+
+.htb-step-card::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(252, 234, 166, 0.8), transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  content: "";
+}
+
+.htb-step-card:hover::after {
+  opacity: 1;
+}
