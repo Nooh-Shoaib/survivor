@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
-import { CheckCircle2, Flame, Shield, Sparkles } from "lucide-react";
+import { CheckCircle2, Flame, Lock, ShieldCheck, Sparkles } from "lucide-react";
 import {
   FACTS_CHECK_ITEMS,
   SURVIVOR_ASSETS,
@@ -13,10 +13,27 @@ import {
   LuxuryReveal,
   SectionHeading,
 } from "./MotionPrimitives";
+import "./TokenomicsSection.css";
+
+const PILLAR_META = [
+  { num: "01", tag: "Immutable" },
+  { num: "02", tag: "Hyper-Deflationary" },
+  { num: "03", tag: "100-Year Lock" },
+  { num: "04", tag: "Fair Launch" },
+  { num: "05", tag: "Full Liquidity" },
+  { num: "06", tag: "Decentralized" },
+] as const;
+
+const SUPPLY_HIGHLIGHTS = [
+  { label: "Liquidity Pool", value: "100%", accent: false },
+  { label: "Buy & Sell Burn", value: "1% / 1%", accent: true },
+  { label: "Liquidity Lock", value: "100 YRS", accent: false },
+  { label: "Team / Presale", value: "0%", accent: true },
+] as const;
 
 function AnimatedSupplyCounter() {
   const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const inView = useInView(ref, { once: true, amount: 0.4 });
   const [display, setDisplay] = useState("10,000,000,000");
 
   useEffect(() => {
@@ -41,18 +58,27 @@ function AnimatedSupplyCounter() {
     return () => cancelAnimationFrame(raf);
   }, [inView]);
 
-  const [prefix, ...rest] = display.split(",");
-  const suffix = rest.join(",");
-
   return (
     <div ref={ref} className="text-center">
-      <h2 className="font-[family-name:var(--font-cinzel)] text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[0.08em] uppercase text-[#f7f4ec]">
-        TOTAL SUPPLY:{" "}
-        <span className="inline-block">
-          {prefix},
-          <span className="gold-text-gradient">{suffix}</span>
-        </span>
+      <p className="font-[family-name:var(--font-cinzel)] text-xs sm:text-sm font-bold tracking-[0.32em] uppercase text-[#f2ce98]">
+        Total &amp; Maximum Supply
+      </p>
+      <h2
+        id="tokenomics-title"
+        className="mt-3 font-[family-name:var(--font-cinzel)] text-[clamp(2.1rem,6.8vw,5.25rem)] font-extrabold tracking-[0.04em] leading-none tabular-nums ts-supply-figure"
+      >
+        {display}
       </h2>
+      <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#dfd5c3]">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 text-[#fceaa6]">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#d4af37]" aria-hidden="true" />
+          Contract Renounced
+        </span>
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#d4af37]/35 bg-[#08070c]/85 text-[#f2ce98]">
+          <Lock className="w-3.5 h-3.5 text-[#d4af37]" aria-hidden="true" />
+          Tax Wallet Blacklisted
+        </span>
+      </div>
     </div>
   );
 }
@@ -63,41 +89,79 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
 
   return (
     <>
-      {/* TOKENOMICS SECTION */}
+      {/* TOKENOMICS / TOTAL SUPPLY SECTION */}
       <section
         id="tokenomics"
-        className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-b from-[#07060a] via-[#0c0a11] to-[#060508]"
+        aria-labelledby="tokenomics-title"
+        className="ts-section"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-[#d4af37]/10 blur-[150px]"
-        />
+        <div aria-hidden="true" className="ts-orbit-bg" />
 
         <div className="relative z-10 max-w-7xl mx-auto">
-          <LuxuryReveal direction="down" className="flex justify-center mb-4">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#fceaa6] text-[11px] font-semibold tracking-[0.28em] uppercase">
-              <Shield className="w-3.5 h-3.5 text-[#d4af37]" />
-              <span>Solid Tokenomics</span>
-            </span>
+          {/* Editorial Kicker */}
+          <LuxuryReveal direction="down" className="flex justify-center mb-6">
+            <span className="ts-kicker">Solid Tokenomics</span>
           </LuxuryReveal>
 
-          <AnimatedSupplyCounter />
+          {/* Heroic Supply Monolith */}
+          <LuxuryReveal direction="up" delay={0.06}>
+            <div className="ts-monolith p-7 sm:p-10 lg:p-12">
+              {/* Corner Gold Hairline Brackets */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-3.5 left-3.5 w-4 h-4 border-t border-l border-[#fceaa6]/50"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-3.5 right-3.5 w-4 h-4 border-t border-r border-[#fceaa6]/50"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-3.5 left-3.5 w-4 h-4 border-b border-l border-[#fceaa6]/50"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-3.5 right-3.5 w-4 h-4 border-b border-r border-[#fceaa6]/50"
+              />
 
-          <LuxuryReveal direction="up" delay={0.12}>
-            <p className="mt-5 max-w-3xl mx-auto text-center font-[family-name:var(--font-lora)] text-base sm:text-xl text-[#ddd4c1] leading-relaxed">
-              The Tax Wallet Has Been Blacklisted, And The Contract Has Been
-              Renounced. Preventing anyone From Rescuing the tax wallet From the
-              Blacklist.
-            </p>
+              <AnimatedSupplyCounter />
+
+              <GoldDivider className="my-7 max-w-md" />
+
+              <p className="max-w-3xl mx-auto text-center font-[family-name:var(--font-lora)] text-base sm:text-lg text-[#e1d8c6] leading-relaxed">
+                The Tax Wallet Has Been Blacklisted, And The Contract Has Been
+                Renounced. Preventing anyone From Rescuing the tax wallet From the
+                Blacklist.
+              </p>
+
+              {/* 4-Metric Telemetry Strip */}
+              <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                {SUPPLY_HIGHLIGHTS.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-2xl border border-[#d4af37]/25 bg-[#07060b]/80 px-4 py-4 text-center"
+                  >
+                    <span
+                      className={`block font-[family-name:var(--font-cinzel)] text-xl sm:text-2xl font-extrabold tracking-[0.06em] ${
+                        stat.accent ? "text-[#fceaa6]" : "text-[#f7f4ec]"
+                      }`}
+                    >
+                      {stat.value}
+                    </span>
+                    <span className="mt-1 block text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-[#cfc6b2]/80">
+                      {stat.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </LuxuryReveal>
 
-          <GoldDivider className="my-10" />
-
-          {/* Mobile Tokenomics Artwork Showcase (from original site) */}
+          {/* Mobile Tokenomics Artwork Showcase */}
           {mobileTokenVisible && (
             <LuxuryReveal
               direction="zoom"
-              className="md:hidden mb-10 max-w-sm mx-auto rounded-2xl overflow-hidden ornate-gold-frame"
+              className="md:hidden mt-10 max-w-sm mx-auto rounded-2xl overflow-hidden ornate-gold-frame"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -109,51 +173,66 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
             </LuxuryReveal>
           )}
 
-          {/* 6 Luxury Tokenomics Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {TOKENOMICS_CARDS.map((card, idx) => (
-              <motion.article
-                key={idx}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.75,
-                  delay: idx * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{ y: -8 }}
-                className="group relative rounded-3xl p-7 sm:p-8 luxury-glass overflow-hidden flex flex-col items-center text-center transition-shadow duration-500 hover:shadow-[0_28px_70px_-15px_rgba(212,175,55,0.32)] hover:border-[#fceaa6]/60"
-              >
-                {/* Top Metallic Accent Bar */}
-                <span className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[2px] bg-gradient-to-r from-transparent via-[#fceaa6] to-transparent opacity-70 group-hover:w-full transition-all duration-500" />
+          {/* 6 Architectural Tokenomics Pillars */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {TOKENOMICS_CARDS.map((card, idx) => {
+              const meta = PILLAR_META[idx] ?? {
+                num: String(idx + 1).padStart(2, "0"),
+                tag: "Verified",
+              };
 
-                {/* Corner Glow */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-20 -right-20 w-44 h-44 rounded-full bg-[#d4af37]/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                />
+              return (
+                <motion.article
+                  key={card.title}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: idx * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -6 }}
+                  className="ts-pillar-card group p-6 sm:p-7 flex flex-col"
+                >
+                  {/* Top Meta Row */}
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <span className="inline-flex items-center px-3 py-1 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 text-[10px] font-bold tracking-[0.22em] uppercase text-[#fceaa6]">
+                      {meta.tag}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="font-[family-name:var(--font-cormorant)] italic text-3xl font-bold leading-none text-[#d4af37]/25 group-hover:text-[#fceaa6]/50 transition-colors duration-300"
+                    >
+                      {meta.num}
+                    </span>
+                  </div>
 
-                {/* Icon / Artwork */}
-                <div className="relative mb-6 w-fit max-w-[160px] mx-auto rounded-2xl border border-[#d4af37]/40 bg-[#08070b]/90 p-2 flex items-center justify-center overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.6)] group-hover:scale-105 transition-transform duration-500">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    className={`block w-auto h-auto max-h-28 max-w-full object-contain rounded-xl ${card.invert ? "invert brightness-110" : ""
+                  {/* Artwork Medallion */}
+                  <div className="mb-5 w-20 h-20 rounded-2xl border border-[#d4af37]/35 bg-[#07060a]/90 p-2.5 flex items-center justify-center overflow-hidden shadow-[0_10px_28px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,243,196,0.14)] group-hover:border-[#fceaa6]/60 group-hover:scale-[1.04] transition-all duration-400">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className={`w-full h-full object-contain rounded-lg ${
+                        card.invert ? "invert brightness-110" : ""
                       }`}
-                  />
-                </div>
+                    />
+                  </div>
 
-                <h3 className="font-[family-name:var(--font-cinzel)] text-lg sm:text-xl font-bold uppercase tracking-[0.08em] text-[#fceaa6] whitespace-pre-line leading-snug mb-4">
-                  {card.title}
-                </h3>
+                  {/* Pillar Heading */}
+                  <h3 className="font-[family-name:var(--font-cinzel)] text-base sm:text-lg font-bold uppercase tracking-[0.07em] text-[#f7f4ec] group-hover:text-[#fceaa6] whitespace-pre-line leading-snug transition-colors">
+                    {card.title}
+                  </h3>
 
-                <p className="font-[family-name:var(--font-lora)] text-sm sm:text-base text-[#dcd3c0] leading-relaxed">
-                  {card.body}
-                </p>
-              </motion.article>
-            ))}
+                  <div className="my-3.5 w-14 h-px bg-gradient-to-r from-[#d4af37]/75 to-transparent" />
+
+                  <p className="font-[family-name:var(--font-lora)] text-sm sm:text-[15.5px] text-[#dcd3c0] leading-relaxed">
+                    {card.body}
+                  </p>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>
