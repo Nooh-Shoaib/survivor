@@ -1,7 +1,7 @@
 import { getImageProps, type StaticImageData } from "next/image";
 import dedicationBanner from "../public/images/survivor-dedication-banner.png";
 import mobileDedicationBanner from "../public/images/survivor-dedication-banner-mobile.png";
-import welcomeBanner from "../public/images/survivor-queens-welcome-banner.jpg";
+import welcomeBanner from "../public/images/survivor-queens-welcome-banner.png";
 import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner-mobile.png";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
