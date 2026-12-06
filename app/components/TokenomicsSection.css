@@ -32,11 +32,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  color: #f2ce98;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.34em;
+  color: #ffe8ad;
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+  font-weight: 800;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(2, 5, 16, 0.95);
 }
 
 .ts-kicker::before,
@@ -85,19 +86,10 @@
 }
 
 .ts-supply-figure {
-  background: linear-gradient(
-    115deg,
-    #fff6d6 0%,
-    #f6d197 26%,
-    #fffdf2 48%,
-    #e2b15f 72%,
-    #c58c3c 100%
-  );
-  background-size: 180% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: 0 0 42px rgba(212, 175, 55, 0.16);
+  color: #ffe494;
+  text-shadow:
+    0 0 32px rgba(255, 214, 102, 0.45),
+    0 4px 18px rgba(2, 5, 16, 0.95);
 }
 
 .ts-pillar-card {

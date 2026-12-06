@@ -93,37 +93,38 @@ export function HowToBuyAndFooter() {
         <div aria-hidden="true" className="htb-rings" />
 
         <div className="relative z-10 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
-            {/* LEFT COLUMN: Editorial Masthead + Contract & Swap Concierge */}
-            <div className="lg:col-span-5 space-y-7">
-              <div>
-                <LuxuryReveal direction="down" duration={0.6}>
-                  <span className="htb-kicker">Acquisition Guide</span>
-                </LuxuryReveal>
+          {/* Centered Full-Width Section Header Title (Killer Whale style) */}
+          <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
+            <LuxuryReveal direction="down" duration={0.6}>
+              <span className="htb-kicker justify-center">Acquisition Guide</span>
+            </LuxuryReveal>
 
-                <LuxuryReveal direction="up" delay={0.08}>
-                  <h2
-                    id="how-to-buy-title"
-                    className="mt-4 font-[family-name:var(--font-cinzel)] text-4xl sm:text-5xl xl:text-[3.35rem] font-bold tracking-[0.04em] uppercase leading-[0.98] text-[#f7f4ec]"
-                  >
-                    HOW TO BUY
-                    <span className="htb-display-gold text-5xl sm:text-6xl xl:text-[4.25rem]">
-                      SURVIVOR
-                    </span>
-                  </h2>
-                </LuxuryReveal>
+            <LuxuryReveal direction="up" delay={0.08}>
+              <h2
+                id="how-to-buy-title"
+                className="mt-4 font-[family-name:var(--font-jakarta)] text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-[0.02em] uppercase leading-[1.02] text-[#ffffff] drop-shadow-[0_4px_22px_rgba(2,5,16,0.95)]"
+              >
+                <span className="block">HOW TO BUY</span>
+                <span className="block text-[#ffe38e] drop-shadow-[0_0_28px_rgba(255,214,102,0.38)]">
+                  SURVIVOR TOKEN
+                </span>
+              </h2>
+            </LuxuryReveal>
 
-                <GoldDivider className="mx-0 max-w-[14rem] my-5" />
+            <GoldDivider className="my-6 max-w-md" />
 
-                <LuxuryReveal direction="up" delay={0.14}>
-                  <p className="font-[family-name:var(--font-lora)] text-base sm:text-[17px] leading-relaxed text-[#dfd5c3]">
-                    Join the SURVIVOR movement on Ethereum in four straightforward
-                    steps. Prepare your wallet, copy the verified contract below,
-                    and complete your swap on Uniswap.
-                  </p>
-                </LuxuryReveal>
-              </div>
+            <LuxuryReveal direction="up" delay={0.14}>
+              <p className="max-w-2xl mx-auto font-[family-name:var(--font-lora)] text-base sm:text-lg font-bold leading-relaxed text-[#ffffff] drop-shadow-[0_2px_12px_rgba(2,5,16,0.95)]">
+                Join the SURVIVOR movement on Ethereum in four straightforward
+                steps. Prepare your wallet, copy the verified contract below,
+                and complete your swap on Uniswap.
+              </p>
+            </LuxuryReveal>
+          </div>
 
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-12 items-start">
+            {/* LEFT COLUMN: Contract & Swap Concierge */}
+            <div className="lg:col-span-5">
               {/* Verified Contract & Swap Specs Concierge Card */}
               <LuxuryReveal direction="up" delay={0.2}>
                 <div className="htb-concierge-card p-6 sm:p-7">
@@ -164,11 +165,10 @@ export function HowToBuyAndFooter() {
                       type="button"
                       onClick={copyAddress}
                       aria-label="Copy SURVIVOR contract address"
-                      className={`shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-[11px] font-bold tracking-[0.16em] uppercase transition-all duration-300 cursor-pointer ${
-                        copyStatus === "copied"
-                          ? "bg-emerald-500/20 border border-emerald-400/60 text-emerald-200"
-                          : "bg-[#d4af37]/15 border border-[#d4af37]/45 text-[#fceaa6] hover:bg-[#d4af37] hover:text-[#08070a]"
-                      }`}
+                      className={`shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-[11px] font-bold tracking-[0.16em] uppercase transition-all duration-300 cursor-pointer ${copyStatus === "copied"
+                        ? "bg-emerald-500/20 border border-emerald-400/60 text-emerald-200"
+                        : "bg-[#d4af37]/15 border border-[#d4af37]/45 text-[#fceaa6] hover:bg-[#d4af37] hover:text-[#08070a]"
+                        }`}
                     >
                       {copyStatus === "copied" ? (
                         <>
@@ -319,7 +319,7 @@ export function HowToBuyAndFooter() {
                             </h3>
                           </div>
 
-                          <p className="font-[family-name:var(--font-lora)] text-sm sm:text-[15.5px] leading-relaxed text-[#dcd3c0]">
+                          <p className="font-[family-name:var(--font-lora)] text-sm sm:text-[15.5px] font-semibold leading-relaxed text-[#f3ece0]">
                             {item.body}
                           </p>
 
@@ -412,7 +412,7 @@ export function HowToBuyAndFooter() {
 
           <LuxuryReveal direction="up" delay={0.12} className="mt-8">
             <div className="luxury-glass rounded-3xl p-7 sm:p-10 border border-[#d4af37]/50">
-              <p className="font-[family-name:var(--font-lora)] text-sm sm:text-lg text-[#e3dac7] leading-relaxed">
+              <p className="font-[family-name:var(--font-lora)] text-sm sm:text-lg font-semibold text-[#f7f2e8] leading-relaxed">
                 {DISCLAIMER_TEXT}
               </p>
             </div>

@@ -30,31 +30,35 @@
 .dedication-title {
   font-family: var(--font-cinzel), Georgia, serif;
   font-size: clamp(2.4rem, 6vw, 5.8rem);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 0.99;
   letter-spacing: -0.055em;
 }
 
 .dedication-kicker {
   display: block;
-  margin-block-end: 1.6rem;
-  color: #e8c990;
+  margin-block-end: 1.35rem;
+  color: #ffe8ad;
   font-family: var(--font-jakarta), sans-serif;
-  font-size: clamp(0.65rem, 1.13vw, 0.86rem);
-  font-weight: 700;
-  line-height: 1.6;
-  letter-spacing: 0.24em;
+  font-size: clamp(0.8rem, 1.35vw, 1rem);
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-shadow: 0 2px 12px rgba(2, 5, 16, 0.95);
 }
 
 .dedication-title-line {
   display: block;
+  color: #ffffff;
+  text-shadow: 0 3px 18px rgba(2, 5, 16, 0.95), 0 1px 4px rgba(0, 0, 0, 0.95);
 }
 
 .dedication-gold {
   padding-block-end: 0.1em;
-  background: linear-gradient(110deg, #bc894a 6%, #fae5b0 35%, #e5ab61 58%, #fff0c8 78%, #bc894a 97%) 32% center / 180% auto;
-  background-clip: text;
-  color: transparent;
+  color: #ffe28a;
+  text-shadow:
+    0 0 28px rgba(255, 214, 102, 0.45),
+    0 3px 16px rgba(2, 5, 16, 0.95);
 }
 
 .dedication-rule {
@@ -85,16 +89,19 @@
 
 .dedication-description {
   display: grid;
-  gap: 0.65rem;
-  max-width: 35rem;
-  color: #e1d7ca;
+  gap: 0.75rem;
+  max-width: 36rem;
+  color: #ffffff;
   font-family: var(--font-lora), Georgia, serif;
-  font-size: clamp(1rem, 1.55vw, 1.24rem);
+  font-size: clamp(1.06rem, 1.65vw, 1.3rem);
+  font-weight: 700;
   line-height: 1.7;
+  text-shadow: 0 2px 12px rgba(2, 5, 16, 0.95);
 }
 
 .dedication-description p:first-child {
-  color: #fff1d8;
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .dedication-artwork {
@@ -196,12 +203,13 @@
   display: flex;
   align-items: center;
   padding: clamp(1rem, 2.5vw, 2rem);
-  color: #ffdda4;
+  color: #ffe8ab;
   font-family: var(--font-cinzel), Georgia, serif;
   font-size: clamp(1.18rem, 2.25vw, 2.05rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.15;
   text-wrap: balance;
+  text-shadow: 0 2px 12px rgba(2, 5, 16, 0.95);
 }
 
 .dedication-points {
@@ -215,10 +223,12 @@
   gap: clamp(0.75rem, 1.5vw, 1.25rem);
   padding: clamp(1rem, 2.1vw, 1.65rem);
   border-inline-start: 1px solid #d9a36538;
-  color: #f0e3d0;
+  color: #ffffff;
   font-family: var(--font-lora), Georgia, serif;
-  font-size: clamp(0.9rem, 1.25vw, 1.05rem);
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  font-weight: 700;
   line-height: 1.55;
+  text-shadow: 0 2px 10px rgba(2, 5, 16, 0.95);
   transition: background-color 450ms ease;
 }
 
@@ -246,9 +256,9 @@
     background:
       linear-gradient(
         180deg,
-        rgba(4, 6, 14, 0.34) 0%,
-        rgba(4, 6, 14, 0.24) 50%,
-        rgba(4, 6, 14, 0.44) 100%
+        rgba(3, 6, 16, 0.56) 0%,
+        rgba(3, 6, 16, 0.44) 50%,
+        rgba(3, 6, 16, 0.58) 100%
       ),
       url("/images/mobile-wave-bg.jpg") center / 100% 100% no-repeat;
   }
@@ -258,10 +268,10 @@
   .dedication-section {
     background:
       linear-gradient(
-        180deg,
-        rgba(4, 6, 14, 0.34) 0%,
-        rgba(4, 6, 14, 0.24) 50%,
-        rgba(4, 6, 14, 0.44) 100%
+        95deg,
+        rgba(3, 6, 16, 0.68) 0%,
+        rgba(4, 7, 18, 0.48) 52%,
+        rgba(4, 7, 18, 0.32) 100%
       ),
       url("/images/desktop-wave-bg.jpg") center / 100% 100% no-repeat;
   }

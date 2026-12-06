@@ -38,10 +38,11 @@
 
 .narrative-kicker {
   margin-block-end: clamp(1.15rem, 2.65vw, 2.2rem);
-  color: #f2ce98;
-  font-size: clamp(0.67rem, 1.17vw, 0.92rem);
-  font-weight: 700;
-  letter-spacing: 0.34em;
+  color: #ffe8ad;
+  font-size: clamp(0.8rem, 1.25vw, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-shadow: 0 2px 12px rgba(2, 5, 16, 0.95);
 }
 
 .narrative-kicker::after {
@@ -55,18 +56,18 @@
 }
 
 .narrative-display {
+  color: #ffffff;
   font-family: var(--font-cinzel), Georgia, serif;
   font-size: clamp(2.2rem, 13.1cqw, 5.55rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.05em;
+  text-shadow: 0 3px 18px rgba(2, 5, 16, 0.95);
 }
 
 .narrative-gold {
   padding-block: 0.06em 0.14em;
-  background: linear-gradient(108deg, #bd8951 8%, #f6d197 32%, #fff2ce 49%, #e4b273 65%, #cb9057 89%) 50% / 175% 100%;
-  background-clip: text;
-  color: transparent;
+  color: #ffe28a;
   font-family: var(--font-cormorant), Georgia, serif;
   font-size: clamp(2.1rem, 12.5cqw, 5.45rem);
   font-style: italic;
@@ -74,15 +75,20 @@
   line-height: 0.94;
   letter-spacing: -0.055em;
   text-wrap: balance;
+  text-shadow:
+    0 0 28px rgba(255, 214, 102, 0.42),
+    0 3px 16px rgba(2, 5, 16, 0.95);
 }
 
 .narrative-copy {
   padding-inline-start: clamp(1.3rem, 3vw, 2.75rem);
   border-inline-start: 1px solid #e6b67076;
-  color: #eadfd4;
+  color: #ffffff;
   font-family: var(--font-lora), Georgia, serif;
-  font-size: clamp(1rem, 1.38vw, 1.16rem);
+  font-size: clamp(1.05rem, 1.45vw, 1.22rem);
+  font-weight: 700;
   line-height: 1.8;
+  text-shadow: 0 2px 12px rgba(2, 5, 16, 0.95);
 }
 
 .narrative-copy p {
@@ -117,9 +123,9 @@
     background:
       linear-gradient(
         180deg,
-        rgba(4, 6, 14, 0.34) 0%,
-        rgba(4, 6, 14, 0.24) 50%,
-        rgba(4, 6, 14, 0.44) 100%
+        rgba(3, 6, 16, 0.54) 0%,
+        rgba(3, 6, 16, 0.44) 50%,
+        rgba(3, 6, 16, 0.56) 100%
       ),
       url("/images/mobile-wave-bg.jpg") center / 100% 100% no-repeat;
   }
@@ -130,9 +136,9 @@
     background:
       linear-gradient(
         180deg,
-        rgba(4, 6, 14, 0.34) 0%,
-        rgba(4, 6, 14, 0.24) 50%,
-        rgba(4, 6, 14, 0.44) 100%
+        rgba(3, 6, 16, 0.54) 0%,
+        rgba(3, 6, 16, 0.42) 50%,
+        rgba(3, 6, 16, 0.56) 100%
       ),
       url("/images/desktop-wave-bg.jpg") center / 100% 100% no-repeat;
   }

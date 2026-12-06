@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
-import { CheckCircle2, Flame, Lock, ShieldCheck, Sparkles } from "lucide-react";
+import { CheckCircle2, Flame, Lock, ShieldCheck } from "lucide-react";
 import {
   FACTS_CHECK_ITEMS,
   SURVIVOR_ASSETS,
@@ -60,22 +60,22 @@ function AnimatedSupplyCounter() {
 
   return (
     <div ref={ref} className="text-center">
-      <p className="font-[family-name:var(--font-cinzel)] text-xs sm:text-sm font-bold tracking-[0.32em] uppercase text-[#f2ce98]">
+      <p className="font-[family-name:var(--font-cinzel)] text-sm sm:text-base font-extrabold tracking-[0.28em] uppercase text-[#ffe8ad] drop-shadow-[0_2px_10px_rgba(2,5,16,0.95)]">
         Total &amp; Maximum Supply
       </p>
       <h2
         id="tokenomics-title"
-        className="mt-3 font-[family-name:var(--font-cinzel)] text-[clamp(2.1rem,6.8vw,5.25rem)] font-extrabold tracking-[0.04em] leading-none tabular-nums ts-supply-figure"
+        className="mt-3 font-[family-name:var(--font-cinzel)] text-[clamp(2.15rem,8vw,5.65rem)] font-extrabold tracking-[0.04em] leading-none tabular-nums ts-supply-figure"
       >
         {display}
       </h2>
-      <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#dfd5c3]">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 text-[#fceaa6]">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#d4af37]" aria-hidden="true" />
+      <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-white">
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#fceaa6]/50 bg-[#d4af37]/20 text-[#fff3cc]">
+          <ShieldCheck className="w-4 h-4 text-[#ffe28a]" aria-hidden="true" />
           Contract Renounced
         </span>
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#d4af37]/35 bg-[#08070c]/85 text-[#f2ce98]">
-          <Lock className="w-3.5 h-3.5 text-[#d4af37]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#fceaa6]/45 bg-[#080c1c]/90 text-[#ffe8ad]">
+          <Lock className="w-4 h-4 text-[#ffe28a]" aria-hidden="true" />
           Tax Wallet Blacklisted
         </span>
       </div>
@@ -85,7 +85,6 @@ function AnimatedSupplyCounter() {
 
 export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode }) {
   const [mobileTokenVisible, setMobileTokenVisible] = useState(true);
-  const [videoFailed, setVideoFailed] = useState(false);
 
   return (
     <>
@@ -128,7 +127,7 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
 
               <GoldDivider className="my-7 max-w-md" />
 
-              <p className="max-w-3xl mx-auto text-center font-[family-name:var(--font-lora)] text-base sm:text-lg text-[#e1d8c6] leading-relaxed">
+              <p className="max-w-3xl mx-auto text-center font-[family-name:var(--font-lora)] text-base sm:text-xl font-bold text-[#ffffff] leading-relaxed drop-shadow-[0_2px_10px_rgba(2,5,16,0.95)]">
                 The Tax Wallet Has Been Blacklisted, And The Contract Has Been
                 Renounced. Preventing anyone From Rescuing the tax wallet From the
                 Blacklist.
@@ -139,16 +138,15 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
                 {SUPPLY_HIGHLIGHTS.map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-2xl border border-[#d4af37]/25 bg-[#07060b]/80 px-4 py-4 text-center"
+                    className="rounded-2xl border border-[#d4af37]/35 bg-[#070a16]/85 px-4 py-4 text-center"
                   >
                     <span
-                      className={`block font-[family-name:var(--font-cinzel)] text-xl sm:text-2xl font-extrabold tracking-[0.06em] ${
-                        stat.accent ? "text-[#fceaa6]" : "text-[#f7f4ec]"
-                      }`}
+                      className={`block font-[family-name:var(--font-cinzel)] text-2xl sm:text-3xl font-extrabold tracking-[0.06em] ${stat.accent ? "text-[#ffe494]" : "text-[#ffffff]"
+                        }`}
                     >
                       {stat.value}
                     </span>
-                    <span className="mt-1 block text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-[#cfc6b2]/80">
+                    <span className="mt-1.5 block text-xs sm:text-[13px] font-bold tracking-[0.16em] uppercase text-[#efe7d6]">
                       {stat.label}
                     </span>
                   </div>
@@ -214,9 +212,8 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
                     <img
                       src={card.image}
                       alt={card.title}
-                      className={`w-full h-full object-contain rounded-lg ${
-                        card.invert ? "invert brightness-110" : ""
-                      }`}
+                      className={`w-full h-full object-contain rounded-lg ${card.invert ? "invert brightness-110" : ""
+                        }`}
                     />
                   </div>
 
@@ -227,7 +224,7 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
 
                   <div className="my-3.5 w-14 h-px bg-gradient-to-r from-[#d4af37]/75 to-transparent" />
 
-                  <p className="font-[family-name:var(--font-lora)] text-sm sm:text-[15.5px] text-[#dcd3c0] leading-relaxed">
+                  <p className="font-[family-name:var(--font-lora)] text-[15px] sm:text-base font-bold text-[#ffffff] leading-relaxed">
                     {card.body}
                   </p>
                 </motion.article>
@@ -239,29 +236,9 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
 
       {afterSupply}
 
-      {/* FACTS CHECK & TRUE BURN MECHANISM VIDEO SECTION */}
+      {/* FACTS CHECK SECTION */}
       <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#08070c] desktop-text-wave">
-        {/* Flanking Crests */}
-        {/* <motion.img
-          src={SURVIVOR_ASSETS.ornamentCrest}
-          alt=""
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 0.7, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="hidden xl:block absolute top-8 left-[8%] w-40 h-40 object-contain drop-shadow-[0_0_24px_rgba(212,175,55,0.45)] animate-levitate pointer-events-none"
-        />
-        <motion.img
-          src={SURVIVOR_ASSETS.ornamentCrest}
-          alt=""
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 0.7, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="hidden xl:block absolute top-8 right-[8%] w-40 h-40 object-contain drop-shadow-[0_0_24px_rgba(212,175,55,0.45)] animate-levitate pointer-events-none"
-        /> */}
-
-        <div className="relative z-10 max-w-7xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <SectionHeading
             eyebrow="Verified Foundation"
             title={
@@ -271,96 +248,47 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
             }
           />
 
-          <div className="mt-10 luxury-glass-gold rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-[0_0_60px_rgba(212,175,55,0.16)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              {/* Left Checklist */}
-              <div className="lg:col-span-6 space-y-3">
-                {FACTS_CHECK_ITEMS.map((item, idx) => (
+          <div className="mt-10 luxury-glass-gold rounded-[2rem] p-6 sm:p-10 shadow-[0_0_60px_rgba(212,175,55,0.16)]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+              {FACTS_CHECK_ITEMS.map((item, idx) => {
+                const isLastOdd =
+                  FACTS_CHECK_ITEMS.length % 2 === 1 &&
+                  idx === FACTS_CHECK_ITEMS.length - 1;
+
+                return (
                   <motion.div
                     key={item.label}
-                    initial={{ opacity: 0, x: -28 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{
-                      duration: 0.55,
-                      delay: idx * 0.05,
+                      duration: 0.5,
+                      delay: idx * 0.04,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    whileHover={{ x: 6 }}
-                    className="flex items-center gap-3.5 px-4 py-3 rounded-xl bg-[#07060a]/75 border border-[#d4af37]/25 hover:border-[#fceaa6]/60 transition-colors"
+                    whileHover={{ y: -2 }}
+                    className={`flex items-center gap-3.5 px-5 py-3.5 rounded-xl bg-[#070a16]/85 border border-[#d4af37]/30 hover:border-[#fceaa6]/65 transition-colors ${
+                      isLastOdd ? "md:col-span-2 md:max-w-lg md:mx-auto md:w-full" : ""
+                    }`}
                   >
                     {item.icon === "flame" ? (
-                      <span className="w-7 h-7 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center shrink-0">
+                      <span className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center shrink-0">
                         <Flame className="w-4 h-4 text-amber-400" />
                       </span>
                     ) : (
-                      <span className="w-7 h-7 rounded-full bg-emerald-500/15 border border-emerald-400/55 flex items-center justify-center shrink-0">
+                      <span className="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-400/55 flex items-center justify-center shrink-0">
                         <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                       </span>
                     )}
-                    <span className="font-[family-name:var(--font-lora)] text-base sm:text-lg font-medium text-[#f7f4ec] tracking-wide">
-                      - {item.label}{" "}
+                    <span className="font-[family-name:var(--font-lora)] text-base sm:text-lg font-bold text-[#ffffff] tracking-wide">
+                      {item.label}{" "}
                       <span className="ml-1" aria-hidden="true">
                         {item.icon === "flame" ? "🔥" : "✅"}
                       </span>
                     </span>
                   </motion.div>
-                ))}
-              </div>
-
-              {/* Right True Burn Mechanism Video Showcase */}
-              <div className="lg:col-span-6 flex flex-col items-center">
-                <LuxuryReveal direction="down" className="text-center mb-6">
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.25em] uppercase text-[#fceaa6]/85 mb-2">
-                    <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
-                    <span>Hyper-Deflationary Engine</span>
-                  </div>
-                  <h3 className="font-[family-name:var(--font-cinzel)] text-xl sm:text-2xl lg:text-3xl font-bold tracking-[0.08em] uppercase gold-text-gradient">
-                    SURVIVOR TRUE BURN MECHANISM
-                  </h3>
-                </LuxuryReveal>
-
-                <LuxuryReveal direction="zoom" delay={0.12} className="w-full max-w-md">
-                  <div className="relative rounded-3xl p-1.5 bg-gradient-to-br from-[#fceaa6] via-[#d4af37] to-[#7a5b12] shadow-[0_20px_60px_rgba(212,175,55,0.3)]">
-                    <div className="rounded-[1.35rem] overflow-hidden bg-[#050507]">
-                      {videoFailed ? (
-                        <div className="relative p-8 flex flex-col items-center justify-center text-center min-h-[280px]">
-                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.18),transparent_70%)]" />
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={SURVIVOR_ASSETS.bannerLogo}
-                            alt="SURVIVOR True Burn Mechanism"
-                            className="relative w-44 h-44 object-contain mb-4 drop-shadow-[0_0_24px_rgba(212,175,55,0.5)]"
-                          />
-                          <p className="relative font-[family-name:var(--font-cinzel)] text-sm font-bold tracking-[0.2em] uppercase text-[#fceaa6]">
-                            1% Buy • 1% Sell True Burn
-                          </p>
-                          <p className="relative mt-1.5 text-xs text-[#cfc6b2]">
-                            Hyper-Deflationary Scarcity Engine
-                          </p>
-                        </div>
-                      ) : (
-                        <video
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          controls
-                          poster={SURVIVOR_ASSETS.bannerLogo}
-                          onError={() => setVideoFailed(true)}
-                          className="w-full h-auto block rounded-[1.35rem]"
-                        >
-                          <source
-                            src={SURVIVOR_ASSETS.burnVideo}
-                            type="video/mp4"
-                          />
-                          Your browser does not support the video tag.
-                        </video>
-                      )}
-                    </div>
-                  </div>
-                </LuxuryReveal>
-              </div>
+                );
+              })}
             </div>
           </div>
         </div>

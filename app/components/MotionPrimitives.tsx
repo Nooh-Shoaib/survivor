@@ -107,14 +107,14 @@ export function SectionHeading({
     >
       {eyebrow && (
         <LuxuryReveal direction="down" duration={0.6}>
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#fceaa6] text-[11px] font-semibold tracking-[0.28em] uppercase mb-4 shadow-[0_0_24px_rgba(212,175,55,0.16)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#fceaa6] animate-pulse" />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#fceaa6]/50 bg-[#080d1e]/85 text-[#ffe8ad] text-xs sm:text-sm font-extrabold tracking-[0.24em] uppercase mb-4 shadow-[0_0_24px_rgba(212,175,55,0.22)]">
+            <span className="w-2 h-2 rounded-full bg-[#ffe494] animate-pulse" />
             {eyebrow}
           </span>
         </LuxuryReveal>
       )}
       <LuxuryReveal direction="up" delay={0.08}>
-        <h2 className="font-[family-name:var(--font-cinzel)] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.06em] uppercase leading-[1.15] text-[#f7f4ec]">
+        <h2 className="font-[family-name:var(--font-cinzel)] text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[0.06em] uppercase leading-[1.12] text-[#ffffff] drop-shadow-[0_3px_18px_rgba(2,5,16,0.95)]">
           {title}
         </h2>
       </LuxuryReveal>

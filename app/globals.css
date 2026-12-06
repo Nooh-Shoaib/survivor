@@ -83,26 +83,17 @@ body {
 
 /* Luxury Metallic Gold Text */
 .gold-text-gradient {
-  background: linear-gradient(
-    125deg,
-    #b68a25 0%,
-    #f6e29c 25%,
-    #d4af37 50%,
-    #fff3c4 75%,
-    #b68a25 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer-text 6s linear infinite;
+  color: #ffe38e;
+  text-shadow:
+    0 0 26px rgba(255, 214, 102, 0.42),
+    0 2px 14px rgba(2, 5, 16, 0.95);
 }
 
 .gold-shimmer-static {
-  background: linear-gradient(135deg, #fceaa6 0%, #d4af37 48%, #9c7a1f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #ffe38e;
+  text-shadow:
+    0 0 20px rgba(255, 214, 102, 0.35),
+    0 2px 12px rgba(2, 5, 16, 0.95);
 }
 
 @keyframes shimmer-text {
