@@ -267,9 +267,8 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     whileHover={{ y: -2 }}
-                    className={`flex items-center gap-3.5 px-5 py-3.5 rounded-xl bg-[#070a16]/85 border border-[#d4af37]/30 hover:border-[#fceaa6]/65 transition-colors ${
-                      isLastOdd ? "md:col-span-2 md:max-w-lg md:mx-auto md:w-full" : ""
-                    }`}
+                    className={`flex items-center gap-3.5 px-5 py-3.5 rounded-xl bg-[#070a16]/85 border border-[#d4af37]/30 hover:border-[#fceaa6]/65 transition-colors ${isLastOdd ? "md:col-span-2 md:max-w-lg md:mx-auto md:w-full" : ""
+                      }`}
                   >
                     {item.icon === "flame" ? (
                       <span className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center shrink-0">
