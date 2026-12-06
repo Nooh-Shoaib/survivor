@@ -1,16 +1,32 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import dedicationBanner from "../public/images/survivor-dedication-banner.png";
+import mobileDedicationBanner from "../public/images/survivor-dedication-banner-mobile.png";
 import welcomeBanner from "../public/images/survivor-queens-welcome-banner.jpg";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { TokenDedication } from "./components/TokenDedication";
 import { SurvivorMovement } from "./components/SurvivorMovement";
-import { EditorialSections } from "./components/EditorialSections";
 import { TokenomicsAndFacts } from "./components/TokenomicsAndFacts";
 import { LetterAndEcosystem } from "./components/LetterAndEcosystem";
 import { HowToBuyAndFooter } from "./components/HowToBuyAndFooter";
 import { SiteIntro } from "./components/SiteIntro";
+
+const dedicationBannerOptions = {
+  alt: "SURVIVOR honors women globally. A gold Bullrun Women Token features a crowned woman.",
+  sizes: "100vw",
+};
+
+const { props: { alt: dedicationBannerAlt, ...dedicationBannerProps } } = getImageProps({
+  ...dedicationBannerOptions,
+  src: dedicationBanner,
+  className: "block h-auto w-full",
+});
+
+const { props: mobileDedicationBannerProps } = getImageProps({
+  ...dedicationBannerOptions,
+  src: mobileDedicationBanner,
+});
 
 export default function Home() {
   return (
@@ -21,12 +37,16 @@ export default function Home() {
       <main className="relative z-10">
         <HeroSection />
         <TokenDedication />
-        <Image
-          src={dedicationBanner}
-          alt="SURVIVOR honors women globally. A gold Bullrun Women Token features a crowned woman."
-          className="block h-auto w-full"
-          sizes="100vw"
-        />
+        <picture className="block">
+          <source
+            media="(max-width: 620px)"
+            srcSet={mobileDedicationBannerProps.srcSet}
+            sizes={mobileDedicationBannerProps.sizes}
+            width={mobileDedicationBannerProps.width}
+            height={mobileDedicationBannerProps.height}
+          />
+          <img {...dedicationBannerProps} alt={dedicationBannerAlt} />
+        </picture>
         <SurvivorMovement />
         <Image
           src={welcomeBanner}
@@ -34,7 +54,6 @@ export default function Home() {
           className="block h-auto w-full"
           sizes="100vw"
         />
-        <EditorialSections />
         <TokenomicsAndFacts />
         <LetterAndEcosystem />
         <HowToBuyAndFooter />

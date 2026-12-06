@@ -1,11 +1,30 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import queensArtwork from "../../public/images/queens-hero.png";
+import mobileQueensArtwork from "../../public/images/queens-hero-mobile.png";
 import { CONTRACT_ADDRESS } from "../data/survivorContent";
 import "./HeroSection.css";
+
+const heroImageOptions = {
+  alt: "Five women framed by gold bulls and blue waterfalls. Empowered women build wealth. Together we thrive. Women are unstoppable. Success is our birthright.",
+  sizes: "100vw",
+};
+
+const { props: { alt: heroAlt, ...desktopImageProps } } = getImageProps({
+  ...heroImageOptions,
+  src: queensArtwork,
+  className: "queens-hero-artwork",
+  fetchPriority: "high",
+  loading: "eager",
+});
+
+const { props: mobileImageProps } = getImageProps({
+  ...heroImageOptions,
+  src: mobileQueensArtwork,
+});
 
 export function HeroSection() {
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
@@ -48,14 +67,16 @@ export function HeroSection() {
       </h1>
 
       <div className="queens-hero-stage">
-        <Image
-          src={queensArtwork}
-          alt="Five women framed by gold bulls and blue waterfalls. Empowered women build wealth. Together we thrive. Women are unstoppable. Success is our birthright."
-          className="queens-hero-artwork"
-          sizes="100vw"
-          fetchPriority="high"
-          loading="eager"
-        />
+        <picture className="block">
+          <source
+            media="(max-width: 620px)"
+            srcSet={mobileImageProps.srcSet}
+            sizes={mobileImageProps.sizes}
+            width={mobileImageProps.width}
+            height={mobileImageProps.height}
+          />
+          <img {...desktopImageProps} alt={heroAlt} />
+        </picture>
 
         <div className="queens-hero-contract" role="group" aria-labelledby="hero-contract-label">
           <span className="queens-hero-label" id="hero-contract-label">Contract address</span>
