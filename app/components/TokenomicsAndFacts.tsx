@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
 import { CheckCircle2, Flame, Shield, Sparkles } from "lucide-react";
 import {
@@ -57,7 +57,7 @@ function AnimatedSupplyCounter() {
   );
 }
 
-export function TokenomicsAndFacts() {
+export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode }) {
   const [mobileTokenVisible, setMobileTokenVisible] = useState(true);
   const [videoFailed, setVideoFailed] = useState(false);
 
@@ -158,6 +158,8 @@ export function TokenomicsAndFacts() {
           </div>
         </div>
       </section>
+
+      {afterSupply}
 
       {/* FACTS CHECK & TRUE BURN MECHANISM VIDEO SECTION */}
       <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#08070c]">

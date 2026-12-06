@@ -3,6 +3,8 @@ import dedicationBanner from "../public/images/survivor-dedication-banner.png";
 import mobileDedicationBanner from "../public/images/survivor-dedication-banner-mobile.png";
 import welcomeBanner from "../public/images/survivor-queens-welcome-banner.png";
 import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner-mobile.png";
+import narrativeBanner from "../public/images/survivor-changing-the-narrative-banner.png";
+import mobileNarrativeBanner from "../public/images/survivor-changing-the-narrative-banner-mobile.png";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
@@ -66,8 +68,18 @@ export default function Home() {
           mobile={mobileWelcomeBanner}
           alt="Seven women in gold-trimmed attire. Survivor Queens are educated, informed and empowered."
         />
-        <ChangingTheNarrative />
-        <TokenomicsAndFacts />
+        <TokenomicsAndFacts
+          afterSupply={
+            <>
+              <ChangingTheNarrative />
+              <ResponsiveBanner
+                desktop={narrativeBanner}
+                mobile={mobileNarrativeBanner}
+                alt="Women are changing the narrative. Independent, educated, financially empowered and globally united."
+              />
+            </>
+          }
+        />
         <LetterAndEcosystem />
         <HowToBuyAndFooter />
       </main>
