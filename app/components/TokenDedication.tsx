@@ -11,14 +11,17 @@ export function TokenDedication() {
   return (
     <section className="dedication-section" aria-labelledby="token-dedication-title">
       <div className="dedication-inner">
+        <header className="dedication-header">
+          <p className="dedication-kicker">THE FIRST TOKEN EVER DEDICATED</p>
+          <h2 id="token-dedication-title" className="dedication-title">
+            <span className="dedication-title-line">IN HONOR</span>{" "}
+            <span className="dedication-title-line dedication-gold">OF WOMEN:</span>
+          </h2>
+          <div className="dedication-rule" aria-hidden="true" />
+        </header>
+
         <div className="dedication-feature">
           <div className="dedication-copy">
-            <h2 id="token-dedication-title" className="dedication-title">
-              <span className="dedication-kicker">THE FIRST TOKEN EVER DEDICATED</span>{" "}
-              <span className="dedication-title-line">IN HONOR</span>{" "}
-              <span className="dedication-title-line dedication-gold">OF WOMEN:</span>
-            </h2>
-            <div className="dedication-rule" aria-hidden="true" />
             <div className="dedication-description">
               <p>{dedication}</p>
               <p>{foundation}</p>

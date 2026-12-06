@@ -21,6 +21,13 @@
   column-gap: clamp(1.5rem, 4vw, 4.5rem);
 }
 
+.dedication-header {
+  max-width: 60rem;
+  margin-inline: auto;
+  margin-block-end: clamp(2rem, 4.5vw, 3.5rem);
+  text-align: center;
+}
+
 .dedication-copy {
   position: relative;
   z-index: 1;
@@ -28,55 +35,73 @@
 }
 
 .dedication-title {
-  font-family: var(--font-cinzel), Georgia, serif;
-  font-size: clamp(2.4rem, 6vw, 5.8rem);
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: clamp(2.15rem, 6.2vw, 4.75rem);
   font-weight: 800;
-  line-height: 0.99;
-  letter-spacing: -0.055em;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .dedication-kicker {
-  display: block;
-  margin-block-end: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block-end: 0.9rem;
   color: #ffe8ad;
   font-family: var(--font-jakarta), sans-serif;
-  font-size: clamp(0.8rem, 1.35vw, 1rem);
+  font-size: clamp(0.78rem, 1.25vw, 0.98rem);
   font-weight: 800;
   line-height: 1.5;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.26em;
   text-shadow: 0 2px 12px rgba(2, 5, 16, 0.95);
+}
+
+.dedication-kicker::before,
+.dedication-kicker::after {
+  display: inline-block;
+  width: clamp(1.25rem, 4vw, 3.5rem);
+  height: 1px;
+  content: "";
+}
+
+.dedication-kicker::before {
+  background: linear-gradient(270deg, #e7ba78, transparent);
+}
+
+.dedication-kicker::after {
+  background: linear-gradient(90deg, #e7ba78, transparent);
 }
 
 .dedication-title-line {
   display: block;
   color: #ffffff;
-  text-shadow: 0 3px 18px rgba(2, 5, 16, 0.95), 0 1px 4px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 4px 22px rgba(2, 5, 16, 0.95), 0 1px 4px rgba(0, 0, 0, 0.95);
 }
 
 .dedication-gold {
-  padding-block-end: 0.1em;
-  color: #ffe28a;
+  padding-block-end: 0.08em;
+  color: #ffe38e;
   text-shadow:
     0 0 28px rgba(255, 214, 102, 0.45),
-    0 3px 16px rgba(2, 5, 16, 0.95);
+    0 4px 18px rgba(2, 5, 16, 0.95);
 }
 
 .dedication-rule {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.65rem;
-  width: min(12rem, 50%);
-  margin-block: clamp(1.15rem, 2.5vw, 2rem);
-  transform-origin: left;
+  width: min(18rem, 60%);
+  margin: clamp(1.15rem, 2.2vw, 1.75rem) auto 0;
+  transform-origin: center;
 }
 
 .dedication-rule::before {
-  width: 0.38rem;
-  aspect-ratio: 1;
-  flex: none;
-  rotate: 45deg;
-  background: #f2ce8f;
-  box-shadow: 0 0 0.8rem #e5ae7190;
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(270deg, #dcb374, transparent);
   content: "";
 }
 
@@ -288,7 +313,7 @@
   }
 
   .dedication-title {
-    font-size: clamp(2.6rem, 10vw, 4.5rem);
+    font-size: clamp(2rem, 8.2vw, 3.6rem);
   }
 
   .dedication-artwork {
