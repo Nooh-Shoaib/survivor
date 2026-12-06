@@ -130,6 +130,75 @@ export function SectionHeading({
   );
 }
 
+interface SectionTitleStripProps {
+  id?: string;
+  title: string;
+  tagline: string;
+  className?: string;
+}
+
+export function SectionTitleStrip({
+  id,
+  title,
+  tagline,
+  className = "",
+}: SectionTitleStripProps) {
+  return (
+    <header className={`kw-title-strip ${className}`}>
+      <div className="kw-title-strip-inner">
+        <h2 id={id} className="kw-title-heading">
+          {title}
+        </h2>
+        <p className="kw-title-tagline">
+          <span aria-hidden="true">★</span>{" "}
+          <span>{tagline}</span>{" "}
+          <span aria-hidden="true">★</span>
+        </p>
+        <span aria-hidden="true" className="kw-title-underline" />
+      </div>
+    </header>
+  );
+}
+
+const TICKER_ITEMS = [
+  { text: "TOTAL SUPPLY: 10,000,000,000", color: "text-[#ffd55e]" },
+  { text: "LP LOCKED FOR 100 YEARS", color: "text-[#ff6358]" },
+  { text: "CONTRACT RENOUNCED", color: "text-[#f4f7ff]" },
+  { text: "1% BUY & 1% SELL TRUE BURN", color: "text-[#ffd55e]" },
+  { text: "100% SENT TO LIQUIDITY POOL", color: "text-[#4ade80]" },
+  { text: "TAX WALLET BLACKLISTED", color: "text-[#f4f7ff]" },
+  { text: "0% TEAM TOKENS • NO PRESALE • NO WHITELIST", color: "text-[#ff6358]" },
+] as const;
+
+export function TokenomicsTicker() {
+  const repeated = [...TICKER_ITEMS, ...TICKER_ITEMS];
+  return (
+    <div
+      aria-label="SURVIVOR tokenomics highlights"
+      className="kw-ticker font-[family-name:var(--font-jakarta)]"
+    >
+      <div className="kw-ticker-track">
+        {repeated.map((item, idx) => (
+          <span
+            key={`${item.text}-${idx}`}
+            aria-hidden={idx >= TICKER_ITEMS.length}
+            className="inline-flex items-center shrink-0"
+          >
+            <span
+              className={`px-5 sm:px-7 text-sm sm:text-base md:text-lg lg:text-xl font-extrabold tracking-[0.12em] uppercase whitespace-nowrap ${item.color}`}
+            >
+              {item.text}
+            </span>
+            <span aria-hidden="true" className="text-[#f4f7ff]/85 text-sm sm:text-base">
+              •
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 interface TiltFrameProps {
   src: string;
   alt: string;

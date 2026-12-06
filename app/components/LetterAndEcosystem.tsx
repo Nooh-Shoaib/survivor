@@ -6,24 +6,18 @@ import { TwitterXIcon, YoutubeBrandIcon } from "./BrandIcons";
 import { ECOSYSTEM_TOKENS } from "../data/survivorContent";
 import {
   GoldDivider,
-  SectionHeading,
+  SectionTitleStrip,
 } from "./MotionPrimitives";
 
 export function LetterAndEcosystem() {
   return (
-    <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#050507] desktop-text-wave">
-      <div className="relative z-10 max-w-7xl mx-auto">
-        <SectionHeading
-          eyebrow="Ecosystem Partners"
-          title={
-            <>
-              BULLRUN{" "}
-              <span className="gold-text-gradient">ECOSYSTEM TOKENS</span>
-            </>
-          }
-        />
-
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <section className="relative pb-24 sm:pb-32 pt-0 px-0 overflow-hidden bg-[#050507] desktop-text-wave">
+      <SectionTitleStrip
+        title="BULLRUN ECOSYSTEM TOKENS"
+        tagline="SURVIVOR • BULLRUN • KILLER WHALE"
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {ECOSYSTEM_TOKENS.map((token, idx) => (
             <motion.div
               key={token.name}

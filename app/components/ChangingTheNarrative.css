@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: clamp(4.25rem, 8vw, 8rem) clamp(1.25rem, 5vw, 5rem);
+  padding: 0 0 clamp(4.25rem, 8vw, 8rem);
   background:
     radial-gradient(ellipse at 12% 74%, #342037 0%, transparent 54%),
     radial-gradient(ellipse at 85% 0%, #302012 0%, transparent 47%),
@@ -26,6 +26,7 @@
   gap: clamp(2.25rem, 5vw, 5.75rem);
   max-width: 78rem;
   margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem) 0;
 }
 
 .narrative-heading {

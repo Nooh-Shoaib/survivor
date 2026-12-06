@@ -11,7 +11,7 @@ import {
 import {
   GoldDivider,
   LuxuryReveal,
-  SectionHeading,
+  SectionTitleStrip,
 } from "./MotionPrimitives";
 import "./TokenomicsSection.css";
 
@@ -94,14 +94,13 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
         aria-labelledby="tokenomics-title"
         className="ts-section"
       >
+        <SectionTitleStrip
+          title="SURVIVOR SOLID TOKENOMICS"
+          tagline="TOTAL SUPPLY 10,000,000,000 • CONTRACT RENOUNCED • LP LOCKED 100 YEARS"
+        />
         <div aria-hidden="true" className="ts-orbit-bg" />
 
-        <div className="relative z-10 max-w-7xl mx-auto">
-          {/* Editorial Kicker */}
-          <LuxuryReveal direction="down" className="flex justify-center mb-6">
-            <span className="ts-kicker">Solid Tokenomics</span>
-          </LuxuryReveal>
-
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
           {/* Heroic Supply Monolith */}
           <LuxuryReveal direction="up" delay={0.06}>
             <div className="ts-monolith p-7 sm:p-10 lg:p-12">
@@ -237,18 +236,13 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
       {afterSupply}
 
       {/* FACTS CHECK SECTION */}
-      <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#08070c] desktop-text-wave">
-        <div className="relative z-10 max-w-6xl mx-auto">
-          <SectionHeading
-            eyebrow="Verified Foundation"
-            title={
-              <>
-                <span className="gold-text-gradient">FACTS</span> CHECK
-              </>
-            }
-          />
-
-          <div className="mt-10 luxury-glass-gold rounded-[2rem] p-6 sm:p-10 shadow-[0_0_60px_rgba(212,175,55,0.16)]">
+      <section className="relative pb-24 sm:pb-32 pt-0 px-0 overflow-hidden bg-[#08070c] desktop-text-wave">
+        <SectionTitleStrip
+          title="SURVIVOR FACTS CHECK"
+          tagline="AUDIT COMPLETED • LP LOCKED 100 YEARS • COMMUNITY DRIVEN"
+        />
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+          <div className="luxury-glass-gold rounded-[2rem] p-6 sm:p-10 shadow-[0_0_60px_rgba(212,175,55,0.16)]">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
               {FACTS_CHECK_ITEMS.map((item, idx) => {
                 const isLastOdd =

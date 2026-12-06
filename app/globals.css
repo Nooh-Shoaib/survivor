@@ -297,3 +297,97 @@ html:has(dialog[data-site-intro][open]) {
       url("/images/desktop-wave-bg.jpg") center / 100% 100% no-repeat;
   }
 }
+
+/* Full-width Killer Whale style section header strip */
+.kw-title-strip {
+  position: relative;
+  width: 100%;
+  padding: clamp(1.75rem, 3.6vw, 2.85rem) clamp(1rem, 4vw, 2rem) clamp(1.6rem, 3.2vw, 2.5rem);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.34);
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(22, 44, 98, 0.48) 0%, transparent 72%),
+    linear-gradient(180deg, #040814 0%, #091228 52%, #040712 100%);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 240, 195, 0.08),
+    0 14px 36px -10px rgba(0, 0, 0, 0.78);
+  text-align: center;
+}
+
+.kw-title-strip-inner {
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.kw-title-heading {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: clamp(1.6rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f4f7ff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+}
+
+.kw-title-tagline {
+  margin-top: 0.7rem;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: clamp(0.78rem, 1.45vw, 1.12rem);
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffd55e;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92);
+}
+
+.kw-title-underline {
+  display: block;
+  width: clamp(6rem, 16vw, 11rem);
+  height: 2.5px;
+  margin: clamp(0.85rem, 1.7vw, 1.2rem) auto 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+}
+
+/* Infinite Horizontal Marquee Ticker */
+.kw-ticker {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  background: linear-gradient(180deg, #04060d 0%, #070b18 50%, #03050a 100%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.kw-ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: kw-marquee 32s linear infinite;
+}
+
+.kw-ticker:hover .kw-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-ticker-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    row-gap: 0.35rem;
+  }
+}
+
+@keyframes kw-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

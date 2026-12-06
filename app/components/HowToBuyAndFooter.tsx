@@ -11,7 +11,6 @@ import {
   LineChart,
   Mail,
   Send,
-  ShieldAlert,
   ShieldCheck,
   Wallet,
 } from "lucide-react";
@@ -26,7 +25,7 @@ import {
   HOW_TO_BUY_STEPS,
   SURVIVOR_LINKS,
 } from "../data/survivorContent";
-import { GoldDivider, LuxuryReveal } from "./MotionPrimitives";
+import { LuxuryReveal, SectionTitleStrip } from "./MotionPrimitives";
 import "./HowToBuy.css";
 
 function renderStepIcon(step: string, icon: string | null, title: string) {
@@ -90,31 +89,17 @@ export function HowToBuyAndFooter() {
         aria-labelledby="how-to-buy-title"
         className="htb-section"
       >
+        <SectionTitleStrip
+          id="how-to-buy-title"
+          title="HOW TO BUY SURVIVOR TOKEN"
+          tagline="ETHEREUM ERC-20 • 1% TRUE BURN • SET 2% SLIPPAGE"
+        />
         <div aria-hidden="true" className="htb-rings" />
 
-        <div className="relative z-10 max-w-7xl mx-auto">
-          {/* Centered Full-Width Section Header Title (Killer Whale style) */}
-          <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
-            <LuxuryReveal direction="down" duration={0.6}>
-              <span className="htb-kicker justify-center">Acquisition Guide</span>
-            </LuxuryReveal>
-
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
             <LuxuryReveal direction="up" delay={0.08}>
-              <h2
-                id="how-to-buy-title"
-                className="mt-4 font-[family-name:var(--font-jakarta)] text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-[0.02em] uppercase leading-[1.02] text-[#ffffff] drop-shadow-[0_4px_22px_rgba(2,5,16,0.95)]"
-              >
-                <span className="block">HOW TO BUY</span>
-                <span className="block text-[#ffe38e] drop-shadow-[0_0_28px_rgba(255,214,102,0.38)]">
-                  SURVIVOR TOKEN
-                </span>
-              </h2>
-            </LuxuryReveal>
-
-            <GoldDivider className="my-6 max-w-md" />
-
-            <LuxuryReveal direction="up" delay={0.14}>
-              <p className="max-w-2xl mx-auto font-[family-name:var(--font-lora)] text-base sm:text-lg font-bold leading-relaxed text-[#ffffff] drop-shadow-[0_2px_12px_rgba(2,5,16,0.95)]">
+              <p className="font-[family-name:var(--font-lora)] text-base sm:text-lg font-bold leading-relaxed text-[#ffffff] drop-shadow-[0_2px_12px_rgba(2,5,16,0.95)]">
                 Join the SURVIVOR movement on Ethereum in four straightforward
                 steps. Prepare your wallet, copy the verified contract below,
                 and complete your swap on Uniswap.
@@ -398,21 +383,15 @@ export function HowToBuyAndFooter() {
       </section>
 
       {/* DISCLAIMER SECTION */}
-      <section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#131008] to-[#080705] desktop-text-wave">
-        <div className="max-w-5xl mx-auto text-center">
-          <LuxuryReveal direction="down" className="flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#fceaa6] text-[11px] font-semibold tracking-[0.28em] uppercase mb-4">
-              <ShieldAlert className="w-3.5 h-3.5 text-[#d4af37]" />
-              <span>Important Notice</span>
-            </div>
-            <h2 className="font-[family-name:var(--font-cinzel)] text-3xl sm:text-4xl font-bold tracking-[0.14em] uppercase text-[#f7f4ec]">
-              DISCLAIMER
-            </h2>
-          </LuxuryReveal>
-
-          <LuxuryReveal direction="up" delay={0.12} className="mt-8">
+      <section className="relative pb-20 sm:pb-24 pt-0 px-0 bg-gradient-to-b from-[#131008] to-[#080705] desktop-text-wave">
+        <SectionTitleStrip
+          title="IMPORTANT DISCLAIMER"
+          tagline="COMMUNITY DRIVEN • INFORMATIONAL PURPOSE • NOT FINANCIAL ADVICE"
+        />
+        <div className="max-w-5xl mx-auto text-center px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
+          <LuxuryReveal direction="up" delay={0.1}>
             <div className="luxury-glass rounded-3xl p-7 sm:p-10 border border-[#d4af37]/50">
-              <p className="font-[family-name:var(--font-lora)] text-sm sm:text-lg font-semibold text-[#f7f2e8] leading-relaxed">
+              <p className="font-[family-name:var(--font-lora)] text-sm sm:text-lg font-bold text-[#ffffff] leading-relaxed">
                 {DISCLAIMER_TEXT}
               </p>
             </div>

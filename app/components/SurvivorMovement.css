@@ -4,7 +4,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: clamp(4rem, 8vw, 8rem) clamp(1.25rem, 5vw, 5rem);
+  padding: 0 0 clamp(4rem, 8vw, 8rem);
   background:
     radial-gradient(ellipse at 50% 0%, #46302385, transparent 48%),
     radial-gradient(ellipse at 50% 44%, #101d33, transparent 73%),
@@ -27,6 +27,7 @@
 .movement-inner {
   max-width: 76rem;
   margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem) 0;
 }
 
 .movement-header {

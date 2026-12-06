@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 5vw, 5rem);
+  padding: 0 0 clamp(4rem, 8vw, 7.5rem);
   background:
     radial-gradient(ellipse at 78% 41%, #13223b 0%, #0c1223 27%, transparent 57%),
     linear-gradient(180deg, #080810, #090912 70%, #050507);
@@ -12,6 +12,7 @@
 .dedication-inner {
   max-width: 78rem;
   margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem) 0;
 }
 
 .dedication-feature {

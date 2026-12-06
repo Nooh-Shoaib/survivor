@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Globe, Venus } from "lucide-react";
 import portrait from "../../public/images/newimg.png";
 import { TOKEN_DEDICATION_LINES } from "../data/survivorContent";
+import { SectionTitleStrip } from "./MotionPrimitives";
 import "./TokenDedication.css";
 
 const [dedication, foundation, statement, inclusion, empowerment] =
@@ -10,16 +11,12 @@ const [dedication, foundation, statement, inclusion, empowerment] =
 export function TokenDedication() {
   return (
     <section className="dedication-section" aria-labelledby="token-dedication-title">
+      <SectionTitleStrip
+        id="token-dedication-title"
+        title="IN HONOR OF WOMEN:"
+        tagline="THE FIRST TOKEN EVER DEDICATED • BUILT ON SOLID TOKENOMICS"
+      />
       <div className="dedication-inner">
-        <header className="dedication-header">
-          <p className="dedication-kicker">THE FIRST TOKEN EVER DEDICATED</p>
-          <h2 id="token-dedication-title" className="dedication-title">
-            <span className="dedication-title-line">IN HONOR</span>{" "}
-            <span className="dedication-title-line dedication-gold">OF WOMEN:</span>
-          </h2>
-          <div className="dedication-rule" aria-hidden="true" />
-        </header>
-
         <div className="dedication-feature">
           <div className="dedication-copy">
             <div className="dedication-description">

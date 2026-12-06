@@ -5,9 +5,15 @@ import welcomeBanner from "../public/images/survivor-queens-welcome-banner.png";
 import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner-mobile.png";
 import narrativeBanner from "../public/images/survivor-changing-the-narrative-banner.png";
 import mobileNarrativeBanner from "../public/images/survivor-changing-the-narrative-banner-mobile.png";
+import tokenomicsBanner from "../public/images/tokenomics-banner.jpg";
+import mobileTokenomicsBanner from "../public/images/tokenomics-banner-mobile.jpg";
+import ecosystemBanner from "../public/images/ecosystem-showcase.jpg";
+import howToBuyBanner from "../public/images/how-to-buy-banner.jpg";
+import mobileHowToBuyBanner from "../public/images/how-to-buy-banner-mobile.jpg";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
+import { TokenomicsTicker } from "./components/MotionPrimitives";
 import { TokenDedication } from "./components/TokenDedication";
 import { SurvivorMovement } from "./components/SurvivorMovement";
 import { ChangingTheNarrative } from "./components/ChangingTheNarrative";
@@ -22,7 +28,7 @@ function ResponsiveBanner({
   alt,
 }: {
   desktop: StaticImageData;
-  mobile: StaticImageData;
+  mobile?: StaticImageData;
   alt: string;
 }) {
   const sizes = "100vw";
@@ -32,17 +38,21 @@ function ResponsiveBanner({
     sizes,
     className: "block h-auto w-full",
   });
-  const { props: { srcSet: mobileSrcSet } } = getImageProps({ src: mobile, alt, sizes });
+  const mobileSrcSet = mobile
+    ? getImageProps({ src: mobile, alt, sizes }).props.srcSet
+    : undefined;
 
   return (
     <picture className="home-banner relative block">
-      <source
-        media="(max-width: 620px)"
-        srcSet={mobileSrcSet}
-        sizes={sizes}
-        width={mobile.width}
-        height={mobile.height}
-      />
+      {mobile && mobileSrcSet && (
+        <source
+          media="(max-width: 620px)"
+          srcSet={mobileSrcSet}
+          sizes={sizes}
+          width={mobile.width}
+          height={mobile.height}
+        />
+      )}
       <img {...desktopProps} alt={imageAlt} />
     </picture>
   );
@@ -56,6 +66,7 @@ export default function Home() {
       <Navbar />
       <main className="home-section-stack relative z-10">
         <HeroSection />
+        <TokenomicsTicker />
         <TokenDedication />
         <ResponsiveBanner
           desktop={dedicationBanner}
@@ -74,6 +85,11 @@ export default function Home() {
           mobile={mobileNarrativeBanner}
           alt="Women are changing the narrative. Independent, educated, financially empowered and globally united."
         />
+        <ResponsiveBanner
+          desktop={tokenomicsBanner}
+          mobile={mobileTokenomicsBanner}
+          alt="SURVIVOR.WS Tokenomics overview featuring 10,000,000,000 total supply, fair launch, 100-year LP lock, 1% true burn, and contract renounced."
+        />
         <TokenomicsAndFacts
         // afterSupply={
         //   <>
@@ -81,7 +97,16 @@ export default function Home() {
         //   </>
         // }
         />
+        <ResponsiveBanner
+          desktop={ecosystemBanner}
+          alt="Bullrun Ecosystem uniting BULLRUN.LIFE, SURVIVOR.WS, and KILLERWHALE.FUN"
+        />
         <LetterAndEcosystem />
+        <ResponsiveBanner
+          desktop={howToBuyBanner}
+          mobile={mobileHowToBuyBanner}
+          alt="Four-step how-to-buy guide featuring MetaMask, ETH, Uniswap, and SURVIVOR gold coins."
+        />
         <HowToBuyAndFooter />
       </main>
     </div>

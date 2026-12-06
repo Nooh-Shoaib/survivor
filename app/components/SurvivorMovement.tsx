@@ -1,21 +1,16 @@
 import { KeyRound, Network, Sprout } from "lucide-react";
+import { SectionTitleStrip } from "./MotionPrimitives";
 import "./SurvivorMovement.css";
 
 export function SurvivorMovement() {
   return (
     <section className="movement-section" aria-labelledby="movement-title">
+      <SectionTitleStrip
+        id="movement-title"
+        title="SURVIVOR WOMEN TOKEN IS A MOVEMENT."
+        tagline="EMPOWERING WOMEN • TRANSFORMING THE FUTURE OF FINANCE"
+      />
       <div className="movement-inner">
-        <header className="movement-header">
-          <div className="movement-ornament" aria-hidden="true"><span /></div>
-          <h2 id="movement-title" className="movement-title">
-            <span>SURVIVOR WOMEN TOKEN</span>{" "}
-            <em>IS A MOVEMENT.</em>
-          </h2>
-          <p className="movement-subtitle">
-            EMPOWERING WOMEN. TRANSFORMING THE FUTURE OF FINANCE.
-          </p>
-        </header>
-
         <div className="movement-pillars">
           <div className="movement-pillar">
             <KeyRound className="movement-icon" aria-hidden="true" />
