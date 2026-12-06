@@ -7,7 +7,6 @@ import narrativeBanner from "../public/images/survivor-changing-the-narrative-ba
 import mobileNarrativeBanner from "../public/images/survivor-changing-the-narrative-banner-mobile.png";
 import tokenomicsBanner from "../public/images/tokenomics-banner.jpg";
 import mobileTokenomicsBanner from "../public/images/tokenomics-banner-mobile.jpg";
-import ecosystemBanner from "../public/images/ecosystem-showcase.jpg";
 import howToBuyBanner from "../public/images/how-to-buy-banner.jpg";
 import mobileHowToBuyBanner from "../public/images/how-to-buy-banner-mobile.jpg";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
@@ -17,7 +16,10 @@ import { TokenomicsTicker } from "./components/MotionPrimitives";
 import { TokenDedication } from "./components/TokenDedication";
 import { SurvivorMovement } from "./components/SurvivorMovement";
 import { ChangingTheNarrative } from "./components/ChangingTheNarrative";
-import { TokenomicsAndFacts } from "./components/TokenomicsAndFacts";
+import {
+  FactsCheckSection,
+  TokenomicsSection,
+} from "./components/TokenomicsAndFacts";
 import { LetterAndEcosystem } from "./components/LetterAndEcosystem";
 import { HowToBuyAndFooter } from "./components/HowToBuyAndFooter";
 import { SiteIntro } from "./components/SiteIntro";
@@ -85,22 +87,13 @@ export default function Home() {
           mobile={mobileNarrativeBanner}
           alt="Women are changing the narrative. Independent, educated, financially empowered and globally united."
         />
+        <FactsCheckSection />
         <ResponsiveBanner
           desktop={tokenomicsBanner}
           mobile={mobileTokenomicsBanner}
           alt="SURVIVOR.WS Tokenomics overview featuring 10,000,000,000 total supply, fair launch, 100-year LP lock, 1% true burn, and contract renounced."
         />
-        <TokenomicsAndFacts
-        // afterSupply={
-        //   <>
-
-        //   </>
-        // }
-        />
-        <ResponsiveBanner
-          desktop={ecosystemBanner}
-          alt="Bullrun Ecosystem uniting BULLRUN.LIFE, SURVIVOR.WS, and KILLERWHALE.FUN"
-        />
+        <TokenomicsSection />
         <LetterAndEcosystem />
         <ResponsiveBanner
           desktop={howToBuyBanner}

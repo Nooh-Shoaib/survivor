@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Send, Globe } from "lucide-react";
+import ecosystemBanner from "../../public/images/ecosystem-showcase.jpg";
 import { TwitterXIcon, YoutubeBrandIcon } from "./BrandIcons";
 import { ECOSYSTEM_TOKENS } from "../data/survivorContent";
 import {
@@ -14,9 +16,17 @@ export function LetterAndEcosystem() {
     <section className="relative pb-24 sm:pb-32 pt-0 px-0 overflow-hidden bg-[#050507] desktop-text-wave">
       <SectionTitleStrip
         title="BULLRUN ECOSYSTEM TOKENS"
-        tagline="SURVIVOR • BULLRUN • KILLER WHALE"
+        tagline="BULLRUN • SURVIVOR • KILLER WHALE"
       />
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14">
+      <div className="relative border-b border-[#d4af37]/30">
+        <Image
+          src={ecosystemBanner}
+          alt="Bullrun Ecosystem uniting BULLRUN.LIFE, SURVIVOR.WS, and KILLERWHALE.FUN"
+          sizes="100vw"
+          className="block w-full h-auto"
+        />
+      </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {ECOSYSTEM_TOKENS.map((token, idx) => (
             <motion.div
@@ -46,7 +56,7 @@ export function LetterAndEcosystem() {
                 href={token.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-[family-name:var(--font-cinzel)] text-2xl sm:text-3xl font-extrabold tracking-[0.12em] uppercase gold-text-gradient hover:opacity-90 transition-opacity"
+                className="font-[family-name:var(--font-cinzel)] text-xl sm:text-2xl lg:text-[1.65rem] font-extrabold tracking-[0.1em] uppercase whitespace-nowrap gold-text-gradient hover:opacity-90 transition-opacity"
               >
                 {token.name}
               </a>

@@ -83,7 +83,7 @@ function AnimatedSupplyCounter() {
   );
 }
 
-export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode }) {
+export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) {
   const [mobileTokenVisible, setMobileTokenVisible] = useState(true);
 
   return (
@@ -234,58 +234,70 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
       </section>
 
       {afterSupply}
+    </>
+  );
+}
 
-      {/* FACTS CHECK SECTION */}
-      <section className="relative pb-24 sm:pb-32 pt-0 px-0 overflow-hidden bg-[#08070c] desktop-text-wave">
-        <SectionTitleStrip
-          title="SURVIVOR FACTS CHECK"
-          tagline="AUDIT COMPLETED • LP LOCKED 100 YEARS • COMMUNITY DRIVEN"
-        />
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
-          <div className="luxury-glass-gold rounded-[2rem] p-6 sm:p-10 shadow-[0_0_60px_rgba(212,175,55,0.16)]">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
-              {FACTS_CHECK_ITEMS.map((item, idx) => {
-                const isLastOdd =
-                  FACTS_CHECK_ITEMS.length % 2 === 1 &&
-                  idx === FACTS_CHECK_ITEMS.length - 1;
+export function FactsCheckSection() {
+  return (
+    <section className="relative pb-24 sm:pb-32 pt-0 px-0 overflow-hidden bg-[#08070c] desktop-text-wave">
+      <SectionTitleStrip
+        title="SURVIVOR FACTS CHECK"
+        tagline="AUDIT COMPLETED • LP LOCKED 100 YEARS • COMMUNITY DRIVEN"
+      />
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+        <div className="luxury-glass-gold rounded-[2rem] p-6 sm:p-10 shadow-[0_0_60px_rgba(212,175,55,0.16)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+            {FACTS_CHECK_ITEMS.map((item, idx) => {
+              const isLastOdd =
+                FACTS_CHECK_ITEMS.length % 2 === 1 &&
+                idx === FACTS_CHECK_ITEMS.length - 1;
 
-                return (
-                  <motion.div
-                    key={item.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: idx * 0.04,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    whileHover={{ y: -2 }}
-                    className={`flex items-center gap-3.5 px-5 py-3.5 rounded-xl bg-[#070a16]/85 border border-[#d4af37]/30 hover:border-[#fceaa6]/65 transition-colors ${isLastOdd ? "md:col-span-2 md:max-w-lg md:mx-auto md:w-full" : ""
-                      }`}
-                  >
-                    {item.icon === "flame" ? (
-                      <span className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center shrink-0">
-                        <Flame className="w-4 h-4 text-amber-400" />
-                      </span>
-                    ) : (
-                      <span className="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-400/55 flex items-center justify-center shrink-0">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                      </span>
-                    )}
-                    <span className="font-[family-name:var(--font-lora)] text-base sm:text-lg font-bold text-[#ffffff] tracking-wide">
-                      {item.label}{" "}
-                      <span className="ml-1" aria-hidden="true">
-                        {item.icon === "flame" ? "🔥" : "✅"}
-                      </span>
+              return (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: idx * 0.04,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -2 }}
+                  className={`flex items-center gap-3.5 px-5 py-3.5 rounded-xl bg-[#070a16]/85 border border-[#d4af37]/30 hover:border-[#fceaa6]/65 transition-colors ${isLastOdd ? "md:col-span-2 md:max-w-lg md:mx-auto md:w-full" : ""
+                    }`}
+                >
+                  {item.icon === "flame" ? (
+                    <span className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center shrink-0">
+                      <Flame className="w-4 h-4 text-amber-400" />
                     </span>
-                  </motion.div>
-                );
-              })}
-            </div>
+                  ) : (
+                    <span className="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-400/55 flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    </span>
+                  )}
+                  <span className="font-[family-name:var(--font-lora)] text-base sm:text-lg font-bold text-[#ffffff] tracking-wide">
+                    {item.label}{" "}
+                    <span className="ml-1" aria-hidden="true">
+                      {item.icon === "flame" ? "🔥" : "✅"}
+                    </span>
+                  </span>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
+
+export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode }) {
+  return (
+    <>
+      <TokenomicsSection afterSupply={afterSupply} />
+      <FactsCheckSection />
     </>
   );
 }

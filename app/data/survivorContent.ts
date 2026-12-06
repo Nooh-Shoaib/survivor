@@ -193,17 +193,6 @@ export const LETTER_PORTRAITS = [
 
 export const ECOSYSTEM_TOKENS = [
   {
-    name: "SURVIVOR",
-    href: "https://survivor.ws/",
-    image: SURVIVOR_ASSETS.ecoSurvivorGif,
-    socials: {
-      website: "https://survivor.ws/",
-      twitter: "https://twitter.com/SURVIVOR_ws/",
-      telegram: SURVIVOR_LINKS.telegram,
-      youtube: SURVIVOR_LINKS.youtubeWomen,
-    },
-  },
-  {
     name: "BULLRUN",
     href: "https://bullrun.life/",
     image: SURVIVOR_ASSETS.ecoBullrunGif,
@@ -212,6 +201,17 @@ export const ECOSYSTEM_TOKENS = [
       twitter: "https://twitter.com/BullrunLife/",
       telegram: "https://t.me/BullrunLife",
       youtube: "https://youtube.com/@SteveBullRun?si=3gwdJSYpxow7qd-a",
+    },
+  },
+  {
+    name: "SURVIVOR",
+    href: "https://survivor.ws/",
+    image: SURVIVOR_ASSETS.ecoSurvivorGif,
+    socials: {
+      website: "https://survivor.ws/",
+      twitter: "https://twitter.com/SURVIVOR_ws/",
+      telegram: SURVIVOR_LINKS.telegram,
+      youtube: SURVIVOR_LINKS.youtubeWomen,
     },
   },
   {

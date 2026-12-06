@@ -11,17 +11,11 @@ export function ChangingTheNarrative() {
         tagline="STRENGTH • RESILIENCE • BREAKING STEREOTYPES"
       />
       <div className="narrative-inner">
-        <div className="narrative-heading" aria-hidden="true">
-          <p className="narrative-title">
-            <span className="narrative-kicker">SURVIVOR WOMEN</span>{" "}
-            <span className="narrative-display">CHANGING</span>{" "}
-            <span className="narrative-gold">THE NARRATIVE</span>
-          </p>
-        </div>
-
         <div className="narrative-copy">
           {NARRATIVE_PARAGRAPHS.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <div key={paragraph} className="narrative-card">
+              <p>{paragraph}</p>
+            </div>
           ))}
         </div>
       </div>
