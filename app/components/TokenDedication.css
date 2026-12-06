@@ -22,7 +22,7 @@
 }
 
 .dedication-header {
-  max-width: 60rem;
+  max-width: 72rem;
   margin-inline: auto;
   margin-block-end: clamp(2rem, 4.5vw, 3.5rem);
   text-align: center;
@@ -36,11 +36,12 @@
 
 .dedication-title {
   font-family: var(--font-jakarta), sans-serif;
-  font-size: clamp(2.15rem, 6.2vw, 4.75rem);
+  font-size: clamp(1.25rem, 5vw, 4.25rem);
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1.08;
   letter-spacing: 0.02em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .dedication-kicker {
@@ -75,7 +76,7 @@
 }
 
 .dedication-title-line {
-  display: block;
+  display: inline;
   color: #ffffff;
   text-shadow: 0 4px 22px rgba(2, 5, 16, 0.95), 0 1px 4px rgba(0, 0, 0, 0.95);
 }
@@ -310,10 +311,6 @@
 
   .dedication-copy {
     padding-block: 0;
-  }
-
-  .dedication-title {
-    font-size: clamp(2rem, 8.2vw, 3.6rem);
   }
 
   .dedication-artwork {
