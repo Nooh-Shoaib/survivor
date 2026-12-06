@@ -3,10 +3,7 @@
 import { motion } from "framer-motion";
 import { Send, Globe } from "lucide-react";
 import { TwitterXIcon, YoutubeBrandIcon } from "./BrandIcons";
-import {
-  ECOSYSTEM_TOKENS,
-  SURVIVOR_ASSETS,
-} from "../data/survivorContent";
+import { ECOSYSTEM_TOKENS } from "../data/survivorContent";
 import {
   GoldDivider,
   SectionHeading,
@@ -14,21 +11,7 @@ import {
 
 export function LetterAndEcosystem() {
   return (
-    <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#050507]">
-      {/* Background (images/bg_1230.jpg) */}
-      <div aria-hidden="true" className="absolute inset-0 z-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={SURVIVOR_ASSETS.ecosystemBackground}
-          alt=""
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-          }}
-          className="w-full h-full object-contain opacity-35"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050507] via-[#050507]/70 to-[#050507]" />
-      </div>
-
+    <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#050507] desktop-text-wave">
       <div className="relative z-10 max-w-7xl mx-auto">
         <SectionHeading
           eyebrow="Ecosystem Partners"

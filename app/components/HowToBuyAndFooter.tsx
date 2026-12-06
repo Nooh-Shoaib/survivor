@@ -24,7 +24,6 @@ import {
   CONTRACT_ADDRESS,
   DISCLAIMER_TEXT,
   HOW_TO_BUY_STEPS,
-  SURVIVOR_ASSETS,
   SURVIVOR_LINKS,
 } from "../data/survivorContent";
 import { GoldDivider, LuxuryReveal } from "./MotionPrimitives";
@@ -92,19 +91,6 @@ export function HowToBuyAndFooter() {
         className="htb-section"
       >
         <div aria-hidden="true" className="htb-rings" />
-
-        {/* Subtle restrained texture backdrop */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={SURVIVOR_ASSETS.howToBuyBackground}
-            alt=""
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
-            className="w-full h-full object-cover opacity-[0.07] mix-blend-soft-light"
-          />
-        </div>
 
         <div className="relative z-10 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
@@ -412,7 +398,7 @@ export function HowToBuyAndFooter() {
       </section>
 
       {/* DISCLAIMER SECTION */}
-      <section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#131008] to-[#080705]">
+      <section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#131008] to-[#080705] desktop-text-wave">
         <div className="max-w-5xl mx-auto text-center">
           <LuxuryReveal direction="down" className="flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#fceaa6] text-[11px] font-semibold tracking-[0.28em] uppercase mb-4">

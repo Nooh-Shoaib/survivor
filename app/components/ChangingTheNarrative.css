@@ -112,6 +112,32 @@
   top: calc(1rem + 0.75em);
 }
 
+@media (max-width: 767px) {
+  .narrative-section {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(4, 6, 14, 0.34) 0%,
+        rgba(4, 6, 14, 0.24) 50%,
+        rgba(4, 6, 14, 0.44) 100%
+      ),
+      url("/images/mobile-wave-bg.jpg") center / 100% 100% no-repeat;
+  }
+}
+
+@media (min-width: 768px) {
+  .narrative-section {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(4, 6, 14, 0.34) 0%,
+        rgba(4, 6, 14, 0.24) 50%,
+        rgba(4, 6, 14, 0.44) 100%
+      ),
+      url("/images/desktop-wave-bg.jpg") center / 100% 100% no-repeat;
+  }
+}
+
 @media (max-width: 720px) {
   .narrative-inner {
     grid-template-columns: minmax(0, 1fr);

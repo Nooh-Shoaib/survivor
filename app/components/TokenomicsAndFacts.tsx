@@ -240,7 +240,7 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
       {afterSupply}
 
       {/* FACTS CHECK & TRUE BURN MECHANISM VIDEO SECTION */}
-      <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#08070c]">
+      <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#08070c] desktop-text-wave">
         {/* Flanking Crests */}
         {/* <motion.img
           src={SURVIVOR_ASSETS.ornamentCrest}

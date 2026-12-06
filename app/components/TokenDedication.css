@@ -241,13 +241,33 @@
   stroke-width: 1.4;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .dedication-section {
     background:
-      radial-gradient(ellipse at 50% 55%, #172640, #0c1223 32%, transparent 65%),
-      linear-gradient(180deg, #080810, #050507);
+      linear-gradient(
+        180deg,
+        rgba(4, 6, 14, 0.34) 0%,
+        rgba(4, 6, 14, 0.24) 50%,
+        rgba(4, 6, 14, 0.44) 100%
+      ),
+      url("/images/mobile-wave-bg.jpg") center / 100% 100% no-repeat;
   }
+}
 
+@media (min-width: 768px) {
+  .dedication-section {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(4, 6, 14, 0.34) 0%,
+        rgba(4, 6, 14, 0.24) 50%,
+        rgba(4, 6, 14, 0.44) 100%
+      ),
+      url("/images/desktop-wave-bg.jpg") center / 100% 100% no-repeat;
+  }
+}
+
+@media (max-width: 760px) {
   .dedication-feature,
   .dedication-principles {
     grid-template-columns: 1fr;
