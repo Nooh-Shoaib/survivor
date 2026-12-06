@@ -68,17 +68,18 @@ export default function Home() {
           mobile={mobileWelcomeBanner}
           alt="Seven women in gold-trimmed attire. Survivor Queens are educated, informed and empowered."
         />
+        <ChangingTheNarrative />
+        <ResponsiveBanner
+          desktop={narrativeBanner}
+          mobile={mobileNarrativeBanner}
+          alt="Women are changing the narrative. Independent, educated, financially empowered and globally united."
+        />
         <TokenomicsAndFacts
-          afterSupply={
-            <>
-              <ChangingTheNarrative />
-              <ResponsiveBanner
-                desktop={narrativeBanner}
-                mobile={mobileNarrativeBanner}
-                alt="Women are changing the narrative. Independent, educated, financially empowered and globally united."
-              />
-            </>
-          }
+        // afterSupply={
+        //   <>
+
+        //   </>
+        // }
         />
         <LetterAndEcosystem />
         <HowToBuyAndFooter />
