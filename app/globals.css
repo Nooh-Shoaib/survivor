@@ -68,9 +68,13 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    .home-section-stack > :is(section, footer, .home-banner) {
+      view-timeline-name: --home-divider;
+    }
+
     .home-section-stack > :is(section, footer, .home-banner)::after {
       animation: home-gold-divider-sweep linear both;
-      animation-timeline: view();
+      animation-timeline: --home-divider;
     }
   }
 }
