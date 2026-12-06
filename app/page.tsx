@@ -8,6 +8,7 @@ import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { TokenDedication } from "./components/TokenDedication";
 import { SurvivorMovement } from "./components/SurvivorMovement";
+import { ChangingTheNarrative } from "./components/ChangingTheNarrative";
 import { TokenomicsAndFacts } from "./components/TokenomicsAndFacts";
 import { LetterAndEcosystem } from "./components/LetterAndEcosystem";
 import { HowToBuyAndFooter } from "./components/HowToBuyAndFooter";
@@ -65,6 +66,7 @@ export default function Home() {
           mobile={mobileWelcomeBanner}
           alt="Seven women in gold-trimmed attire. Survivor Queens are educated, informed and empowered."
         />
+        <ChangingTheNarrative />
         <TokenomicsAndFacts />
         <LetterAndEcosystem />
         <HowToBuyAndFooter />
