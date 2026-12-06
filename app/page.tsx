@@ -1,7 +1,8 @@
-import Image, { getImageProps } from "next/image";
+import { getImageProps, type StaticImageData } from "next/image";
 import dedicationBanner from "../public/images/survivor-dedication-banner.png";
 import mobileDedicationBanner from "../public/images/survivor-dedication-banner-mobile.png";
 import welcomeBanner from "../public/images/survivor-queens-welcome-banner.jpg";
+import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner-mobile.png";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
@@ -12,21 +13,37 @@ import { LetterAndEcosystem } from "./components/LetterAndEcosystem";
 import { HowToBuyAndFooter } from "./components/HowToBuyAndFooter";
 import { SiteIntro } from "./components/SiteIntro";
 
-const dedicationBannerOptions = {
-  alt: "SURVIVOR honors women globally. A gold Bullrun Women Token features a crowned woman.",
-  sizes: "100vw",
-};
+function ResponsiveBanner({
+  desktop,
+  mobile,
+  alt,
+}: {
+  desktop: StaticImageData;
+  mobile: StaticImageData;
+  alt: string;
+}) {
+  const sizes = "100vw";
+  const { props: { alt: imageAlt, ...desktopProps } } = getImageProps({
+    src: desktop,
+    alt,
+    sizes,
+    className: "block h-auto w-full",
+  });
+  const { props: { srcSet: mobileSrcSet } } = getImageProps({ src: mobile, alt, sizes });
 
-const { props: { alt: dedicationBannerAlt, ...dedicationBannerProps } } = getImageProps({
-  ...dedicationBannerOptions,
-  src: dedicationBanner,
-  className: "block h-auto w-full",
-});
-
-const { props: mobileDedicationBannerProps } = getImageProps({
-  ...dedicationBannerOptions,
-  src: mobileDedicationBanner,
-});
+  return (
+    <picture className="home-banner relative block">
+      <source
+        media="(max-width: 620px)"
+        srcSet={mobileSrcSet}
+        sizes={sizes}
+        width={mobile.width}
+        height={mobile.height}
+      />
+      <img {...desktopProps} alt={imageAlt} />
+    </picture>
+  );
+}
 
 export default function Home() {
   return (
@@ -37,25 +54,17 @@ export default function Home() {
       <main className="home-section-stack relative z-10">
         <HeroSection />
         <TokenDedication />
-        <picture className="home-banner relative block">
-          <source
-            media="(max-width: 620px)"
-            srcSet={mobileDedicationBannerProps.srcSet}
-            sizes={mobileDedicationBannerProps.sizes}
-            width={mobileDedicationBannerProps.width}
-            height={mobileDedicationBannerProps.height}
-          />
-          <img {...dedicationBannerProps} alt={dedicationBannerAlt} />
-        </picture>
+        <ResponsiveBanner
+          desktop={dedicationBanner}
+          mobile={mobileDedicationBanner}
+          alt="SURVIVOR honors women globally. A gold Bullrun Women Token features a crowned woman."
+        />
         <SurvivorMovement />
-        <div className="home-banner relative">
-          <Image
-            src={welcomeBanner}
-            alt="Seven women in gold-trimmed attire. Survivor Queens are educated, informed and empowered."
-            className="block h-auto w-full"
-            sizes="100vw"
-          />
-        </div>
+        <ResponsiveBanner
+          desktop={welcomeBanner}
+          mobile={mobileWelcomeBanner}
+          alt="Seven women in gold-trimmed attire. Survivor Queens are educated, informed and empowered."
+        />
         <TokenomicsAndFacts />
         <LetterAndEcosystem />
         <HowToBuyAndFooter />
