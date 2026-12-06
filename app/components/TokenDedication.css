@@ -9,15 +9,6 @@
   color: #f7efe2;
 }
 
-.dedication-section::before {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #c79548 37%, #ffebbb 50%, #c79548 63%, transparent);
-  box-shadow: 0 0 2rem #e5a85470;
-  content: "";
-}
-
 .dedication-inner {
   max-width: 78rem;
   margin-inline: auto;

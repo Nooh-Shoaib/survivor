@@ -169,7 +169,7 @@ export function HowToBuyAndFooter() {
       </section>
 
       {/* DISCLAIMER SECTION */}
-      <section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t-2 border-[#d4af37]/50 bg-gradient-to-b from-[#131008] to-[#080705]">
+      <section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#131008] to-[#080705]">
         <div className="max-w-5xl mx-auto text-center">
           <LuxuryReveal direction="down" className="flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#fceaa6] text-[11px] font-semibold tracking-[0.28em] uppercase mb-4">
@@ -192,7 +192,7 @@ export function HowToBuyAndFooter() {
       </section>
 
       {/* LUXURY FOOTER */}
-      <footer className="relative py-12 px-4 sm:px-6 lg:px-8 border-t border-[#d4af37]/30 bg-[#050507]">
+      <footer className="relative py-12 px-4 sm:px-6 lg:px-8 bg-[#050507]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-wrap items-center justify-center gap-4">
             <div className="flex items-center gap-3">

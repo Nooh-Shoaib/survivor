@@ -48,6 +48,38 @@ body {
   background: #fceaa6;
 }
 
+.home-section-stack > :is(section, footer, .home-banner)::after {
+  position: absolute;
+  z-index: 20;
+  inset: 0 0 auto;
+  height: 3px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, #fff4c6 48%, #fffdf0 50%, #fff4c6 52%, transparent)
+      50% center / clamp(6rem, 24vw, 22rem) 100% no-repeat,
+    linear-gradient(90deg, #ac742e, #e0ae56 19%, #ffe3a4 50%, #e0ae56 81%, #ac742e);
+  box-shadow: 0 0 0.55rem #ffc662b3, 0 0.18rem 1.1rem #e9953c66;
+  content: "";
+}
+
+.home-section-stack > .queens-hero::after {
+  top: var(--nav-h);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-section-stack > :is(section, footer, .home-banner)::after {
+      animation: home-gold-divider-sweep linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes home-gold-divider-sweep {
+  from { background-position: 0% center, 0 0; }
+  to { background-position: 100% center, 0 0; }
+}
+
 /* Luxury Metallic Gold Text */
 .gold-text-gradient {
   background: linear-gradient(

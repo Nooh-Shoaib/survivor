@@ -14,7 +14,7 @@ import {
 
 export function LetterAndEcosystem() {
   return (
-    <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t-2 border-[#d4af37]/50 overflow-hidden bg-[#050507]">
+    <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#050507]">
       {/* Background (images/bg_1230.jpg) */}
       <div aria-hidden="true" className="absolute inset-0 z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}

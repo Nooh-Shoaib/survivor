@@ -34,10 +34,10 @@ export default function Home() {
       <SiteIntro />
       <LuxuryAtmosphere />
       <Navbar />
-      <main className="relative z-10">
+      <main className="home-section-stack relative z-10">
         <HeroSection />
         <TokenDedication />
-        <picture className="block">
+        <picture className="home-banner relative block">
           <source
             media="(max-width: 620px)"
             srcSet={mobileDedicationBannerProps.srcSet}
@@ -48,12 +48,14 @@ export default function Home() {
           <img {...dedicationBannerProps} alt={dedicationBannerAlt} />
         </picture>
         <SurvivorMovement />
-        <Image
-          src={welcomeBanner}
-          alt="Seven women in gold-trimmed attire. Survivor Queens are educated, informed and empowered."
-          className="block h-auto w-full"
-          sizes="100vw"
-        />
+        <div className="home-banner relative">
+          <Image
+            src={welcomeBanner}
+            alt="Seven women in gold-trimmed attire. Survivor Queens are educated, informed and empowered."
+            className="block h-auto w-full"
+            sizes="100vw"
+          />
+        </div>
         <TokenomicsAndFacts />
         <LetterAndEcosystem />
         <HowToBuyAndFooter />

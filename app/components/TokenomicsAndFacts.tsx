@@ -160,7 +160,7 @@ export function TokenomicsAndFacts() {
       </section>
 
       {/* FACTS CHECK & TRUE BURN MECHANISM VIDEO SECTION */}
-      <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-y-2 border-[#d4af37]/40 overflow-hidden bg-[#08070c]">
+      <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#08070c]">
         {/* Flanking Crests */}
         <motion.img
           src={SURVIVOR_ASSETS.ornamentCrest}
