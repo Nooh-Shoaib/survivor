@@ -1,9 +1,11 @@
 import Image from "next/image";
-import dedicationBanner from "../public/images/survivor-dedication-banner.jpg";
+import dedicationBanner from "../public/images/survivor-dedication-banner.png";
+import welcomeBanner from "../public/images/survivor-queens-welcome-banner.jpg";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { TokenDedication } from "./components/TokenDedication";
+import { SurvivorMovement } from "./components/SurvivorMovement";
 import { EditorialSections } from "./components/EditorialSections";
 import { TokenomicsAndFacts } from "./components/TokenomicsAndFacts";
 import { LetterAndEcosystem } from "./components/LetterAndEcosystem";
@@ -21,7 +23,14 @@ export default function Home() {
         <TokenDedication />
         <Image
           src={dedicationBanner}
-          alt="SURVIVOR banner honoring women globally, with a crowned woman on the Bullrun Women Token."
+          alt="SURVIVOR honors women globally. A gold Bullrun Women Token features a crowned woman."
+          className="block h-auto w-full"
+          sizes="100vw"
+        />
+        <SurvivorMovement />
+        <Image
+          src={welcomeBanner}
+          alt="Seven women in gold-trimmed attire. Survivor Queens are educated, informed and empowered."
           className="block h-auto w-full"
           sizes="100vw"
         />

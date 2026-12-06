@@ -44,13 +44,13 @@ export function HeroSection() {
   return (
     <section id="home" aria-labelledby="hero-title" className="queens-hero">
       <h1 id="hero-title" className="sr-only">
-        Welcome to Survivor.ws, Home of the Queens
+        Survivor.ws. Welcome to the Home of Survivor Queens.
       </h1>
 
       <div className="queens-hero-stage">
         <Image
           src={queensArtwork}
-          alt="Five crowned women in blue and gold against a glowing city skyline"
+          alt="Five women framed by gold bulls and blue waterfalls. Empowered women build wealth. Together we thrive. Women are unstoppable. Success is our birthright."
           className="queens-hero-artwork"
           sizes="100vw"
           fetchPriority="high"
