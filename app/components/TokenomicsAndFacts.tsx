@@ -140,9 +140,8 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
                   <img
                     src={card.image}
                     alt={card.title}
-                    className={`block w-auto h-auto max-h-28 max-w-full object-contain rounded-xl ${
-                      card.invert ? "invert brightness-110" : ""
-                    }`}
+                    className={`block w-auto h-auto max-h-28 max-w-full object-contain rounded-xl ${card.invert ? "invert brightness-110" : ""
+                      }`}
                   />
                 </div>
 
@@ -164,7 +163,7 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
       {/* FACTS CHECK & TRUE BURN MECHANISM VIDEO SECTION */}
       <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#08070c]">
         {/* Flanking Crests */}
-        <motion.img
+        {/* <motion.img
           src={SURVIVOR_ASSETS.ornamentCrest}
           alt=""
           initial={{ opacity: 0, y: -30 }}
@@ -181,7 +180,7 @@ export function TokenomicsAndFacts({ afterSupply }: { afterSupply?: ReactNode })
           viewport={{ once: true }}
           transition={{ duration: 1 }}
           className="hidden xl:block absolute top-8 right-[8%] w-40 h-40 object-contain drop-shadow-[0_0_24px_rgba(212,175,55,0.45)] animate-levitate pointer-events-none"
-        />
+        /> */}
 
         <div className="relative z-10 max-w-7xl mx-auto">
           <SectionHeading
