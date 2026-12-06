@@ -55,9 +55,9 @@ export function HowToBuyAndFooter() {
             <GoldDivider className="lg:mx-0 max-w-md mt-5" />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="">
             {/* 4 Alternating Luxury Step Cards */}
-            <div className="lg:col-span-9 space-y-5">
+            <div className="space-y-5">
               {HOW_TO_BUY_STEPS.map((item, idx) => {
                 const isGold = item.accent === "gold";
                 return (
@@ -72,19 +72,17 @@ export function HowToBuyAndFooter() {
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     whileHover={{ x: 6 }}
-                    className={`rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6 transition-all duration-300 ${
-                      isGold
-                        ? "bg-gradient-to-r from-[#d4af37] via-[#e2c052] to-[#b88f22] text-[#09080b] shadow-[0_18px_50px_-12px_rgba(212,175,55,0.45)]"
-                        : "luxury-glass text-[#f7f4ec] hover:border-[#fceaa6]/55"
-                    }`}
+                    className={`rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6 transition-all duration-300 ${isGold
+                      ? "bg-gradient-to-r from-[#d4af37] via-[#e2c052] to-[#b88f22] text-[#09080b] shadow-[0_18px_50px_-12px_rgba(212,175,55,0.45)]"
+                      : "luxury-glass text-[#f7f4ec] hover:border-[#fceaa6]/55"
+                      }`}
                   >
                     {/* Step Icon / Number */}
                     <div
-                      className={`w-20 h-20 rounded-2xl shrink-0 flex items-center justify-center p-3 ${
-                        isGold
-                          ? "bg-[#09080b]/15 border border-[#09080b]/25"
-                          : "bg-[#07060a]/85 border border-[#d4af37]/35"
-                      }`}
+                      className={`w-20 h-20 rounded-2xl shrink-0 flex items-center justify-center p-3 ${isGold
+                        ? "bg-[#09080b]/15 border border-[#09080b]/25"
+                        : "bg-[#07060a]/85 border border-[#d4af37]/35"
+                        }`}
                     >
                       {item.icon ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -95,9 +93,8 @@ export function HowToBuyAndFooter() {
                         />
                       ) : (
                         <span
-                          className={`font-[family-name:var(--font-cinzel)] text-2xl font-extrabold tracking-widest ${
-                            isGold ? "text-[#09080b]" : "text-[#fceaa6]"
-                          }`}
+                          className={`font-[family-name:var(--font-cinzel)] text-2xl font-extrabold tracking-widest ${isGold ? "text-[#09080b]" : "text-[#fceaa6]"
+                            }`}
                         >
                           {item.step}
                         </span>
@@ -107,11 +104,10 @@ export function HowToBuyAndFooter() {
                     <div className="flex-1 text-center sm:text-left">
                       <div className="flex items-center justify-center sm:justify-start gap-2.5 mb-1.5">
                         <span
-                          className={`text-[11px] font-bold tracking-[0.25em] uppercase px-2.5 py-0.5 rounded-full ${
-                            isGold
-                              ? "bg-[#09080b]/15 text-[#09080b]"
-                              : "bg-[#d4af37]/15 text-[#fceaa6]"
-                          }`}
+                          className={`text-[11px] font-bold tracking-[0.25em] uppercase px-2.5 py-0.5 rounded-full ${isGold
+                            ? "bg-[#09080b]/15 text-[#09080b]"
+                            : "bg-[#d4af37]/15 text-[#fceaa6]"
+                            }`}
                         >
                           Step {item.step}
                         </span>
@@ -120,9 +116,8 @@ export function HowToBuyAndFooter() {
                         </h3>
                       </div>
                       <p
-                        className={`font-[family-name:var(--font-lora)] text-sm sm:text-base leading-relaxed ${
-                          isGold ? "text-[#141108] font-medium" : "text-[#e0d8c7]"
-                        }`}
+                        className={`font-[family-name:var(--font-lora)] text-sm sm:text-base leading-relaxed ${isGold ? "text-[#141108] font-medium" : "text-[#e0d8c7]"
+                          }`}
                       >
                         {item.body}
                       </p>
@@ -131,19 +126,6 @@ export function HowToBuyAndFooter() {
                 );
               })}
             </div>
-
-            {/* Side Illustration (images/rimg01.png) */}
-            <LuxuryReveal
-              direction="left"
-              className="lg:col-span-3 flex justify-center lg:justify-end"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={SURVIVOR_ASSETS.welcomeLeft}
-                alt="SURVIVOR How To Buy Emblem"
-                className="w-56 sm:w-64 lg:w-full max-w-xs h-auto object-contain drop-shadow-[0_0_28px_rgba(212,175,55,0.5)] animate-levitate"
-              />
-            </LuxuryReveal>
           </div>
 
           {/* Animated Diamond-Accented BUY SURVIVOR CTA */}
@@ -166,10 +148,10 @@ export function HowToBuyAndFooter() {
             </motion.a>
           </LuxuryReveal>
         </div>
-      </section>
+      </section >
 
       {/* DISCLAIMER SECTION */}
-      <section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#131008] to-[#080705]">
+      < section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#131008] to-[#080705]" >
         <div className="max-w-5xl mx-auto text-center">
           <LuxuryReveal direction="down" className="flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#fceaa6] text-[11px] font-semibold tracking-[0.28em] uppercase mb-4">
@@ -189,10 +171,10 @@ export function HowToBuyAndFooter() {
             </div>
           </LuxuryReveal>
         </div>
-      </section>
+      </section >
 
       {/* LUXURY FOOTER */}
-      <footer className="relative py-12 px-4 sm:px-6 lg:px-8 bg-[#050507]">
+      < footer className="relative py-12 px-4 sm:px-6 lg:px-8 bg-[#050507]" >
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-wrap items-center justify-center gap-4">
             <div className="flex items-center gap-3">
@@ -247,7 +229,7 @@ export function HowToBuyAndFooter() {
             © 2024 By SURVIVORS. All Rights Reserved.
           </p>
         </div>
-      </footer>
+      </footer >
     </>
   );
 }
