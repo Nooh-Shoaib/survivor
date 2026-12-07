@@ -1,10 +1,11 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
 import { CheckCircle2, Flame, Lock, ShieldCheck, Users } from "lucide-react";
 import securityShowcase from "../../public/images/security-showcase.jpg";
+import mobileSecurityShowcase from "../../public/images/security-showcase-mobile.png";
 import { FactsCheckSection } from "./FactsCheckSection";
 import {
   GoldDivider,
@@ -14,6 +15,20 @@ import {
 import "./TokenomicsSection.css";
 
 export { FactsCheckSection };
+
+const securityImageOptions = {
+  alt: "SURVIVOR security overview showing the 100-year liquidity lock, the blacklisted tax wallet, 1% true burn, and contract renunciation.",
+  sizes: "(max-width: 1280px) 100vw, 1216px",
+};
+const { props: securityImage } = getImageProps({
+  ...securityImageOptions,
+  src: securityShowcase,
+  className: "block w-full h-auto",
+});
+const { props: mobileSecurityImage } = getImageProps({
+  ...securityImageOptions,
+  src: mobileSecurityShowcase,
+});
 
 const TOKENOMICS_MECHANICS = [
   {
@@ -214,14 +229,16 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
             </LuxuryReveal>
 
             <LuxuryReveal direction="up" delay={0.08} className="mb-8">
-              <div className="rounded-3xl overflow-hidden ornate-gold-frame bg-[#060914]">
-                <Image
-                  src={securityShowcase}
-                  alt="SURVIVOR Security: Safe and Secure, LP Locked 100 Years, Tax Wallet Renounced and Blacklisted, 1% True Burn, Fully Decentralized, Contract Renounced."
-                  sizes="(max-width: 1280px) 100vw, 1216px"
-                  className="block w-full h-auto"
+              <picture className="block rounded-3xl overflow-hidden ornate-gold-frame bg-[#060914]">
+                <source
+                  media="(max-width: 767px)"
+                  srcSet={mobileSecurityImage.srcSet}
+                  sizes={mobileSecurityImage.sizes}
+                  width={mobileSecurityShowcase.width}
+                  height={mobileSecurityShowcase.height}
                 />
-              </div>
+                <img {...securityImage} alt={securityImage.alt} />
+              </picture>
             </LuxuryReveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">

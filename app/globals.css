@@ -428,6 +428,10 @@ html:has(dialog[data-site-intro][open]) {
     font-size: clamp(10px, 3vw, 13px);
     letter-spacing: 0.04em;
   }
+
+  .kw-title-strip .kw-title-tagline > [aria-hidden="true"] {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
