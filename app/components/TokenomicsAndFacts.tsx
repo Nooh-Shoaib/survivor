@@ -35,28 +35,22 @@ const TOKENOMICS_MECHANICS = [
 
 const SECURITY_BOXES = [
   {
-    num: "01",
-    tag: "Immutable",
-    icon: ShieldCheck,
-    title: "Contract Renounced",
-    body: "Renouncing a smart contract means the contract creator no longer has control over it. No one can mint new tokens, raise taxes, blacklist wallets, or trigger dangerous functions.",
-    badge: "Mint & Tax Control Disabled",
-  },
-  {
-    num: "02",
-    tag: "100-Year Lock",
     icon: Lock,
-    title: "Liquidity Locked 100 Years",
-    body: "The Tax Wallet has been blacklisted and locked for 100 years, preventing anyone from rescuing the liquidity tax wallet and keeping the BULLRUN Ecosystem safe and secure.",
-    badge: "Tax Wallet Blacklisted",
+    tone: "lock",
+    title: "LP Locked for 100 Years",
+    body: "SURVIVOR reports that its liquidity pool tokens are locked for 100 years and that its tax wallet has been blacklisted.",
   },
   {
-    num: "03",
-    tag: "Decentralized",
-    icon: Users,
-    title: "100% Fair & Community Driven",
-    body: "Zero team tokens, no presale, and no whitelist. 100% of SURVIVOR tokens went into the Liquidity Pool — fully decentralized, transparent, and driven by the community.",
-    badge: "0% Team Allocation • 100% LP",
+    icon: Flame,
+    tone: "burn",
+    title: "1% True Burn",
+    body: "The True Burn mechanism permanently removes 1% of the tokens traded on each buy and sell, reducing the total token supply over time.",
+  },
+  {
+    icon: ShieldCheck,
+    tone: "contract",
+    title: "Contract Renounced",
+    body: "SURVIVOR reports that the creator renounced contract ownership, giving up access to functions reserved for the contract owner.",
   },
 ] as const;
 
@@ -131,7 +125,6 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
         <SectionTitleStrip
           title="SURVIVOR SOLID TOKENOMICS"
           risingLights
-          tagline="TOTAL SUPPLY 10,000,000,000 • CONTRACT RENOUNCED • LP LOCKED 100 YEARS"
         />
         <div aria-hidden="true" className="ts-orbit-bg" />
 
@@ -231,7 +224,7 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
               </div>
             </LuxuryReveal>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
               {SECURITY_BOXES.map((box, idx) => {
                 const Icon = box.icon;
                 return (
@@ -246,41 +239,20 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     whileHover={{ y: -6 }}
-                    className="ts-pillar-card group p-6 sm:p-8 flex flex-col"
+                    className={`ts-security-card ts-security-card--${box.tone}`}
                   >
-                    {/* Top Meta Row */}
-                    <div className="flex items-center justify-between gap-3 mb-5">
-                      <span className="inline-flex items-center px-3 py-1 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/12 text-[11px] font-extrabold tracking-[0.2em] uppercase text-[#ffe494]">
-                        {box.tag}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="font-[family-name:var(--font-cormorant)] italic text-3xl font-bold leading-none text-[#d4af37]/30 group-hover:text-[#fceaa6]/60 transition-colors duration-300"
-                      >
-                        {box.num}
-                      </span>
-                    </div>
-
-                    {/* Vector Security Medallion */}
-                    <div className="mb-5 w-14 h-14 rounded-2xl border border-[#d4af37]/45 bg-gradient-to-br from-[#141a30] to-[#070912] flex items-center justify-center text-[#ffe494] shadow-[0_10px_28px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,243,196,0.18)] group-hover:border-[#fceaa6]/75 group-hover:scale-105 transition-all duration-300">
+                    <div className="ts-security-icon">
                       <Icon className="w-7 h-7" aria-hidden="true" />
                     </div>
 
-                    {/* Security Title */}
-                    <h3 className="font-[family-name:var(--font-cinzel)] text-lg sm:text-xl font-extrabold uppercase tracking-[0.06em] text-[#ffffff] group-hover:text-[#ffe494] leading-snug transition-colors">
+                    <h3 className="ts-security-title">
                       {box.title}
                     </h3>
 
-                    <div className="my-3.5 w-14 h-px bg-gradient-to-r from-[#d4af37]/80 to-transparent" />
-
-                    <p className="font-[family-name:var(--font-lora)] text-[15px] sm:text-base font-bold text-[#f3ece0] leading-relaxed flex-1">
+                    <p className="ts-security-description">
                       {box.body}
                     </p>
 
-                    <div className="mt-5 pt-4 border-t border-[#d4af37]/20 flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#ffe494]">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-                      <span>{box.badge}</span>
-                    </div>
                   </motion.article>
                 );
               })}
