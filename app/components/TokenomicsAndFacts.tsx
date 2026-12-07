@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionFireworks } from "./SectionFireworks";
 import { getImageProps } from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
@@ -137,6 +138,7 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
         aria-labelledby="tokenomics-title"
         className="ts-section"
       >
+        {/* <SectionFireworks /> */}
         <SectionTitleStrip
           title="SURVIVOR SOLID TOKENOMICS"
           risingLights

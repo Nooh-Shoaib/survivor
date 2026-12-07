@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionFireworks } from "./SectionFireworks";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -89,6 +90,7 @@ export function HowToBuyAndFooter() {
         aria-labelledby="how-to-buy-title"
         className="htb-section"
       >
+        {/* <SectionFireworks /> */}
         <SectionTitleStrip
           id="how-to-buy-title"
           title="HOW TO BUY SURVIVOR TOKEN"
@@ -384,6 +386,7 @@ export function HowToBuyAndFooter() {
 
       {/* DISCLAIMER SECTION */}
       <section className="relative pb-20 sm:pb-24 pt-0 px-0 bg-gradient-to-b from-[#131008] to-[#080705] desktop-text-wave">
+        <SectionFireworks />
         <SectionTitleStrip
           title="DISCLAIMER"
           tagline="COMMUNITY DRIVEN • INFORMATIONAL PURPOSE • NOT FINANCIAL ADVICE"
@@ -401,6 +404,7 @@ export function HowToBuyAndFooter() {
 
       {/* LUXURY FOOTER */}
       <footer className="relative py-12 px-4 sm:px-6 lg:px-8 bg-[#050507]">
+        <SectionFireworks />
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-wrap items-center justify-center gap-4">
             <div className="flex items-center gap-3">

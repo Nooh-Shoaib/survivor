@@ -1,3 +1,4 @@
+import { SectionFireworks } from "./SectionFireworks";
 import { KeyRound, Network, Sprout } from "lucide-react";
 import { SectionTitleStrip } from "./MotionPrimitives";
 import "./SurvivorMovement.css";
@@ -5,6 +6,7 @@ import "./SurvivorMovement.css";
 export function SurvivorMovement() {
   return (
     <section className="movement-section" aria-labelledby="movement-title">
+      {/* <SectionFireworks /> */}
       <SectionTitleStrip
         id="movement-title"
         risingLights

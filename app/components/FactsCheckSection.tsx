@@ -1,3 +1,4 @@
+import { SectionFireworks } from "./SectionFireworks";
 import Image from "next/image";
 import { ArrowUpRight, Flame, LockKeyhole, Users } from "lucide-react";
 import survivorPortrait from "../../public/images/newimg.png";
@@ -22,6 +23,7 @@ export function FactsCheckSection() {
       aria-labelledby="fact-check-title"
       className="fact-check-section"
     >
+      {/* <SectionFireworks /> */}
       <SectionTitleStrip
         id="fact-check-title"
         risingLights
