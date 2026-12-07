@@ -298,57 +298,132 @@ html:has(dialog[data-site-intro][open]) {
   }
 }
 
-/* Full-width Killer Whale style section header strip */
 .kw-title-strip {
+  padding: clamp(14px, 1.8vw, 26px) 16px clamp(12px, 1.4vw, 20px);
   position: relative;
   width: 100%;
-  padding: clamp(1.75rem, 3.6vw, 2.85rem) clamp(1rem, 4vw, 2rem) clamp(1.6rem, 3.2vw, 2.5rem);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.34);
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(22, 44, 98, 0.48) 0%, transparent 72%),
-    linear-gradient(180deg, #040814 0%, #091228 52%, #040712 100%);
-  box-shadow:
-    inset 0 -1px 0 rgba(255, 240, 195, 0.08),
-    0 14px 36px -10px rgba(0, 0, 0, 0.78);
   text-align: center;
+  background:
+    radial-gradient(ellipse 55% 90% at 50% 100%, #c8dcff24, transparent 70%),
+    linear-gradient(180deg, #030817, #06112e);
 }
 
-.kw-title-strip-inner {
-  max-width: 78rem;
+.kw-title-strip .kw-title-heading {
+  max-width: 20ch;
   margin-inline: auto;
+  padding-block: 0.08em;
+  font-family: var(--font-section-title), system-ui, sans-serif;
+  font-size: clamp(30px, 5vw, 68px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: #f7fbff;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 2px #0009) drop-shadow(0 0 10px #b4e1ffb3) drop-shadow(0 0 22px #78beff59);
 }
 
-.kw-title-heading {
-  font-family: var(--font-jakarta), system-ui, sans-serif;
-  font-size: clamp(1.6rem, 4.2vw, 3.35rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: 0.04em;
+@supports (background-clip: text) {
+  .kw-title-strip .kw-title-heading {
+    background: linear-gradient(110deg, #fff 0%, #e6f4ff 18%, #fff 30%, #bfe3ff 40%, #fff 47% 50%, #d9f0ff 53%, #fff 62%, #cde9ff 75%, #fff 88%, #e6f4ff 100%) 0 0 / 250% 100%;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kw-title-strip .kw-title-heading {
+      animation: section-title-shine 4.5s linear infinite;
+    }
+  }
+}
+
+@keyframes section-title-shine {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+
+.kw-title-strip .kw-title-tagline {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(5px, 1vw, 12px);
+  margin-top: 8px;
+  font-family: var(--font-section-title), system-ui, sans-serif;
+  font-size: clamp(11px, 1.6vw, 20px);
+  font-weight: 900;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #f4f7ff;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+  text-wrap: balance;
+  color: #ffd34d;
+  text-shadow: 0 2px 3px #000e, 0 0 16px #ffc40099;
 }
 
-.kw-title-tagline {
-  margin-top: 0.7rem;
-  font-family: var(--font-jakarta), system-ui, sans-serif;
-  font-size: clamp(0.78rem, 1.45vw, 1.12rem);
-  font-weight: 800;
-  line-height: 1.5;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #ffd55e;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92);
-}
-
-.kw-title-underline {
+.kw-title-strip .kw-title-underline {
   display: block;
-  width: clamp(6rem, 16vw, 11rem);
-  height: 2.5px;
-  margin: clamp(0.85rem, 1.7vw, 1.2rem) auto 0;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+  width: min(240px, 50%);
+  height: 3px;
+  margin: 10px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #dfe6ef, #fff, #dfe6ef, transparent);
+  box-shadow: 0 0 14px #dcebffcc;
+}
+
+@media (forced-colors: active) {
+  .kw-title-strip .kw-title-heading {
+    background: none;
+    color: CanvasText;
+    filter: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .kw-title-strip .kw-title-heading {
+    font-size: clamp(16px, 4.6vw, 30px);
+  }
+
+  .kw-title-strip .kw-title-tagline {
+    font-size: clamp(10px, 3vw, 13px);
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .kw-title-strip .kw-title-heading {
+      animation: section-title-shine 4.5s linear infinite, section-title-enter linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, entry 0% entry 55%;
+    }
+
+    .kw-title-strip .kw-title-tagline {
+      animation: section-tagline-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .movement-pillar p,
+    .fact-check-description,
+    .fact-check-claims {
+      animation: section-text-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes section-title-enter {
+  from { opacity: 0; transform: translateY(48px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes section-tagline-enter {
+  from { opacity: 0; transform: scale(0.82); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes section-text-enter {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Infinite Horizontal Marquee Ticker */

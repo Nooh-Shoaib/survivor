@@ -1,13 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
-import { CheckCircle2, Flame, Lock, ShieldCheck } from "lucide-react";
-import {
-  FACTS_CHECK_ITEMS,
-  SURVIVOR_ASSETS,
-  TOKENOMICS_CARDS,
-} from "../data/survivorContent";
+import { CheckCircle2, Flame, Lock, ShieldCheck, Users } from "lucide-react";
+import securityShowcase from "../../public/images/security-showcase.jpg";
+import { FactsCheckSection } from "./FactsCheckSection";
 import {
   GoldDivider,
   LuxuryReveal,
@@ -15,13 +13,51 @@ import {
 } from "./MotionPrimitives";
 import "./TokenomicsSection.css";
 
-const PILLAR_META = [
-  { num: "01", tag: "Immutable" },
-  { num: "02", tag: "Hyper-Deflationary" },
-  { num: "03", tag: "100-Year Lock" },
-  { num: "04", tag: "Fair Launch" },
-  { num: "05", tag: "Full Liquidity" },
-  { num: "06", tag: "Decentralized" },
+export { FactsCheckSection };
+
+const TOKENOMICS_MECHANICS = [
+  {
+    icon: Flame,
+    title: "1% True Burn",
+    detail: "1% buy and 1% sell burn permanently reduces total supply for hyper-deflation.",
+  },
+  {
+    icon: CheckCircle2,
+    title: "100% To Liquidity Pool",
+    detail: "Every SURVIVOR token entered the Liquidity Pool so holders can trade freely.",
+  },
+  {
+    icon: Users,
+    title: "No Team • No Presale",
+    detail: "Zero developer tokens, no presale, and no whitelist — pure stealth fair launch.",
+  },
+] as const;
+
+const SECURITY_BOXES = [
+  {
+    num: "01",
+    tag: "Immutable",
+    icon: ShieldCheck,
+    title: "Contract Renounced",
+    body: "Renouncing a smart contract means the contract creator no longer has control over it. No one can mint new tokens, raise taxes, blacklist wallets, or trigger dangerous functions.",
+    badge: "Mint & Tax Control Disabled",
+  },
+  {
+    num: "02",
+    tag: "100-Year Lock",
+    icon: Lock,
+    title: "Liquidity Locked 100 Years",
+    body: "The Tax Wallet has been blacklisted and locked for 100 years, preventing anyone from rescuing the liquidity tax wallet and keeping the BULLRUN Ecosystem safe and secure.",
+    badge: "Tax Wallet Blacklisted",
+  },
+  {
+    num: "03",
+    tag: "Decentralized",
+    icon: Users,
+    title: "100% Fair & Community Driven",
+    body: "Zero team tokens, no presale, and no whitelist. 100% of SURVIVOR tokens went into the Liquidity Pool — fully decentralized, transparent, and driven by the community.",
+    badge: "0% Team Allocation • 100% LP",
+  },
 ] as const;
 
 const SUPPLY_HIGHLIGHTS = [
@@ -84,8 +120,6 @@ function AnimatedSupplyCounter() {
 }
 
 export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) {
-  const [mobileTokenVisible, setMobileTokenVisible] = useState(true);
-
   return (
     <>
       {/* TOKENOMICS / TOTAL SUPPLY SECTION */}
@@ -151,145 +185,111 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
                   </div>
                 ))}
               </div>
+
+              {/* 3 Compact Tokenomics Mechanics Highlights */}
+              <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+                {TOKENOMICS_MECHANICS.map((mech) => {
+                  const Icon = mech.icon;
+                  return (
+                    <div
+                      key={mech.title}
+                      className="rounded-2xl border border-[#d4af37]/25 bg-[#050812]/80 px-5 py-4 flex items-start gap-3.5"
+                    >
+                      <span className="mt-0.5 w-9 h-9 rounded-xl border border-[#d4af37]/40 bg-[#d4af37]/12 flex items-center justify-center shrink-0 text-[#ffe494]">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="font-[family-name:var(--font-cinzel)] text-sm font-extrabold uppercase tracking-[0.08em] text-[#ffe494]">
+                          {mech.title}
+                        </h3>
+                        <p className="mt-1 font-[family-name:var(--font-lora)] text-xs sm:text-sm font-semibold text-[#e6dfd2] leading-relaxed">
+                          {mech.detail}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </LuxuryReveal>
 
-          {/* Mobile Tokenomics Artwork Showcase */}
-          {mobileTokenVisible && (
-            <LuxuryReveal
-              direction="zoom"
-              className="md:hidden mt-10 max-w-sm mx-auto rounded-2xl overflow-hidden ornate-gold-frame"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={SURVIVOR_ASSETS.mobileTokenImg}
-                alt="SURVIVOR Tokenomics Overview"
-                onError={() => setMobileTokenVisible(false)}
-                className="w-full h-auto object-contain"
-              />
+          {/* 3 Dedicated Security Boxes Below */}
+          <div className="mt-12">
+            <LuxuryReveal direction="down" className="flex justify-center mb-6">
+              <span className="ts-kicker">Security &amp; Protection</span>
             </LuxuryReveal>
-          )}
 
-          {/* 6 Architectural Tokenomics Pillars */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TOKENOMICS_CARDS.map((card, idx) => {
-              const meta = PILLAR_META[idx] ?? {
-                num: String(idx + 1).padStart(2, "0"),
-                tag: "Verified",
-              };
+            <LuxuryReveal direction="up" delay={0.08} className="mb-8">
+              <div className="rounded-3xl overflow-hidden ornate-gold-frame bg-[#060914]">
+                <Image
+                  src={securityShowcase}
+                  alt="SURVIVOR Security: Safe and Secure, LP Locked 100 Years, Tax Wallet Renounced and Blacklisted, 1% True Burn, Fully Decentralized, Contract Renounced."
+                  sizes="(max-width: 1280px) 100vw, 1216px"
+                  className="block w-full h-auto"
+                />
+              </div>
+            </LuxuryReveal>
 
-              return (
-                <motion.article
-                  key={card.title}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.7,
-                    delay: idx * 0.07,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={{ y: -6 }}
-                  className="ts-pillar-card group p-6 sm:p-7 flex flex-col"
-                >
-                  {/* Top Meta Row */}
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 text-[10px] font-bold tracking-[0.22em] uppercase text-[#fceaa6]">
-                      {meta.tag}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="font-[family-name:var(--font-cormorant)] italic text-3xl font-bold leading-none text-[#d4af37]/25 group-hover:text-[#fceaa6]/50 transition-colors duration-300"
-                    >
-                      {meta.num}
-                    </span>
-                  </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {SECURITY_BOXES.map((box, idx) => {
+                const Icon = box.icon;
+                return (
+                  <motion.article
+                    key={box.title}
+                    initial={{ opacity: 0, y: 28 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.7,
+                      delay: idx * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    whileHover={{ y: -6 }}
+                    className="ts-pillar-card group p-6 sm:p-8 flex flex-col"
+                  >
+                    {/* Top Meta Row */}
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/12 text-[11px] font-extrabold tracking-[0.2em] uppercase text-[#ffe494]">
+                        {box.tag}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="font-[family-name:var(--font-cormorant)] italic text-3xl font-bold leading-none text-[#d4af37]/30 group-hover:text-[#fceaa6]/60 transition-colors duration-300"
+                      >
+                        {box.num}
+                      </span>
+                    </div>
 
-                  {/* Artwork Medallion */}
-                  <div className="mb-5 w-20 h-20 rounded-2xl border border-[#d4af37]/35 bg-[#07060a]/90 p-2.5 flex items-center justify-center overflow-hidden shadow-[0_10px_28px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,243,196,0.14)] group-hover:border-[#fceaa6]/60 group-hover:scale-[1.04] transition-all duration-400">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={card.image}
-                      alt={card.title}
-                      className={`w-full h-full object-contain rounded-lg ${card.invert ? "invert brightness-110" : ""
-                        }`}
-                    />
-                  </div>
+                    {/* Vector Security Medallion */}
+                    <div className="mb-5 w-14 h-14 rounded-2xl border border-[#d4af37]/45 bg-gradient-to-br from-[#141a30] to-[#070912] flex items-center justify-center text-[#ffe494] shadow-[0_10px_28px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,243,196,0.18)] group-hover:border-[#fceaa6]/75 group-hover:scale-105 transition-all duration-300">
+                      <Icon className="w-7 h-7" aria-hidden="true" />
+                    </div>
 
-                  {/* Pillar Heading */}
-                  <h3 className="font-[family-name:var(--font-cinzel)] text-base sm:text-lg font-bold uppercase tracking-[0.07em] text-[#f7f4ec] group-hover:text-[#fceaa6] whitespace-pre-line leading-snug transition-colors">
-                    {card.title}
-                  </h3>
+                    {/* Security Title */}
+                    <h3 className="font-[family-name:var(--font-cinzel)] text-lg sm:text-xl font-extrabold uppercase tracking-[0.06em] text-[#ffffff] group-hover:text-[#ffe494] leading-snug transition-colors">
+                      {box.title}
+                    </h3>
 
-                  <div className="my-3.5 w-14 h-px bg-gradient-to-r from-[#d4af37]/75 to-transparent" />
+                    <div className="my-3.5 w-14 h-px bg-gradient-to-r from-[#d4af37]/80 to-transparent" />
 
-                  <p className="font-[family-name:var(--font-lora)] text-[15px] sm:text-base font-bold text-[#ffffff] leading-relaxed">
-                    {card.body}
-                  </p>
-                </motion.article>
-              );
-            })}
+                    <p className="font-[family-name:var(--font-lora)] text-[15px] sm:text-base font-bold text-[#f3ece0] leading-relaxed flex-1">
+                      {box.body}
+                    </p>
+
+                    <div className="mt-5 pt-4 border-t border-[#d4af37]/20 flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#ffe494]">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                      <span>{box.badge}</span>
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
       {afterSupply}
     </>
-  );
-}
-
-export function FactsCheckSection() {
-  return (
-    <section className="relative pb-24 sm:pb-32 pt-0 px-0 overflow-hidden bg-[#08070c] desktop-text-wave">
-      <SectionTitleStrip
-        title="SURVIVOR FACTS CHECK"
-        tagline="AUDIT COMPLETED • LP LOCKED 100 YEARS • COMMUNITY DRIVEN"
-      />
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
-        <div className="luxury-glass-gold rounded-[2rem] p-6 sm:p-10 shadow-[0_0_60px_rgba(212,175,55,0.16)]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
-            {FACTS_CHECK_ITEMS.map((item, idx) => {
-              const isLastOdd =
-                FACTS_CHECK_ITEMS.length % 2 === 1 &&
-                idx === FACTS_CHECK_ITEMS.length - 1;
-
-              return (
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: idx * 0.04,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={{ y: -2 }}
-                  className={`flex items-center gap-3.5 px-5 py-3.5 rounded-xl bg-[#070a16]/85 border border-[#d4af37]/30 hover:border-[#fceaa6]/65 transition-colors ${isLastOdd ? "md:col-span-2 md:max-w-lg md:mx-auto md:w-full" : ""
-                    }`}
-                >
-                  {item.icon === "flame" ? (
-                    <span className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center shrink-0">
-                      <Flame className="w-4 h-4 text-amber-400" />
-                    </span>
-                  ) : (
-                    <span className="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-400/55 flex items-center justify-center shrink-0">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    </span>
-                  )}
-                  <span className="font-[family-name:var(--font-lora)] text-base sm:text-lg font-bold text-[#ffffff] tracking-wide">
-                    {item.label}{" "}
-                    <span className="ml-1" aria-hidden="true">
-                      {item.icon === "flame" ? "🔥" : "✅"}
-                    </span>
-                  </span>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 

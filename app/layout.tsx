@@ -5,8 +5,15 @@ import {
   Lora,
   Plus_Jakarta_Sans,
   JetBrains_Mono,
+  Unbounded,
 } from "next/font/google";
 import "./globals.css";
+
+const sectionTitle = Unbounded({
+  subsets: ["latin"],
+  weight: "800",
+  variable: "--font-section-title",
+});
 
 const cinzel = Cinzel({
   variable: "--font-cinzel",
@@ -53,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cinzel.variable} ${cormorant.variable} ${lora.variable} ${jakarta.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased dark`}
+      className={`${cinzel.variable} ${cormorant.variable} ${lora.variable} ${jakarta.variable} ${jetbrainsMono.variable} ${sectionTitle.variable} h-full scroll-smooth antialiased dark`}
     >
       <body className="min-h-full bg-[#050507] text-[#f7f4ec] font-sans selection:bg-[#d4af37]/30 selection:text-[#fceaa6] overflow-x-hidden">
         {children}

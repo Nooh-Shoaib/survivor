@@ -245,7 +245,6 @@
   @supports (animation-timeline: view()) {
     .movement-title,
     .movement-subtitle,
-    .movement-pillar p,
     .movement-closing p {
       animation: movement-reveal linear both;
       animation-timeline: view();

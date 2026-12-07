@@ -133,7 +133,7 @@ export function SectionHeading({
 interface SectionTitleStripProps {
   id?: string;
   title: string;
-  tagline: string;
+  tagline?: string;
   className?: string;
 }
 
@@ -149,11 +149,13 @@ export function SectionTitleStrip({
         <h2 id={id} className="kw-title-heading">
           {title}
         </h2>
-        <p className="kw-title-tagline">
-          <span aria-hidden="true">★</span>{" "}
-          <span>{tagline}</span>{" "}
-          <span aria-hidden="true">★</span>
-        </p>
+        {tagline && (
+          <p className="kw-title-tagline">
+            <span aria-hidden="true">★</span>{" "}
+            <span>{tagline}</span>{" "}
+            <span aria-hidden="true">★</span>
+          </p>
+        )}
         <span aria-hidden="true" className="kw-title-underline" />
       </div>
     </header>

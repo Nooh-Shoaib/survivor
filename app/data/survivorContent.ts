@@ -148,18 +148,40 @@ export const TOKENOMICS_CARDS = [
   },
 ] as const;
 
-export const FACTS_CHECK_ITEMS = [
-  { label: "Launched with Utility", icon: "check" as const },
-  { label: "AUDIT completed", icon: "check" as const },
-  { label: "Mission & Purpose", icon: "check" as const },
-  { label: "Liquidity accumulation", icon: "check" as const },
-  { label: "Burns", icon: "flame" as const },
-  { label: "Sustainable", icon: "check" as const },
-  { label: "LIQUIDITY IS FOR THE PEOPLE", icon: "check" as const },
-  { label: "No presale", icon: "check" as const },
-  { label: "Stealth launch", icon: "check" as const },
-  { label: "LP tokens LOCKED for 100Years", icon: "check" as const },
-  { label: "Community driven", icon: "check" as const },
+export const FACT_CHECK_GROUPS = [
+  {
+    id: "security",
+    title: "Security & liquidity",
+    value: "100 years",
+    detail: "Liquidity pool token lock",
+    claims: [
+      "Contract ownership renounced",
+      "Liquidity for the community",
+      "Audit completion reported by SURVIVOR",
+    ],
+  },
+  {
+    id: "mechanics",
+    title: "Token mechanics",
+    value: "1%",
+    detail: "Token burn on buys and sells",
+    claims: [
+      "Launched with utility",
+      "Liquidity accumulation",
+      "Long-term sustainability as a goal",
+    ],
+  },
+  {
+    id: "community",
+    title: "Launch & community",
+    value: "0%",
+    detail: "Presale allocation",
+    claims: [
+      "Stealth launch",
+      "Community driven",
+      "Mission to empower women in blockchain",
+    ],
+  },
 ] as const;
 
 export const LETTER_PARAGRAPHS = [

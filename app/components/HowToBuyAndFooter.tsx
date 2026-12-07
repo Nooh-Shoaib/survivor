@@ -385,7 +385,7 @@ export function HowToBuyAndFooter() {
       {/* DISCLAIMER SECTION */}
       <section className="relative pb-20 sm:pb-24 pt-0 px-0 bg-gradient-to-b from-[#131008] to-[#080705] desktop-text-wave">
         <SectionTitleStrip
-          title="IMPORTANT DISCLAIMER"
+          title="DISCLAIMER"
           tagline="COMMUNITY DRIVEN • INFORMATIONAL PURPOSE • NOT FINANCIAL ADVICE"
         />
         <div className="max-w-5xl mx-auto text-center px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">

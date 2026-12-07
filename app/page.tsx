@@ -16,10 +16,8 @@ import { TokenomicsTicker } from "./components/MotionPrimitives";
 import { TokenDedication } from "./components/TokenDedication";
 import { SurvivorMovement } from "./components/SurvivorMovement";
 import { ChangingTheNarrative } from "./components/ChangingTheNarrative";
-import {
-  FactsCheckSection,
-  TokenomicsSection,
-} from "./components/TokenomicsAndFacts";
+import { FactsCheckSection } from "./components/FactsCheckSection";
+import { TokenomicsSection } from "./components/TokenomicsAndFacts";
 import { LetterAndEcosystem } from "./components/LetterAndEcosystem";
 import { HowToBuyAndFooter } from "./components/HowToBuyAndFooter";
 import { SiteIntro } from "./components/SiteIntro";
