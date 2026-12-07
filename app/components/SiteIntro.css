@@ -95,34 +95,26 @@
   content: "";
 }
 
-.site-intro-emblem span {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 7px;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%) rotate(45deg);
-  background: #fff3b6;
-  box-shadow: 0 0 1.25rem 0.24rem #ffcb68a8;
+.site-intro-emblem picture {
+  position: relative;
+  display: block;
+  width: 90%;
 }
 
-.site-intro-emblem svg {
-  width: 49%;
+.site-intro-emblem img {
+  display: block;
+  width: 100%;
   height: auto;
   filter: drop-shadow(0 0 0.65rem #edb45e70);
 }
 
 .site-intro-title {
-  font-family: var(--font-cinzel), Georgia, serif;
-  font-size: clamp(1.8rem, 9vw, 7.25rem);
+  font-family: var(--font-section-title), system-ui, sans-serif;
+  font-size: clamp(1.25rem, 8vw, 6rem);
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: 0.045em;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
-  color: #f8d288;
-  background: linear-gradient(#fff7de 20%, #f7d388 52%, #bd8145 100%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .site-intro-title span {
@@ -131,11 +123,33 @@
 }
 
 .site-intro-subtitle {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(1.12rem, 3.8vw, 2rem);
-  font-weight: 600;
-  font-style: italic;
-  color: #e7c993;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: clamp(0.8rem, 3vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-intro-title,
+.site-intro-subtitle {
+  color: #f4f7ff;
+}
+
+@supports (background-clip: text) {
+  .site-intro-title,
+  .site-intro-subtitle {
+    background: linear-gradient(110deg, #d7e3ef, #fff 32%, #c1d4eb 46%, #fff 52%, #c4d5e7 70%, #eef6ff) 0 0 / 250% 100%;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 0.65rem #9bd5ff66);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-intro-title,
+    .site-intro-subtitle {
+      animation: section-title-shine 4.5s linear infinite;
+    }
+  }
 }
 
 .site-intro-enter {

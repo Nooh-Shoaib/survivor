@@ -10,7 +10,7 @@
       rgba(3, 6, 16, 0.42) 50%,
       rgba(3, 6, 16, 0.58) 100%
     ),
-    url("/images/mobile-wave-bg.jpg") center / 100% 100% no-repeat;
+    url("/images/survivor-underwater-mobile.webp") center / 100% 100% no-repeat;
   color: #f7f4ec;
 }
 
@@ -174,6 +174,6 @@
         rgba(3, 6, 16, 0.36) 45%,
         rgba(3, 6, 16, 0.54) 100%
       ),
-      url("/images/how-to-buy-desktop-bg.jpg") center / 100% 100% no-repeat;
+      url("/images/survivor-underwater-desktop.webp") center / cover no-repeat;
   }
 }

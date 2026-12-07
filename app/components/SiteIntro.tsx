@@ -1,6 +1,7 @@
 "use client";
 
-import { Crown } from "lucide-react";
+import Image from "next/image";
+import { SURVIVOR_ASSETS } from "../data/survivorContent";
 import { useLayoutEffect, useRef } from "react";
 import "./SiteIntro.css";
 
@@ -66,8 +67,10 @@ export function SiteIntro() {
       </div>
       <div className="site-intro-content">
         <div className="site-intro-emblem" aria-hidden="true">
-          <Crown strokeWidth={1.2} />
-          <span />
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcSet="/images/survivor-logo-still.webp" />
+            <Image src={SURVIVOR_ASSETS.headerLogo} alt="" width={360} height={360} loading="eager" unoptimized />
+          </picture>
         </div>
         <h2 id="intro-title" className="site-intro-title">Survivor<span>.ws</span></h2>
         <p id="intro-description" className="site-intro-subtitle">Home of the Queens</p>
