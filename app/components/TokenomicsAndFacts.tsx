@@ -130,6 +130,7 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
       >
         <SectionTitleStrip
           title="SURVIVOR SOLID TOKENOMICS"
+          risingLights
           tagline="TOTAL SUPPLY 10,000,000,000 • CONTRACT RENOUNCED • LP LOCKED 100 YEARS"
         />
         <div aria-hidden="true" className="ts-orbit-bg" />

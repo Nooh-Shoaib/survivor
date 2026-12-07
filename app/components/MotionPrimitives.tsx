@@ -134,6 +134,7 @@ interface SectionTitleStripProps {
   id?: string;
   title: string;
   tagline?: string;
+  risingLights?: boolean;
   className?: string;
 }
 
@@ -141,10 +142,16 @@ export function SectionTitleStrip({
   id,
   title,
   tagline,
+  risingLights = false,
   className = "",
 }: SectionTitleStripProps) {
   return (
     <header className={`kw-title-strip ${className}`}>
+      {risingLights && (
+        <div className="survivor-rising-lights" aria-hidden="true">
+          <span /><span /><span /><span /><span />
+        </div>
+      )}
       <div className="kw-title-strip-inner">
         <h2 id={id} className="kw-title-heading">
           {title}

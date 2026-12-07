@@ -7,6 +7,7 @@ export function ChangingTheNarrative() {
     <section className="narrative-section" aria-labelledby="changing-the-narrative-title">
       <SectionTitleStrip
         id="changing-the-narrative-title"
+        risingLights
         title="SURVIVOR WOMEN CHANGING THE NARRATIVE"
         tagline="STRENGTH • RESILIENCE • BREAKING STEREOTYPES"
       />

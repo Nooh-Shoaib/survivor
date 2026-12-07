@@ -7,6 +7,7 @@ export function SurvivorMovement() {
     <section className="movement-section" aria-labelledby="movement-title">
       <SectionTitleStrip
         id="movement-title"
+        risingLights
         title="SURVIVOR WOMEN TOKEN IS A MOVEMENT."
         tagline="EMPOWERING WOMEN • TRANSFORMING THE FUTURE OF FINANCE"
       />

@@ -24,6 +24,7 @@ export function FactsCheckSection() {
     >
       <SectionTitleStrip
         id="fact-check-title"
+        risingLights
         title="SURVIVOR FACT CHECK"
         tagline="LAUNCH • LIQUIDITY • TOKEN MECHANICS"
       />
