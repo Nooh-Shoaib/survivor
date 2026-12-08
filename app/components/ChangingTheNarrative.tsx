@@ -11,7 +11,7 @@ export function ChangingTheNarrative() {
         id="changing-the-narrative-title"
         risingLights
         title="SURVIVOR WOMEN CHANGING THE NARRATIVE"
-        tagline="STRENGTH • RESILIENCE • BREAKING STEREOTYPES"
+      // tagline="STRENGTH • RESILIENCE • BREAKING STEREOTYPES"
       />
       <div className="narrative-inner">
         <div className="narrative-copy">
