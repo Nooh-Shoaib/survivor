@@ -10,7 +10,7 @@ export function SurvivorMovement() {
       <SectionTitleStrip
         id="movement-title"
         risingLights
-        title="SURVIVOR WOMEN TOKEN IS A MOVEMENT."
+        title="SURVIVOR WOMEN TOKEN IS A MOVEMENT"
         tagline="EMPOWERING WOMEN • TRANSFORMING THE FUTURE OF FINANCE"
       />
       <div className="movement-inner">

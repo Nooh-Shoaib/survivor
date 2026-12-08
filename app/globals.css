@@ -506,8 +506,8 @@ html:has(dialog[data-site-intro][open]) {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-wrap: balance;
-  color: #ffd34d;
-  text-shadow: 0 2px 3px #000e, 0 0 16px #ffc40099;
+  color: #e7edf7;
+  text-shadow: 0 2px 3px #000e, 0 0 14px #cfe1ffb3;
 }
 
 .kw-title-strip .kw-title-underline {

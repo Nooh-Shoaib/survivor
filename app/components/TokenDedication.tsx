@@ -15,8 +15,7 @@ export function TokenDedication() {
       <SectionFireworks />
       <SectionTitleStrip
         id="token-dedication-title"
-        title="IN HONOR OF WOMEN:"
-        tagline="THE FIRST TOKEN EVER DEDICATED • BUILT ON SOLID TOKENOMICS"
+        title="IN HONOR OF WOMEN"
       />
       <div className="dedication-inner">
         <div className="dedication-feature">
