@@ -177,3 +177,80 @@
       url("/images/survivor-underwater-desktop.webp") center / cover no-repeat;
   }
 }
+
+/* KillerWhale-style Disclaimer */
+.klw-disc {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding: 26px 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 211, 77, 0.4);
+  background: rgba(3, 10, 30, 0.8);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    0 0 30px rgba(255, 196, 0, 0.12);
+  box-sizing: border-box;
+}
+
+.klw-disc-title {
+  margin: 0 0 14px;
+  font-family: var(--font-cinzel), Georgia, serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.klw-disc-title::before,
+.klw-disc-title::after {
+  content: "";
+  height: 2px;
+  width: 28px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #ffd34d);
+}
+
+.klw-disc-title::after {
+  background: linear-gradient(90deg, #ffd34d, transparent);
+}
+
+.klw-disc p {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-lora), Georgia, serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+@media (min-width: 701px) {
+  .klw-disc {
+    padding: 36px 48px 38px;
+  }
+
+  .klw-disc-title {
+    font-size: clamp(22px, 2.4vw, 30px);
+    letter-spacing: 0.28em;
+    margin-bottom: 18px;
+    gap: 14px;
+  }
+
+  .klw-disc-title::before,
+  .klw-disc-title::after {
+    width: 70px;
+  }
+
+  .klw-disc p {
+    font-size: clamp(17px, 1.35vw, 19.5px);
+    font-weight: 600;
+    line-height: 1.75;
+  }
+}

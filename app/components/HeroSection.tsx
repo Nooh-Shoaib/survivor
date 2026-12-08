@@ -5,7 +5,7 @@ import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import queensArtwork from "../../public/images/queens-hero.png";
 import mobileQueensArtwork from "../../public/images/queens-hero-mobile.png";
-import { CONTRACT_ADDRESS } from "../data/survivorContent";
+import { CONTRACT_ADDRESS, SURVIVOR_LINKS } from "../data/survivorContent";
 import "./HeroSection.css";
 
 const heroImageOptions = {
@@ -97,6 +97,25 @@ export function HeroSection() {
             {copyStatus === "copied" && "Contract address copied."}
             {copyStatus === "failed" && "Couldn’t copy. Select the address to copy it manually."}
           </span>
+        </div>
+
+        <div className="queens-hero-actions">
+          <a
+            href={SURVIVOR_LINKS.uniswap}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="queens-hero-btn queens-hero-btn--buy"
+          >
+            BUY SURVIVOR
+          </a>
+          <a
+            href={SURVIVOR_LINKS.dextools}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="queens-hero-btn queens-hero-btn--dextools"
+          >
+            DEXTOOLS
+          </a>
         </div>
       </div>
     </section>

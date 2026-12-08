@@ -134,7 +134,7 @@ export function HowToBuyAndFooter() {
         <SectionTitleStrip
           id="how-to-buy-title"
           title="HOW TO BUY SURVIVOR TOKEN"
-          tagline="ETHEREUM ERC-20 • 1% TRUE BURN • SET 2% SLIPPAGE"
+          // tagline="ETHEREUM ERC-20 • 1% TRUE BURN • SET 2% SLIPPAGE"
         />
         <div aria-hidden="true" className="htb-rings" />
 
@@ -432,18 +432,13 @@ export function HowToBuyAndFooter() {
       />
 
       {/* DISCLAIMER SECTION */}
-      <section className="relative pb-20 sm:pb-24 pt-0 px-0 bg-gradient-to-b from-[#131008] to-[#080705] desktop-text-wave">
+      <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave">
         <SectionFireworks />
-        <SectionTitleStrip
-          title="DISCLAIMER"
-          tagline="COMMUNITY DRIVEN • INFORMATIONAL PURPOSE • NOT FINANCIAL ADVICE"
-        />
-        <div className="max-w-5xl mx-auto text-center px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+        <div className="relative z-10 max-w-[1320px] mx-auto text-center">
           <LuxuryReveal direction="up" delay={0.1}>
-            <div className="luxury-glass rounded-3xl p-7 sm:p-10 border border-[#d4af37]/50">
-              <p className="font-[family-name:var(--font-lora)] text-sm sm:text-lg font-bold text-[#ffffff] leading-relaxed">
-                {DISCLAIMER_TEXT}
-              </p>
+            <div className="klw-disc">
+              <h3 className="klw-disc-title">Disclaimer</h3>
+              <p>{DISCLAIMER_TEXT}</p>
             </div>
           </LuxuryReveal>
         </div>
