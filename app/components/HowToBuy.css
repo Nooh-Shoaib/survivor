@@ -254,3 +254,59 @@
     line-height: 1.75;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Footer Golden Wave Animation                                               */
+/* -------------------------------------------------------------------------- */
+
+.footer-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 74px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.footer-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+.footer-wave--back {
+  opacity: 0.22;
+  animation: footerWaveSlide 22s linear infinite;
+}
+
+.footer-wave--mid {
+  opacity: 0.32;
+  animation: footerWaveSlide 15s linear infinite reverse;
+}
+
+.footer-wave--front {
+  opacity: 0.45;
+  animation: footerWaveSlide 11s linear infinite;
+}
+
+@keyframes footerWaveSlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-wave--back,
+  .footer-wave--mid,
+  .footer-wave--front {
+    animation: none;
+  }
+}

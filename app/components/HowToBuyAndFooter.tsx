@@ -445,9 +445,9 @@ export function HowToBuyAndFooter() {
       </section>
 
       {/* LUXURY FOOTER */}
-      <footer className="relative py-12 px-4 sm:px-6 lg:px-8 bg-[#050507]">
+      <footer className="relative overflow-hidden pt-12 pb-24 px-4 sm:px-6 lg:px-8 bg-[#050507]">
         <SectionFireworks />
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="relative z-10 max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-wrap items-center justify-center gap-4">
             <div className="flex items-center gap-3">
               <a
@@ -527,6 +527,57 @@ export function HowToBuyAndFooter() {
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </a>
           </div>
+        </div>
+
+        {/* Layered Golden Wave Animation */}
+        <div className="footer-waves" aria-hidden="true">
+          <svg
+            className="footer-wave footer-wave--back"
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,48 C180,96 360,0 540,48 C720,96 900,0 1080,48 C1260,96 1350,24 1440,48 L1440,120 L0,120 Z"
+              fill="#d4af37"
+            />
+          </svg>
+          <svg
+            className="footer-wave footer-wave--mid"
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,64 C240,16 480,104 720,56 C960,8 1200,96 1440,52 L1440,120 L0,120 Z"
+              fill="#f2ce98"
+            />
+          </svg>
+          <svg
+            className="footer-wave footer-wave--front"
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,76 C200,32 420,108 720,68 C1020,28 1240,104 1440,72 L1440,120 L0,120 Z"
+              fill="#b8862d"
+            />
+          </svg>
+        </div>
+        {/* Animated wave at bottom of footer */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 sm:h-16 overflow-hidden" aria-hidden="true">
+          <svg
+            className="survivor-footer-wave w-[200%] h-full"
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,64 C240,110 480,18 720,64 C960,110 1200,18 1440,64 L1440,120 L0,120 Z"
+              fill="rgba(212, 175, 55, 0.22)"
+            />
+            <path
+              d="M0,78 C300,32 600,116 900,72 C1150,36 1320,90 1440,78 L1440,120 L0,120 Z"
+              fill="rgba(252, 234, 166, 0.14)"
+            />
+          </svg>
         </div>
       </footer>
     </>
