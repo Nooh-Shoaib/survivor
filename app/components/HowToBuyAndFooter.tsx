@@ -134,7 +134,7 @@ export function HowToBuyAndFooter() {
         <SectionTitleStrip
           id="how-to-buy-title"
           title="HOW TO BUY SURVIVOR TOKEN"
-          // tagline="ETHEREUM ERC-20 • 1% TRUE BURN • SET 2% SLIPPAGE"
+        // tagline="ETHEREUM ERC-20 • 1% TRUE BURN • SET 2% SLIPPAGE"
         />
         <div aria-hidden="true" className="htb-rings" />
 
@@ -515,7 +515,7 @@ export function HowToBuyAndFooter() {
 
           <div className="text-center md:text-right">
             <p className="font-[family-name:var(--font-lora)] text-sm sm:text-base text-[#cfc6b2]">
-              © 2024 By SURVIVORS. All Rights Reserved.
+              © 2026 By SURVIVORS. All Rights Reserved.
             </p>
             <a
               href={SURVIVOR_LINKS.blockspot}

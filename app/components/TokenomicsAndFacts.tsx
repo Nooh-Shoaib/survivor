@@ -252,7 +252,7 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
           <LuxuryReveal direction="up" className="flex flex-col items-center text-center mb-8 sm:mb-10">
-            <span className="ts-kicker mb-3">Safe and Secure</span>
+            {/* <span className="ts-kicker mb-3">Safe and Secure</span> */}
             <h3 className="font-[family-name:var(--font-cinzel)] text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[0.06em] uppercase leading-[1.12] bg-gradient-to-b from-[#ffffff] via-[#dfe6ef] to-[#9aa4b1] bg-clip-text text-transparent drop-shadow-[0_3px_16px_rgba(210,228,255,0.45)]">
               SECURITY
             </h3>
