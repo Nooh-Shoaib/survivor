@@ -11,7 +11,7 @@ export function SurvivorMovement() {
         id="movement-title"
         risingLights
         title="SURVIVOR WOMEN TOKEN IS A MOVEMENT"
-        tagline="EMPOWERING WOMEN • TRANSFORMING THE FUTURE OF FINANCE"
+      // tagline="EMPOWERING WOMEN • TRANSFORMING THE FUTURE OF FINANCE"
       />
       <div className="movement-inner">
         <div className="movement-pillars">

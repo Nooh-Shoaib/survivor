@@ -236,10 +236,6 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
 
         {/* FULL-BLEED SECURITY SHOWCASE */}
         <div className="relative z-10 mt-12">
-          <LuxuryReveal direction="down" className="flex justify-center mb-5 px-4">
-            <span className="ts-kicker">Security &amp; Protection</span>
-          </LuxuryReveal>
-
           <LuxuryReveal direction="up" delay={0.08}>
             <picture className="block w-full bg-[#060914]">
               <source
@@ -257,42 +253,42 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
           <LuxuryReveal direction="up" className="flex flex-col items-center text-center mb-8 sm:mb-10">
             <span className="ts-kicker mb-3">Safe and Secure</span>
-            <h3 className="font-[family-name:var(--font-cinzel)] text-3xl sm:text-5xl font-extrabold tracking-[0.06em] uppercase bg-gradient-to-b from-[#ffffff] via-[#dfe6ef] to-[#9aa4b1] bg-clip-text text-transparent drop-shadow-[0_3px_16px_rgba(210,228,255,0.45)]">
+            <h3 className="font-[family-name:var(--font-cinzel)] text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[0.06em] uppercase leading-[1.12] bg-gradient-to-b from-[#ffffff] via-[#dfe6ef] to-[#9aa4b1] bg-clip-text text-transparent drop-shadow-[0_3px_16px_rgba(210,228,255,0.45)]">
               SECURITY
             </h3>
           </LuxuryReveal>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-              {SECURITY_BOXES.map((box, idx) => {
-                const Icon = box.icon;
-                return (
-                  <motion.article
-                    key={box.title}
-                    initial={{ opacity: 0, y: 28 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{
-                      duration: 0.7,
-                      delay: idx * 0.08,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    whileHover={{ y: -6 }}
-                    className={`ts-security-card ts-security-card--${box.tone}`}
-                  >
-                    <div className="ts-security-icon">
-                      <Icon className="w-7 h-7" aria-hidden="true" />
-                    </div>
+            {SECURITY_BOXES.map((box, idx) => {
+              const Icon = box.icon;
+              return (
+                <motion.article
+                  key={box.title}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -6 }}
+                  className={`ts-security-card ts-security-card--${box.tone}`}
+                >
+                  <div className="ts-security-icon">
+                    <Icon className="w-7 h-7" aria-hidden="true" />
+                  </div>
 
-                    <h3 className="ts-security-title">
-                      {box.title}
-                    </h3>
+                  <h3 className="ts-security-title">
+                    {box.title}
+                  </h3>
 
-                    <p className="ts-security-description">
-                      {box.body}
-                    </p>
+                  <p className="ts-security-description">
+                    {box.body}
+                  </p>
 
-                  </motion.article>
-                );
-              })}
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>

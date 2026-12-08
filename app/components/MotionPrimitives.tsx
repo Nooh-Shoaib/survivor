@@ -170,13 +170,41 @@ export function SectionTitleStrip({
 }
 
 const TICKER_ITEMS = [
-  { text: "TOTAL SUPPLY: 10,000,000,000", color: "text-[#ffd55e]" },
-  { text: "LP LOCKED FOR 100 YEARS", color: "text-[#ff6358]" },
-  { text: "CONTRACT RENOUNCED", color: "text-[#f4f7ff]" },
-  { text: "1% BUY & 1% SELL TRUE BURN", color: "text-[#ffd55e]" },
-  { text: "100% SENT TO LIQUIDITY POOL", color: "text-[#4ade80]" },
-  { text: "TAX WALLET BLACKLISTED", color: "text-[#f4f7ff]" },
-  { text: "0% TEAM TOKENS • NO PRESALE • NO WHITELIST", color: "text-[#ff6358]" },
+  {
+    text: "TOTAL SUPPLY: 10,000,000,000",
+    color: "text-[#ffd55e]",
+    glow: "0 0 8px rgba(255,213,94,0.95), 0 0 20px rgba(255,213,94,0.75), 0 0 36px rgba(255,213,94,0.5)",
+  },
+  {
+    text: "LP LOCKED FOR 100 YEARS",
+    color: "text-[#ff6358]",
+    glow: "0 0 8px rgba(255,99,88,0.95), 0 0 20px rgba(255,99,88,0.75), 0 0 36px rgba(255,99,88,0.5)",
+  },
+  {
+    text: "CONTRACT RENOUNCED",
+    color: "text-[#ffffff]",
+    glow: "0 0 8px rgba(255,255,255,0.95), 0 0 20px rgba(210,228,255,0.8), 0 0 36px rgba(180,210,255,0.55)",
+  },
+  {
+    text: "1% BUY & 1% SELL TRUE BURN",
+    color: "text-[#ffd55e]",
+    glow: "0 0 8px rgba(255,213,94,0.95), 0 0 20px rgba(255,213,94,0.75), 0 0 36px rgba(255,213,94,0.5)",
+  },
+  {
+    text: "100% SENT TO LIQUIDITY POOL",
+    color: "text-[#4ade80]",
+    glow: "0 0 8px rgba(74,222,128,0.95), 0 0 20px rgba(74,222,128,0.75), 0 0 36px rgba(74,222,128,0.5)",
+  },
+  {
+    text: "TAX WALLET BLACKLISTED",
+    color: "text-[#ffffff]",
+    glow: "0 0 8px rgba(255,255,255,0.95), 0 0 20px rgba(210,228,255,0.8), 0 0 36px rgba(180,210,255,0.55)",
+  },
+  {
+    text: "0% TEAM TOKENS • NO PRESALE • NO WHITELIST",
+    color: "text-[#ff6358]",
+    glow: "0 0 8px rgba(255,99,88,0.95), 0 0 20px rgba(255,99,88,0.75), 0 0 36px rgba(255,99,88,0.5)",
+  },
 ] as const;
 
 export function TokenomicsTicker() {
@@ -194,11 +222,16 @@ export function TokenomicsTicker() {
             className="inline-flex items-center shrink-0"
           >
             <span
-              className={`px-5 sm:px-7 text-sm sm:text-base md:text-lg lg:text-xl font-extrabold tracking-[0.12em] uppercase whitespace-nowrap ${item.color}`}
+              style={{ textShadow: item.glow }}
+              className={`px-5 sm:px-7 text-sm sm:text-base md:text-lg lg:text-xl font-black tracking-[0.12em] uppercase whitespace-nowrap ${item.color}`}
             >
               {item.text}
             </span>
-            <span aria-hidden="true" className="text-[#f4f7ff]/85 text-sm sm:text-base">
+            <span
+              aria-hidden="true"
+              style={{ textShadow: "0 0 8px rgba(255,255,255,0.9), 0 0 18px rgba(255,255,255,0.6)" }}
+              className="text-[#ffffff] text-sm sm:text-base"
+            >
               •
             </span>
           </span>

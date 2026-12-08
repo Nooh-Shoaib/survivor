@@ -78,6 +78,25 @@ export function HeroSection() {
           <img {...desktopImageProps} alt={heroAlt} />
         </picture>
 
+        <div className="queens-hero-actions">
+          <a
+            href={SURVIVOR_LINKS.uniswap}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="queens-hero-btn queens-hero-btn--buy"
+          >
+            BUY SURVIVOR
+          </a>
+          <a
+            href={SURVIVOR_LINKS.dextools}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="queens-hero-btn queens-hero-btn--dextools"
+          >
+            DEXTOOLS
+          </a>
+        </div>
+
         <div className="queens-hero-contract" role="group" aria-labelledby="hero-contract-label">
           <span className="queens-hero-label" id="hero-contract-label">Contract address</span>
           <code className="queens-hero-address">{CONTRACT_ADDRESS}</code>
@@ -97,25 +116,6 @@ export function HeroSection() {
             {copyStatus === "copied" && "Contract address copied."}
             {copyStatus === "failed" && "Couldn’t copy. Select the address to copy it manually."}
           </span>
-        </div>
-
-        <div className="queens-hero-actions">
-          <a
-            href={SURVIVOR_LINKS.uniswap}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="queens-hero-btn queens-hero-btn--buy"
-          >
-            BUY SURVIVOR
-          </a>
-          <a
-            href={SURVIVOR_LINKS.dextools}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="queens-hero-btn queens-hero-btn--dextools"
-          >
-            DEXTOOLS
-          </a>
         </div>
       </div>
     </section>
