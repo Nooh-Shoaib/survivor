@@ -5,6 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_LINKS, SURVIVOR_ASSETS, SURVIVOR_LINKS } from "../data/survivorContent";
 
+const DESKTOP_NAV_LINKS = NAV_LINKS.filter(
+  (item) => !("hideOnDesktop" in item && item.hideOnDesktop)
+);
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -56,7 +60,7 @@ export function Navbar() {
                 />
               </div>
             </div>
-            <div className="hidden sm:flex flex-col">
+            <div className="hidden xl:flex flex-col">
               <span className="font-[family-name:var(--font-cinzel)] text-lg font-bold tracking-[0.22em] gold-text-gradient">
                 SURVIVOR
               </span>
@@ -69,15 +73,15 @@ export function Navbar() {
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#d4af37]/25 bg-[#0c0b10]/70 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,243,196,0.12)]"
+            className="hidden md:flex items-center gap-0.5 lg:gap-1 px-2 lg:px-3 py-1.5 rounded-full border border-[#d4af37]/25 bg-[#0c0b10]/70 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,243,196,0.12)]"
           >
-            {NAV_LINKS.map((item) => (
+            {DESKTOP_NAV_LINKS.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener noreferrer" : undefined}
-                className="group relative px-4 py-2 text-xs font-semibold tracking-[0.18em] uppercase text-[#ebe3d0] hover:text-[#fceaa6] transition-colors duration-300"
+                className="group relative whitespace-nowrap px-2.5 xl:px-4 py-2 text-[10px] xl:text-xs font-semibold tracking-[0.14em] xl:tracking-[0.18em] uppercase text-[#ebe3d0] hover:text-[#fceaa6] transition-colors duration-300"
               >
                 <span className="relative z-10">{item.label}</span>
                 <span className="absolute inset-0 rounded-full bg-[#d4af37]/0 group-hover:bg-[#d4af37]/12 transition-colors duration-300" />
@@ -96,6 +100,24 @@ export function Navbar() {
             >
               <span>BUY SURVIVOR</span>
               <ArrowUpRight className="w-4 h-4" />
+            </a>
+
+            <a
+              href={SURVIVOR_LINKS.blockspot}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View SURVIVOR on Blockspot"
+              title="Blockspot Listing"
+              className="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full border border-[#d4af37]/50 bg-[#0c0b10]/85 text-[10px] font-bold tracking-[0.16em] uppercase text-[#fceaa6] hover:bg-[#d4af37] hover:text-[#050507] transition-all duration-300 shadow-[0_0_18px_rgba(212,175,55,0.15)]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={SURVIVOR_ASSETS.blockspotLogo}
+                alt=""
+                aria-hidden="true"
+                className="h-4 w-auto"
+              />
+              <span>BLOCKSPOT</span>
             </a>
 
             <button

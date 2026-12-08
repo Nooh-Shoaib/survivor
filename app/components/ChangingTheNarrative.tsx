@@ -6,7 +6,7 @@ import "./ChangingTheNarrative.css";
 export function ChangingTheNarrative() {
   return (
     <section className="narrative-section" aria-labelledby="changing-the-narrative-title">
-      {/* <SectionFireworks /> */}
+      <SectionFireworks />
       <SectionTitleStrip
         id="changing-the-narrative-title"
         risingLights

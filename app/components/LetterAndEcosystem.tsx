@@ -30,7 +30,7 @@ const { props: mobileBanner } = getImageProps({
 export function LetterAndEcosystem() {
   return (
     <section className="relative pb-24 sm:pb-32 pt-0 px-0 overflow-hidden bg-[#050507] desktop-text-wave">
-      {/* <SectionFireworks /> */}
+      <SectionFireworks />
       <SectionTitleStrip
         title="BULLRUN ECOSYSTEM TOKENS"
         tagline="BULLRUN • SURVIVOR • KILLER WHALE"

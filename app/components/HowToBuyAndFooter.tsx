@@ -3,6 +3,9 @@
 import { SectionFireworks } from "./SectionFireworks";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { getImageProps, type StaticImageData } from "next/image";
+import queenLetterBanner from "../../public/images/survivor-queen-letter-banner.png";
+import mobileQueenLetterBanner from "../../public/images/survivor-queen-letter-banner-mobile.png";
 import {
   ArrowLeftRight,
   ArrowUpRight,
@@ -24,10 +27,47 @@ import {
   CONTRACT_ADDRESS,
   DISCLAIMER_TEXT,
   HOW_TO_BUY_STEPS,
+  SURVIVOR_ASSETS,
   SURVIVOR_LINKS,
 } from "../data/survivorContent";
 import { LuxuryReveal, SectionTitleStrip } from "./MotionPrimitives";
 import "./HowToBuy.css";
+
+function ResponsiveBanner({
+  desktop,
+  mobile,
+  alt,
+}: {
+  desktop: StaticImageData;
+  mobile?: StaticImageData;
+  alt: string;
+}) {
+  const sizes = "100vw";
+  const { props: { alt: imageAlt, ...desktopProps } } = getImageProps({
+    src: desktop,
+    alt,
+    sizes,
+    className: "block h-auto w-full",
+  });
+  const mobileSrcSet = mobile
+    ? getImageProps({ src: mobile, alt, sizes }).props.srcSet
+    : undefined;
+
+  return (
+    <picture className="home-banner relative block">
+      {mobile && mobileSrcSet && (
+        <source
+          media="(max-width: 620px)"
+          srcSet={mobileSrcSet}
+          sizes={sizes}
+          width={mobile.width}
+          height={mobile.height}
+        />
+      )}
+      <img {...desktopProps} alt={imageAlt} />
+    </picture>
+  );
+}
 
 function renderStepIcon(step: string, icon: string | null, title: string) {
   if (icon) {
@@ -90,7 +130,7 @@ export function HowToBuyAndFooter() {
         aria-labelledby="how-to-buy-title"
         className="htb-section"
       >
-        {/* <SectionFireworks /> */}
+        <SectionFireworks />
         <SectionTitleStrip
           id="how-to-buy-title"
           title="HOW TO BUY SURVIVOR TOKEN"
@@ -98,8 +138,8 @@ export function HowToBuyAndFooter() {
         />
         <div aria-hidden="true" className="htb-rings" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-9">
             <LuxuryReveal direction="up" delay={0.08}>
               <p className="font-[family-name:var(--font-lora)] text-base sm:text-lg font-bold leading-relaxed text-[#ffffff] drop-shadow-[0_2px_12px_rgba(2,5,16,0.95)]">
                 Join the SURVIVOR movement on Ethereum in four straightforward
@@ -384,6 +424,13 @@ export function HowToBuyAndFooter() {
         </div>
       </section>
 
+      {/* QUEEN LETTER BANNER — ABOVE DISCLAIMER */}
+      <ResponsiveBanner
+        desktop={queenLetterBanner}
+        mobile={mobileQueenLetterBanner}
+        alt="A letter to the beautiful, brave, and determined Queen. You are worthy. You are a Survivor. You are a Queen."
+      />
+
       {/* DISCLAIMER SECTION */}
       <section className="relative pb-20 sm:pb-24 pt-0 px-0 bg-gradient-to-b from-[#131008] to-[#080705] desktop-text-wave">
         <SectionFireworks />
@@ -391,7 +438,7 @@ export function HowToBuyAndFooter() {
           title="DISCLAIMER"
           tagline="COMMUNITY DRIVEN • INFORMATIONAL PURPOSE • NOT FINANCIAL ADVICE"
         />
-        <div className="max-w-5xl mx-auto text-center px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
+        <div className="max-w-5xl mx-auto text-center px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
           <LuxuryReveal direction="up" delay={0.1}>
             <div className="luxury-glass rounded-3xl p-7 sm:p-10 border border-[#d4af37]/50">
               <p className="font-[family-name:var(--font-lora)] text-sm sm:text-lg font-bold text-[#ffffff] leading-relaxed">
@@ -436,6 +483,22 @@ export function HowToBuyAndFooter() {
                 <YoutubeBrandIcon className="w-4 h-4" />
               </a>
               <a
+                href={SURVIVOR_LINKS.blockspot}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="SURVIVOR on Blockspot"
+                title="Blockspot Listing"
+                className="w-11 h-11 rounded-full border border-[#d4af37]/40 bg-[#0c0b10] flex items-center justify-center text-[#fceaa6] hover:bg-[#d4af37] hover:text-[#050507] transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.12)]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={SURVIVOR_ASSETS.blockspotLogo}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-4 w-auto"
+                />
+              </a>
+              <a
                 href={SURVIVOR_LINKS.email}
                 aria-label="Email"
                 className="w-11 h-11 rounded-full border border-[#d4af37]/40 bg-[#0c0b10] flex items-center justify-center text-[#fceaa6] hover:bg-[#d4af37] hover:text-[#050507] transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.12)]"
@@ -455,9 +518,20 @@ export function HowToBuyAndFooter() {
             </a>
           </div>
 
-          <p className="font-[family-name:var(--font-lora)] text-sm sm:text-base text-[#cfc6b2] text-center md:text-right">
-            © 2024 By SURVIVORS. All Rights Reserved.
-          </p>
+          <div className="text-center md:text-right">
+            <p className="font-[family-name:var(--font-lora)] text-sm sm:text-base text-[#cfc6b2]">
+              © 2024 By SURVIVORS. All Rights Reserved.
+            </p>
+            <a
+              href={SURVIVOR_LINKS.blockspot}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-2 inline-flex items-center gap-1.5 font-[family-name:var(--font-cinzel)] text-[11px] font-bold tracking-[0.22em] uppercase text-[#f2ce98] hover:text-[#fceaa6] transition-colors"
+            >
+              <span>View on Blockspot</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </footer>
     </>

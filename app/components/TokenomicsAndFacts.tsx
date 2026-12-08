@@ -4,7 +4,7 @@ import { SectionFireworks } from "./SectionFireworks";
 import { getImageProps } from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
-import { CheckCircle2, Flame, Lock, ShieldCheck, Users } from "lucide-react";
+import { Droplet, Flame, Globe, Lock, ShieldCheck } from "lucide-react";
 import securityShowcase from "../../public/images/security-showcase.jpg";
 import mobileSecurityShowcase from "../../public/images/security-showcase-mobile.png";
 import { FactsCheckSection } from "./FactsCheckSection";
@@ -19,7 +19,7 @@ export { FactsCheckSection };
 
 const securityImageOptions = {
   alt: "SURVIVOR security overview showing the 100-year liquidity lock, the blacklisted tax wallet, 1% true burn, and contract renunciation.",
-  sizes: "(max-width: 1280px) 100vw, 1216px",
+  sizes: "100vw",
 };
 const { props: securityImage } = getImageProps({
   ...securityImageOptions,
@@ -31,21 +31,27 @@ const { props: mobileSecurityImage } = getImageProps({
   src: mobileSecurityShowcase,
 });
 
-const TOKENOMICS_MECHANICS = [
+const FAIR_LAUNCH_CARDS = [
   {
-    icon: Flame,
-    title: "1% True Burn",
-    detail: "1% buy and 1% sell burn permanently reduces total supply for hyper-deflation.",
+    icon: Lock,
+    kicker: "FAIR LAUNCH GUARANTEE",
+    title: "NO TEAM TOKENS · NO PRESALE · NO WHITELIST",
+    description:
+      "Developers received zero free token allocations. There was no private sale or whitelist advantage prior to launch, ensuring complete fairness for every investor from day one.",
   },
   {
-    icon: CheckCircle2,
-    title: "100% To Liquidity Pool",
-    detail: "Every SURVIVOR token entered the Liquidity Pool so holders can trade freely.",
+    icon: Droplet,
+    kicker: "LIQUIDITY ALLOCATION",
+    title: "100% OF TOKENS TO LIQUIDITY POOL",
+    description:
+      "100% of all tokens were paired directly into the public Liquidity Pool at launch, creating the deepest possible trading floor and empowering holders to exit or enter freely.",
   },
   {
-    icon: Users,
-    title: "No Team • No Presale",
-    detail: "Zero developer tokens, no presale, and no whitelist — pure stealth fair launch.",
+    icon: Globe,
+    kicker: "DECENTRALIZED MOVEMENT",
+    title: "100% COMMUNITY DRIVEN · 100% TRANSPARENT",
+    description:
+      "Ownership is permanently renounced with zero administrative backdoor control. The community leads the charge in true decentralized spirit — no minting, no tax hikes, no blacklisting.",
   },
 ] as const;
 
@@ -138,7 +144,7 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
         aria-labelledby="tokenomics-title"
         className="ts-section"
       >
-        {/* <SectionFireworks /> */}
+        <SectionFireworks />
         <SectionTitleStrip
           title="SURVIVOR SOLID TOKENOMICS"
           risingLights
@@ -197,53 +203,59 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
                 ))}
               </div>
 
-              {/* 3 Compact Tokenomics Mechanics Highlights */}
-              <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
-                {TOKENOMICS_MECHANICS.map((mech) => {
-                  const Icon = mech.icon;
+              {/* 3 Fair Launch & Decentralization Cards */}
+              <div className="ts-fair-grid">
+                {FAIR_LAUNCH_CARDS.map((card, idx) => {
+                  const Icon = card.icon;
                   return (
-                    <div
-                      key={mech.title}
-                      className="rounded-2xl border border-[#d4af37]/25 bg-[#050812]/80 px-5 py-4 flex items-start gap-3.5"
+                    <motion.article
+                      key={card.kicker}
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{
+                        duration: 0.65,
+                        delay: idx * 0.1,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="ts-fair-card"
                     >
-                      <span className="mt-0.5 w-9 h-9 rounded-xl border border-[#d4af37]/40 bg-[#d4af37]/12 flex items-center justify-center shrink-0 text-[#ffe494]">
-                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      <span className="ts-fair-icon">
+                        <Icon className="w-6 h-6" aria-hidden="true" />
                       </span>
-                      <div>
-                        <h3 className="font-[family-name:var(--font-cinzel)] text-sm font-extrabold uppercase tracking-[0.08em] text-[#ffe494]">
-                          {mech.title}
-                        </h3>
-                        <p className="mt-1 font-[family-name:var(--font-lora)] text-xs sm:text-sm font-semibold text-[#e6dfd2] leading-relaxed">
-                          {mech.detail}
-                        </p>
-                      </div>
-                    </div>
+                      <span className="ts-fair-kicker">{card.kicker}</span>
+                      <h3 className="ts-fair-title">{card.title}</h3>
+                      <p className="ts-fair-desc">{card.description}</p>
+                    </motion.article>
                   );
                 })}
               </div>
             </div>
           </LuxuryReveal>
+        </div>
 
-          {/* 3 Dedicated Security Boxes Below */}
-          <div className="mt-12">
-            <LuxuryReveal direction="down" className="flex justify-center mb-6">
-              <span className="ts-kicker">Security &amp; Protection</span>
-            </LuxuryReveal>
+        {/* FULL-BLEED SECURITY SHOWCASE */}
+        <div className="relative z-10 mt-12">
+          <LuxuryReveal direction="down" className="flex justify-center mb-5 px-4">
+            <span className="ts-kicker">Security &amp; Protection</span>
+          </LuxuryReveal>
 
-            <LuxuryReveal direction="up" delay={0.08} className="mb-8">
-              <picture className="block rounded-3xl overflow-hidden ornate-gold-frame bg-[#060914]">
-                <source
-                  media="(max-width: 767px)"
-                  srcSet={mobileSecurityImage.srcSet}
-                  sizes={mobileSecurityImage.sizes}
-                  width={mobileSecurityShowcase.width}
-                  height={mobileSecurityShowcase.height}
-                />
-                <img {...securityImage} alt={securityImage.alt} />
-              </picture>
-            </LuxuryReveal>
+          <LuxuryReveal direction="up" delay={0.08}>
+            <picture className="block w-full bg-[#060914]">
+              <source
+                media="(max-width: 767px)"
+                srcSet={mobileSecurityImage.srcSet}
+                sizes={mobileSecurityImage.sizes}
+                width={mobileSecurityShowcase.width}
+                height={mobileSecurityShowcase.height}
+              />
+              <img {...securityImage} alt={securityImage.alt} />
+            </picture>
+          </LuxuryReveal>
+        </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
               {SECURITY_BOXES.map((box, idx) => {
                 const Icon = box.icon;
                 return (
@@ -275,7 +287,6 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
                   </motion.article>
                 );
               })}
-            </div>
           </div>
         </div>
       </section>

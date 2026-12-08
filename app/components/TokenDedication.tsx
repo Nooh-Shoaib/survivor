@@ -12,7 +12,7 @@ const [dedication, foundation, statement, inclusion, empowerment] =
 export function TokenDedication() {
   return (
     <section className="dedication-section" aria-labelledby="token-dedication-title">
-      {/* <SectionFireworks /> */}
+      <SectionFireworks />
       <SectionTitleStrip
         id="token-dedication-title"
         title="IN HONOR OF WOMEN:"

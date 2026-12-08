@@ -23,7 +23,7 @@ export function FactsCheckSection() {
       aria-labelledby="fact-check-title"
       className="fact-check-section"
     >
-      {/* <SectionFireworks /> */}
+      <SectionFireworks />
       <SectionTitleStrip
         id="fact-check-title"
         risingLights

@@ -6,7 +6,7 @@ import "./SurvivorMovement.css";
 export function SurvivorMovement() {
   return (
     <section className="movement-section" aria-labelledby="movement-title">
-      {/* <SectionFireworks /> */}
+      <SectionFireworks />
       <SectionTitleStrip
         id="movement-title"
         risingLights

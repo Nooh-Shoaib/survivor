@@ -92,6 +92,88 @@
     0 4px 18px rgba(2, 5, 16, 0.95);
 }
 
+.ts-fair-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  margin-top: 1.5rem;
+}
+
+.ts-fair-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.25rem, 2.2vw, 1.9rem);
+  border-radius: 1.375rem;
+  border: 1.5px solid rgba(255, 211, 77, 0.55);
+  background: linear-gradient(160deg, rgba(14, 28, 66, 0.94), rgba(4, 10, 30, 0.96));
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.85),
+    0 0 22px rgba(255, 200, 80, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ts-fair-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 211, 77, 0.8);
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(255, 211, 77, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ts-fair-icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 1.125rem;
+  border-radius: 0.875rem;
+  color: #ffd34d;
+  background: rgba(255, 211, 77, 0.12);
+  border: 1px solid rgba(255, 211, 77, 0.32);
+}
+
+.ts-fair-kicker {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: clamp(0.75rem, 0.9vw, 0.875rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffd34d;
+}
+
+.ts-fair-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-section-title), var(--font-cinzel), serif;
+  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.ts-fair-desc {
+  margin: 0;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.65;
+  letter-spacing: 0.005em;
+  color: #eef3ff;
+}
+
+@media (max-width: 960px) {
+  .ts-fair-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .ts-security-card {
   padding: clamp(1.35rem, 3vw, 2.5rem);
   border: 1px solid color-mix(in srgb, var(--security-accent) 45%, transparent);
