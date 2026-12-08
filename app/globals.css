@@ -302,7 +302,7 @@ html:has(dialog[data-site-intro][open]) {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 4px;
+  height: 6px;
   background: #d4af37;
   pointer-events: none;
 }
