@@ -101,9 +101,8 @@ export function SectionHeading({
   const isCenter = align === "center";
   return (
     <div
-      className={`flex flex-col ${
-        isCenter ? "items-center text-center" : "items-start text-left"
-      }`}
+      className={`flex flex-col ${isCenter ? "items-center text-center" : "items-start text-left"
+        }`}
     >
       {eyebrow && (
         <LuxuryReveal direction="down" duration={0.6}>
@@ -223,7 +222,7 @@ export function TokenomicsTicker() {
           >
             <span
               style={{ textShadow: item.glow }}
-              className={`px-5 sm:px-7 text-sm sm:text-base md:text-lg lg:text-xl font-black tracking-[0.12em] uppercase whitespace-nowrap ${item.color}`}
+              className={`px-5 sm:px-7 text-sm sm:text-base md:text-lg lg:text-xl !font-black tracking-[0.12em] uppercase whitespace-nowrap ${item.color}`}
             >
               {item.text}
             </span>

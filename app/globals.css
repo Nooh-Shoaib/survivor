@@ -303,15 +303,7 @@ html:has(dialog[data-site-intro][open]) {
   right: 0;
   bottom: 0;
   height: 4px;
-  background: linear-gradient(
-    90deg,
-    #8a641d 0%,
-    #fceaa6 22%,
-    #d4af37 50%,
-    #fceaa6 78%,
-    #8a641d 100%
-  );
-  box-shadow: 0 0 14px rgba(252, 234, 166, 0.55), 0 2px 10px rgba(212, 175, 55, 0.45);
+  background: #d4af37;
   pointer-events: none;
 }
 
