@@ -40,6 +40,7 @@
   color: #e6d7e0;
   font-family: var(--font-lora), Georgia, serif;
   font-size: clamp(1rem, 1.7vw, 1.4rem);
+  font-weight: 700;
   line-height: 1.65;
 }
 
@@ -50,7 +51,7 @@
   gap: 0.65rem 1.05rem;
   margin-top: 1.5rem;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .fact-check-links a {
@@ -150,7 +151,7 @@
   margin: 0;
   color: #eac58d;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.45;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -172,7 +173,7 @@
   font-family: var(--font-cormorant), Georgia, serif;
   font-size: clamp(3rem, 5vw, 4.8rem);
   font-variant-numeric: lining-nums;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 0.95;
 }
 
@@ -181,7 +182,7 @@
   margin-top: 0.55rem;
   color: #eadce4;
   font-size: 0.91rem;
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.5;
 }
 
@@ -193,6 +194,7 @@
   padding: 0;
   color: #d9ccd7;
   font-size: 0.875rem;
+  font-weight: 700;
   line-height: 1.5;
   list-style: none;
 }
