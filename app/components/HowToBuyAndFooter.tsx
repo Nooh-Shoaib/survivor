@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { getImageProps, type StaticImageData } from "next/image";
 import queenLetterBanner from "../../public/images/survivor-queen-letter-banner-red.png";
-import mobileQueenLetterBanner from "../../public/images/survivor-queen-letter-banner-mobile.png";
+import mobileQueenLetterBanner from "../../public/images/survivor-queen-letter-banner-red-mobile.png";
 import {
   ArrowLeftRight,
   ArrowUpRight,
@@ -149,12 +149,9 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
             </LuxuryReveal>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-12 items-start">
-            {/* LEFT COLUMN: Contract & Swap Concierge */}
-            <div className="lg:col-span-5">
-              {/* Verified Contract & Swap Specs Concierge Card */}
-              <LuxuryReveal direction="up" delay={0.2}>
-                <div className="htb-concierge-card p-6 sm:p-7">
+          {/* CONTRACT & SWAP — full-width card */}
+          <LuxuryReveal direction="up" delay={0.2}>
+            <div className="htb-concierge-card p-6 sm:p-8">
                   {/* Corner Gold Hairline Brackets */}
                   <span
                     aria-hidden="true"
@@ -173,6 +170,9 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
                     className="pointer-events-none absolute bottom-3 right-3 w-3.5 h-3.5 border-b border-r border-[#fceaa6]/50"
                   />
 
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
+                <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                     <span className="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#f2ce98]">
                       Verified Contract
@@ -224,8 +224,19 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
                       "Could not copy automatically. Select the contract address to copy manually."}
                   </span>
 
-                  {/* Quick Swap Specs */}
-                  <div className="mt-4 grid grid-cols-3 gap-2.5">
+                  <div className="mt-4 pt-4 border-t border-[#d4af37]/20 flex items-center gap-2.5 text-xs text-[#cfc6b2]/85 font-[family-name:var(--font-lora)]">
+                    <ShieldCheck
+                      className="w-4 h-4 shrink-0 text-[#d4af37]"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Contract renounced · Liquidity locked 100 years · No team tokens
+                    </span>
+                  </div>
+
+                </div>
+                <div>
+                  <div className="grid grid-cols-3 gap-2.5">
                     <div className="rounded-xl border border-[#d4af37]/20 bg-[#08070c]/80 px-3 py-2.5 text-center">
                       <span className="block text-[10px] tracking-[0.18em] uppercase text-[#cfc6b2]/75">
                         Network
@@ -252,8 +263,7 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
                     </div>
                   </div>
 
-                  {/* Primary & Secondary CTAs */}
-                  <div className="mt-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
+                  <div className="mt-4 flex flex-col sm:flex-row gap-3">
                     <motion.a
                       href={SURVIVOR_LINKS.uniswap}
                       target="_blank"
@@ -285,43 +295,28 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
                     </a>
                   </div>
 
-                  {/* Security Footnote */}
-                  <div className="mt-5 pt-4 border-t border-[#d4af37]/20 flex items-center gap-2.5 text-xs text-[#cfc6b2]/85 font-[family-name:var(--font-lora)]">
-                    <ShieldCheck
-                      className="w-4 h-4 shrink-0 text-[#d4af37]"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      Contract renounced · Liquidity locked 100 years · No team tokens
-                    </span>
-                  </div>
+
                 </div>
-              </LuxuryReveal>
+              </div>
             </div>
+          </LuxuryReveal>
 
-            {/* RIGHT COLUMN: Connected 4-Step Luxury Journey */}
-            <div className="lg:col-span-7">
-              <ol className="htb-rail space-y-5">
-                {HOW_TO_BUY_STEPS.map((item, idx) => (
-                  <motion.li
-                    key={item.step}
-                    initial={{ opacity: 0, y: 28 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{
-                      duration: 0.65,
-                      delay: idx * 0.08,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="group relative sm:pl-10"
-                  >
-                    {/* Timeline Diamond Node */}
-                    <span
-                      aria-hidden="true"
-                      className="hidden sm:flex items-center justify-center absolute left-[0.5625rem] top-9 w-3.5 h-3.5 rotate-45 border border-[#d4af37]/75 bg-[#09080d] transition-all duration-300 group-hover:border-[#fff3c4] group-hover:bg-[#d4af37] group-hover:shadow-[0_0_16px_rgba(252,234,166,0.8)]"
-                    />
-
-                    <div className="htb-step-card p-5 sm:p-6 lg:p-7">
+          {/* 4 STEPS — grid */}
+          <ol className="mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {HOW_TO_BUY_STEPS.map((item, idx) => (
+              <motion.li
+                key={item.step}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.65,
+                  delay: idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative"
+              >
+                    <div className="htb-step-card h-full flex flex-col p-5 sm:p-6">
                       {/* Watermark Step Numeral */}
                       <span
                         aria-hidden="true"
@@ -330,18 +325,18 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
                         {item.step}
                       </span>
 
-                      <div className="flex flex-col sm:flex-row items-start gap-5">
+                      <div className="flex flex-col sm:flex-row flex-1 items-start gap-4 sm:gap-5">
                         {/* Icon Medallion */}
                         <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl shrink-0 border border-[#d4af37]/35 bg-gradient-to-br from-[#191522] to-[#08070c] flex items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,243,196,0.16)] group-hover:border-[#fceaa6]/65 transition-colors duration-300">
                           {renderStepIcon(item.step, item.icon, item.title)}
                         </div>
 
-                        <div className="flex-1 min-w-0 pr-8 sm:pr-10">
+                        <div className="flex-1 min-w-0 w-full h-full flex flex-col pr-0 sm:pr-10">
                           <div className="flex flex-wrap items-center gap-2.5 mb-2">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/12 text-[10px] font-bold tracking-[0.24em] uppercase text-[#fceaa6]">
                               Step {item.step}
                             </span>
-                            <h3 className="font-[family-name:var(--font-cinzel)] text-base sm:text-lg font-bold tracking-[0.08em] uppercase text-[#f7f4ec] group-hover:text-[#fff3c4] transition-colors">
+                            <h3 className="font-[family-name:var(--font-cinzel)] text-base sm:text-[17px] font-bold tracking-[0.08em] uppercase text-[#f7f4ec] group-hover:text-[#fff3c4] transition-colors">
                               {item.title}
                             </h3>
                           </div>
@@ -416,11 +411,9 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
                         </div>
                       </div>
                     </div>
-                  </motion.li>
-                ))}
-              </ol>
-            </div>
-          </div>
+              </motion.li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -436,7 +429,7 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
       <div className="end-group relative">
         <SectionFireworks />
       {/* BRAND + SOCIALS — ABOVE DISCLAIMER */}
-      <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave disclaimer-green-bg">
+      <section className="relative pt-12 pb-2 sm:pt-16 sm:pb-3 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave disclaimer-green-bg">
         <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center justify-center gap-6 text-center">
           <a href="#home" aria-label="SURVIVOR Home" className="flex flex-col items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -517,7 +510,7 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
       </section>
 
       {/* DISCLAIMER SECTION */}
-      <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave disclaimer-green-bg">
+      <section className="relative pt-4 pb-12 sm:pt-6 sm:pb-16 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave disclaimer-green-bg">
         <div className="relative z-10 max-w-[1320px] mx-auto text-center">
           <LuxuryReveal direction="up" delay={0.1}>
             <div className="klw-disc">

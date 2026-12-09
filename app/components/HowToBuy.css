@@ -99,28 +99,6 @@
   content: "";
 }
 
-.htb-rail {
-  position: relative;
-}
-
-@media (min-width: 640px) {
-  .htb-rail::before {
-    position: absolute;
-    top: 2.25rem;
-    bottom: 2.25rem;
-    left: 0.9375rem;
-    width: 1px;
-    background: linear-gradient(
-      180deg,
-      rgba(252, 234, 166, 0.15) 0%,
-      rgba(212, 175, 55, 0.55) 20%,
-      rgba(212, 175, 55, 0.55) 80%,
-      rgba(252, 234, 166, 0.15) 100%
-    );
-    content: "";
-  }
-}
-
 .htb-step-card {
   position: relative;
   overflow: hidden;
