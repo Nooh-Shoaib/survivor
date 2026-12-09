@@ -86,19 +86,24 @@ export default function Home() {
           alt="Women are changing the narrative. Independent, educated, financially empowered and globally united."
         />
         <FactsCheckSection />
-        <ResponsiveBanner
-          desktop={tokenomicsBanner}
-          mobile={mobileTokenomicsBanner}
-          alt="SURVIVOR.WS Tokenomics overview featuring 10,000,000,000 total supply, fair launch, 100-year LP lock, 1% true burn, and contract renounced."
-        />
-        <TokenomicsSection />
         <LetterAndEcosystem />
         <ResponsiveBanner
           desktop={howToBuyBanner}
           mobile={mobileHowToBuyBanner}
           alt="Four-step how-to-buy guide featuring MetaMask, ETH, Uniswap, and SURVIVOR gold coins."
         />
-        <HowToBuyAndFooter />
+        <HowToBuyAndFooter
+          afterHowToBuy={
+            <>
+              <ResponsiveBanner
+                desktop={tokenomicsBanner}
+                mobile={mobileTokenomicsBanner}
+                alt="SURVIVOR.WS Tokenomics overview featuring 10,000,000,000 total supply, fair launch, 100-year LP lock, 1% true burn, and contract renounced."
+              />
+              <TokenomicsSection />
+            </>
+          }
+        />
       </main>
     </div>
   );

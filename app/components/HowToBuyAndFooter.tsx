@@ -1,7 +1,7 @@
 "use client";
 
 import { SectionFireworks } from "./SectionFireworks";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { getImageProps, type StaticImageData } from "next/image";
 import queenLetterBanner from "../../public/images/survivor-queen-letter-banner.png";
@@ -88,7 +88,7 @@ function renderStepIcon(step: string, icon: string | null, title: string) {
   return <ArrowLeftRight className="w-6 h-6 sm:w-7 sm:h-7 text-[#fceaa6]" />;
 }
 
-export function HowToBuyAndFooter() {
+export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode }) {
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -423,6 +423,8 @@ export function HowToBuyAndFooter() {
           </div>
         </div>
       </section>
+
+      {afterHowToBuy}
 
       {/* QUEEN LETTER BANNER — ABOVE DISCLAIMER */}
       <ResponsiveBanner
