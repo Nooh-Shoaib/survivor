@@ -849,3 +849,13 @@ main .kw-title-strip:not(.kw-title-card):not(.dedication-card-title) {
 main .kw-title-strip.kw-title-card .kw-title-strip-inner {
   background: linear-gradient(155deg, #4a0a1c 0%, #340612 55%, #220410 100%) !important;
 }
+
+/* Outer container boxes: burgundy but translucent again (background shows through) */
+main .dedication-card,
+main .ts-monolith,
+main .htb-concierge-card,
+main .fact-check-hero {
+  background: linear-gradient(155deg, rgba(128, 24, 48, 0.55) 0%, rgba(84, 12, 32, 0.6) 55%, rgba(54, 6, 22, 0.66) 100%) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
