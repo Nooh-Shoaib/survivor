@@ -706,19 +706,7 @@ html:has(dialog[data-site-intro][open]) {
 }
 
 /* Shared gold-coins green background for every section */
-.home-section-stack > :is(
-  .queens-hero,
-  .dedication-section,
-  .movement-section,
-  .narrative-section,
-  .fact-check-section,
-  .ts-section,
-  .htb-section,
-  section,
-  footer
-) {
-  background:
-    linear-gradient(180deg, rgba(2, 12, 8, 0.18), rgba(2, 12, 8, 0.32)),
-    url("/images/gold-coins-green-bg.png") center / cover no-repeat,
-    #06452f;
+main.home-section-stack > section,
+main.home-section-stack > footer {
+  background: #06452f url("/images/gold-coins-green-bg.png") center / cover no-repeat !important;
 }
