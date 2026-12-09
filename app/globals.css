@@ -641,7 +641,7 @@ html:has(dialog[data-site-intro][open]) {
   padding: 14px 0;
   background: #000;
   border-top: 2px solid #ffd34d;
-  border-bottom: 2px solid #ffd34d;
+  border-bottom: none;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   contain: paint;
 }
@@ -709,4 +709,11 @@ html:has(dialog[data-site-intro][open]) {
 main.home-section-stack > section,
 main.home-section-stack > footer {
   background: #06452f url("/images/gold-coins-green-bg.png") center / cover no-repeat !important;
+}
+
+/* No gold divider bar above the "In Honor of Women" section */
+.home-section-stack > .dedication-section::after {
+  display: none !important;
+  content: none !important;
+  box-shadow: none !important;
 }
