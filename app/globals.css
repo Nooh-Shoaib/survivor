@@ -859,3 +859,9 @@ main .fact-check-hero {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
+
+/* Keep the gold CTA button gold (it was caught by the nested-box burgundy rule) */
+main .htb-concierge-card a.btn-luxury-gold {
+  background: linear-gradient(135deg, #f9e396 0%, #d4af37 48%, #a67c1e 100%) !important;
+  border-color: transparent !important;
+}
