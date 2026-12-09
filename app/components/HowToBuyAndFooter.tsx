@@ -435,20 +435,8 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
 
       <div className="end-group relative">
         <SectionFireworks />
-      {/* DISCLAIMER SECTION */}
+      {/* BRAND + SOCIALS — ABOVE DISCLAIMER */}
       <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave disclaimer-green-bg">
-        <div className="relative z-10 max-w-[1320px] mx-auto text-center">
-          <LuxuryReveal direction="up" delay={0.1}>
-            <div className="klw-disc">
-              <h3 className="klw-disc-title">Disclaimer</h3>
-              <p>{DISCLAIMER_TEXT}</p>
-            </div>
-          </LuxuryReveal>
-        </div>
-      </section>
-
-      {/* LUXURY FOOTER */}
-      <footer className="relative overflow-hidden pt-12 pb-32 px-4 sm:px-6 lg:px-8 bg-[#050507]">
         <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center justify-center gap-6 text-center">
           <a href="#home" aria-label="SURVIVOR Home" className="flex flex-col items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -525,6 +513,24 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* DISCLAIMER SECTION */}
+      <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave disclaimer-green-bg">
+        <div className="relative z-10 max-w-[1320px] mx-auto text-center">
+          <LuxuryReveal direction="up" delay={0.1}>
+            <div className="klw-disc">
+              <h3 className="klw-disc-title">Disclaimer</h3>
+              <p>{DISCLAIMER_TEXT}</p>
+            </div>
+          </LuxuryReveal>
+        </div>
+      </section>
+
+      {/* LUXURY FOOTER */}
+      <footer className="relative overflow-hidden pt-12 pb-32 px-4 sm:px-6 lg:px-8 bg-[#050507]">
+        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center justify-center gap-6 text-center">
 
           <div className="text-center">
             <p className="font-[family-name:var(--font-lora)] text-sm sm:text-base text-[#cfc6b2]">

@@ -3,27 +3,17 @@
 import { getImageProps } from "next/image";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import queensArtwork from "../../public/images/queens-hero.png";
-import mobileQueensArtwork from "../../public/images/queens-hero-mobile.png";
+import welcomeHero from "../../public/images/survivor-welcome-hero.png";
 import { CONTRACT_ADDRESS, SURVIVOR_LINKS } from "../data/survivorContent";
 import "./HeroSection.css";
 
-const heroImageOptions = {
-  alt: "Five women framed by gold bulls and blue waterfalls. Empowered women build wealth. Together we thrive. Women are unstoppable. Success is our birthright.",
+const { props: { alt: heroAlt, ...heroImageProps } } = getImageProps({
+  src: welcomeHero,
+  alt: "Welcome to Survivor.ws, Home of the Queens. Five crowned women in gold armor. Success is all we know. Empower women, build wealth, create opportunity, achieve financial freedom, generate generational wealth.",
   sizes: "100vw",
-};
-
-const { props: { alt: heroAlt, ...desktopImageProps } } = getImageProps({
-  ...heroImageOptions,
-  src: queensArtwork,
   className: "queens-hero-artwork",
   fetchPriority: "high",
   loading: "eager",
-});
-
-const { props: mobileImageProps } = getImageProps({
-  ...heroImageOptions,
-  src: mobileQueensArtwork,
 });
 
 export function HeroSection() {
@@ -67,17 +57,10 @@ export function HeroSection() {
       </h1>
 
       <div className="queens-hero-stage">
-        <picture className="block">
-          <source
-            media="(max-width: 620px)"
-            srcSet={mobileImageProps.srcSet}
-            sizes={mobileImageProps.sizes}
-            width={mobileImageProps.width}
-            height={mobileImageProps.height}
-          />
-          <img {...desktopImageProps} alt={heroAlt} />
-        </picture>
+        <img {...heroImageProps} alt={heroAlt} />
 
+        {/* Buttons sit over the three empty purple pills in the artwork on
+            desktop, and stack in a row under the image on small screens. */}
         <div className="queens-hero-actions">
           <a
             href={SURVIVOR_LINKS.uniswap}
@@ -87,6 +70,16 @@ export function HeroSection() {
           >
             BUY SURVIVOR
           </a>
+          <button
+            type="button"
+            className="queens-hero-btn queens-hero-btn--copy"
+            onClick={copyAddress}
+            title={CONTRACT_ADDRESS}
+            aria-label={`Copy contract address ${CONTRACT_ADDRESS}`}
+          >
+            {copyStatus === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+            {copyStatus === "copied" ? "COPIED" : "COPY CONTRACT"}
+          </button>
           <a
             href={SURVIVOR_LINKS.dextools}
             target="_blank"
@@ -97,26 +90,13 @@ export function HeroSection() {
           </a>
         </div>
 
-        <div className="queens-hero-contract" role="group" aria-labelledby="hero-contract-label">
-          <span className="queens-hero-label" id="hero-contract-label">Contract address</span>
-          <code className="queens-hero-address">{CONTRACT_ADDRESS}</code>
-          <button
-            type="button"
-            className="queens-hero-copy"
-            onClick={copyAddress}
-            aria-label="Copy contract address"
-          >
-            {copyStatus === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-            {copyStatus === "copied" ? "Copied" : "Copy"}
-          </button>
-          <span
-            role="status"
-            className={copyStatus === "failed" ? "queens-hero-copy-error" : "sr-only"}
-          >
-            {copyStatus === "copied" && "Contract address copied."}
-            {copyStatus === "failed" && "Couldn’t copy. Select the address to copy it manually."}
-          </span>
-        </div>
+        <span
+          role="status"
+          className={copyStatus === "failed" ? "queens-hero-copy-error" : "sr-only"}
+        >
+          {copyStatus === "copied" && "Contract address copied."}
+          {copyStatus === "failed" && "Couldn’t copy. Contract address: " + CONTRACT_ADDRESS}
+        </span>
       </div>
     </section>
   );
