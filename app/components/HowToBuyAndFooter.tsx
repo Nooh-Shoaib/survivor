@@ -445,7 +445,7 @@ export function HowToBuyAndFooter() {
       </section>
 
       {/* LUXURY FOOTER */}
-      <footer className="relative overflow-hidden pt-12 pb-24 px-4 sm:px-6 lg:px-8 bg-[#050507]">
+      <footer className="relative overflow-hidden pt-12 pb-32 px-4 sm:px-6 lg:px-8 bg-[#050507]">
         <SectionFireworks />
         <div className="relative z-10 max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -529,54 +529,29 @@ export function HowToBuyAndFooter() {
           </div>
         </div>
 
-        {/* Layered Golden Wave Animation */}
+        {/* Two opposing golden waves: opposite phase and direction, seamless loops */}
         <div className="footer-waves" aria-hidden="true">
-          <svg
-            className="footer-wave footer-wave--back"
-            viewBox="0 0 1440 120"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,48 C180,96 360,0 540,48 C720,96 900,0 1080,48 C1260,96 1350,24 1440,48 L1440,120 L0,120 Z"
-              fill="#d4af37"
-            />
+          <svg className="footer-wave footer-wave--mid" viewBox="0 0 2880 120" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="fw-back" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#d4af37" stopOpacity="0.55" />
+                <stop offset="0.5" stopColor="#8a6a1c" stopOpacity="0.35" />
+                <stop offset="1" stopColor="#1a1204" stopOpacity="0.7" />
+              </linearGradient>
+            </defs>
+            <path d="M0,40 C120,10 360,70 480,40 C600,10 840,70 960,40 C1080,10 1320,70 1440,40 C1560,10 1800,70 1920,40 C2040,10 2280,70 2400,40 C2520,10 2760,70 2880,40 L2880,120 L0,120 Z" fill="url(#fw-back)" />
+            <path d="M0,40 C120,10 360,70 480,40 C600,10 840,70 960,40 C1080,10 1320,70 1440,40 C1560,10 1800,70 1920,40 C2040,10 2280,70 2400,40 C2520,10 2760,70 2880,40 " fill="none" stroke="rgba(252,234,166,0.55)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
           </svg>
-          <svg
-            className="footer-wave footer-wave--mid"
-            viewBox="0 0 1440 120"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,64 C240,16 480,104 720,56 C960,8 1200,96 1440,52 L1440,120 L0,120 Z"
-              fill="#f2ce98"
-            />
-          </svg>
-          <svg
-            className="footer-wave footer-wave--front"
-            viewBox="0 0 1440 120"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,76 C200,32 420,108 720,68 C1020,28 1240,104 1440,72 L1440,120 L0,120 Z"
-              fill="#b8862d"
-            />
-          </svg>
-        </div>
-        {/* Animated wave at bottom of footer */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 sm:h-16 overflow-hidden" aria-hidden="true">
-          <svg
-            className="survivor-footer-wave w-[200%] h-full"
-            viewBox="0 0 1440 120"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,64 C240,110 480,18 720,64 C960,110 1200,18 1440,64 L1440,120 L0,120 Z"
-              fill="rgba(212, 175, 55, 0.22)"
-            />
-            <path
-              d="M0,78 C300,32 600,116 900,72 C1150,36 1320,90 1440,78 L1440,120 L0,120 Z"
-              fill="rgba(252, 234, 166, 0.14)"
-            />
+          <svg className="footer-wave footer-wave--front" viewBox="0 0 2880 120" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="fw-gold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#fff1b8" stopOpacity="0.9" />
+                <stop offset="0.3" stopColor="#e2b53f" stopOpacity="0.65" />
+                <stop offset="1" stopColor="#6b4c0e" stopOpacity="0.5" />
+              </linearGradient>
+            </defs>
+            <path d="M0,62 C120,92 360,32 480,62 C600,92 840,32 960,62 C1080,92 1320,32 1440,62 C1560,92 1800,32 1920,62 C2040,92 2280,32 2400,62 C2520,92 2760,32 2880,62 L2880,120 L0,120 Z" fill="url(#fw-gold)" />
+            <path d="M0,62 C120,92 360,32 480,62 C600,92 840,32 960,62 C1080,92 1320,32 1440,62 C1560,92 1800,32 1920,62 C2040,92 2280,32 2400,62 C2520,92 2760,32 2880,62 " fill="none" stroke="rgba(255,244,200,0.95)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
           </svg>
         </div>
       </footer>

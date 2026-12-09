@@ -273,7 +273,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 74px;
+  height: 130px;
   pointer-events: none;
   overflow: hidden;
   z-index: 1;
@@ -289,17 +289,17 @@
 }
 
 .footer-wave--back {
-  opacity: 0.22;
-  animation: footerWaveSlide 22s linear infinite;
+  opacity: 0.28;
+  animation: footerWaveSlide 30s linear infinite;
 }
 
 .footer-wave--mid {
-  opacity: 0.32;
-  animation: footerWaveSlide 15s linear infinite reverse;
+  opacity: 1;
+  animation: footerWaveSlide 14s linear infinite reverse;
 }
 
 .footer-wave--front {
-  opacity: 0.45;
+  opacity: 1;
   animation: footerWaveSlide 11s linear infinite;
 }
 
