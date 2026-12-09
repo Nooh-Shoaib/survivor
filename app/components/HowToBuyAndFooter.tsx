@@ -447,9 +447,9 @@ export function HowToBuyAndFooter() {
       {/* LUXURY FOOTER */}
       <footer className="relative overflow-hidden pt-12 pb-32 px-4 sm:px-6 lg:px-8 bg-[#050507]">
         <SectionFireworks />
-        <div className="relative z-10 max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <div className="flex items-center gap-3">
+        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center justify-center gap-6 text-center">
+          <div className="flex flex-col items-center justify-center gap-5">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <a
                 href={SURVIVOR_LINKS.telegram}
                 target="_blank"
@@ -513,7 +513,7 @@ export function HowToBuyAndFooter() {
             </a>
           </div>
 
-          <div className="text-center md:text-right">
+          <div className="text-center">
             <p className="font-[family-name:var(--font-lora)] text-sm sm:text-base text-[#cfc6b2]">
               © 2026 By SURVIVORS. All Rights Reserved.
             </p>
