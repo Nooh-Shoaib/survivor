@@ -4,7 +4,7 @@ import { SectionFireworks } from "./SectionFireworks";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { getImageProps, type StaticImageData } from "next/image";
-import queenLetterBanner from "../../public/images/survivor-queen-letter-banner.png";
+import queenLetterBanner from "../../public/images/survivor-queen-letter-banner-red.png";
 import mobileQueenLetterBanner from "../../public/images/survivor-queen-letter-banner-mobile.png";
 import {
   ArrowLeftRight,
