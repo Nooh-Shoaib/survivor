@@ -433,9 +433,10 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
         alt="A letter to the beautiful, brave, and determined Queen. You are worthy. You are a Survivor. You are a Queen."
       />
 
+      <div className="end-group relative">
+        <SectionFireworks />
       {/* DISCLAIMER SECTION */}
       <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave disclaimer-green-bg">
-        <SectionFireworks />
         <div className="relative z-10 max-w-[1320px] mx-auto text-center">
           <LuxuryReveal direction="up" delay={0.1}>
             <div className="klw-disc">
@@ -448,8 +449,18 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
 
       {/* LUXURY FOOTER */}
       <footer className="relative overflow-hidden pt-12 pb-32 px-4 sm:px-6 lg:px-8 bg-[#050507]">
-        <SectionFireworks />
         <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center justify-center gap-6 text-center">
+          <a href="#home" aria-label="SURVIVOR Home" className="flex flex-col items-center gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={SURVIVOR_ASSETS.headerLogo}
+              alt="SURVIVOR Crest"
+              className="h-20 w-20 sm:h-24 sm:w-24 object-contain drop-shadow-[0_0_18px_rgba(252,234,166,0.45)]"
+            />
+            <span className="font-[family-name:var(--font-cinzel)] text-2xl sm:text-3xl font-black tracking-[0.2em] gold-text-gradient">
+              SURVIVOR
+            </span>
+          </a>
           <div className="flex flex-col items-center justify-center gap-5">
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
@@ -557,6 +568,7 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
           </svg>
         </div>
       </footer>
+      </div>
     </>
   );
 }

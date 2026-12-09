@@ -48,7 +48,7 @@ body {
   background: #fceaa6;
 }
 
-.home-section-stack > :is(section, footer, .home-banner)::after {
+.home-section-stack > :is(section, footer, .home-banner, .end-group)::after {
   position: absolute;
   z-index: 20;
   inset: 0 0 auto;
@@ -707,7 +707,8 @@ html:has(dialog[data-site-intro][open]) {
 
 /* Shared gold-coins green background for every section */
 main.home-section-stack > section,
-main.home-section-stack > footer {
+main.home-section-stack > footer,
+main.home-section-stack > .end-group {
   background: #06452f url("/images/green-coins-light-bg.png") center / cover no-repeat !important;
 }
 
@@ -718,7 +719,20 @@ main.home-section-stack > footer {
   box-shadow: none !important;
 }
 
-/* "Changing the Narrative" section: its own custom background */
-main.home-section-stack > section.narrative-section {
+/* "Changing the Narrative", "Security" and "Ecosystem" sections: custom background */
+main.home-section-stack > section.narrative-section,
+main.home-section-stack > section.ts-section--security-cards,
+main.home-section-stack > section.ecosystem-section {
   background: #0a5a22 url("/images/narrative-green-bg.png") center / cover no-repeat !important;
+}
+
+/* Security showcase banner: image only, no extra padding */
+.ts-section.ts-section--security-showcase {
+  padding: 0;
+}
+
+/* Disclaimer + footer share one continuous background (no divider between them) */
+main.home-section-stack > .end-group > section,
+main.home-section-stack > .end-group > footer {
+  background: transparent !important;
 }

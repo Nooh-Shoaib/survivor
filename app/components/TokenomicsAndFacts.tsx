@@ -236,16 +236,13 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
 
       </section>
 
-      {/* SECURITY — SEPARATE SECTION */}
+      {/* SECURITY SHOWCASE BANNER — SECTION 1 */}
       <section
         id="security"
-        aria-label="Security"
-        className="ts-section ts-section--security"
+        aria-label="Security showcase"
+        className="ts-section ts-section--security-showcase"
       >
         <SectionFireworks />
-        <div aria-hidden="true" className="ts-orbit-bg" />
-
-        {/* FULL-BLEED SECURITY SHOWCASE */}
         <div className="relative z-10">
           <LuxuryReveal direction="up" delay={0.08}>
             <picture className="block w-full bg-[#060914]">
@@ -260,8 +257,17 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
             </picture>
           </LuxuryReveal>
         </div>
+      </section>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+      {/* SECURITY CARDS — SEPARATE SECTION */}
+      <section
+        aria-label="Security"
+        className="ts-section ts-section--security-cards"
+      >
+        <SectionFireworks />
+        <div aria-hidden="true" className="ts-orbit-bg" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
           <LuxuryReveal direction="up" className="flex flex-col items-center text-center mb-8 sm:mb-10">
             {/* <span className="ts-kicker mb-3">Safe and Secure</span> */}
             <h3 className="font-[family-name:var(--font-cinzel)] text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[0.06em] uppercase leading-[1.12] bg-gradient-to-b from-[#ffffff] via-[#dfe6ef] to-[#9aa4b1] bg-clip-text text-transparent drop-shadow-[0_3px_16px_rgba(210,228,255,0.45)]">
