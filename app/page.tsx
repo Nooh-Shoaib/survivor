@@ -7,8 +7,7 @@ import narrativeBanner from "../public/images/survivor-changing-the-narrative-ba
 import mobileNarrativeBanner from "../public/images/survivor-changing-the-narrative-banner-mobile.png";
 import tokenomicsBanner from "../public/images/tokenomics-banner.jpg";
 import mobileTokenomicsBanner from "../public/images/tokenomics-banner-mobile.jpg";
-import howToBuyBanner from "../public/images/how-to-buy-banner.jpg";
-import mobileHowToBuyBanner from "../public/images/how-to-buy-banner-mobile.jpg";
+import howToBuyBanner from "../public/images/how-to-buy-banner-burgundy.png";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
@@ -89,7 +88,6 @@ export default function Home() {
         <LetterAndEcosystem />
         <ResponsiveBanner
           desktop={howToBuyBanner}
-          mobile={mobileHowToBuyBanner}
           alt="Four-step how-to-buy guide featuring MetaMask, ETH, Uniswap, and SURVIVOR gold coins."
         />
         <HowToBuyAndFooter
