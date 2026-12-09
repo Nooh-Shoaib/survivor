@@ -13,11 +13,13 @@ export function TokenDedication() {
   return (
     <section className="dedication-section" aria-labelledby="token-dedication-title">
       <SectionFireworks />
-      <SectionTitleStrip
-        id="token-dedication-title"
-        title="IN HONOR OF WOMEN"
-      />
       <div className="dedication-inner">
+       <div className="dedication-card">
+        <SectionTitleStrip
+          className="dedication-card-title"
+          id="token-dedication-title"
+          title="IN HONOR OF WOMEN"
+        />
         <div className="dedication-feature">
           <div className="dedication-copy">
             <div className="dedication-description">
@@ -57,6 +59,7 @@ export function TokenDedication() {
             </li>
           </ul>
         </div>
+       </div>
       </div>
     </section>
   );

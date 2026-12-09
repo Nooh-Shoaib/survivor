@@ -169,71 +169,28 @@ export function SectionTitleStrip({
 }
 
 const TICKER_ITEMS = [
-  {
-    text: "TOTAL SUPPLY: 10,000,000,000",
-    color: "text-[#ffd55e]",
-    glow: "0 0 8px rgba(255,213,94,0.95), 0 0 20px rgba(255,213,94,0.75), 0 0 36px rgba(255,213,94,0.5)",
-  },
-  {
-    text: "LP LOCKED FOR 100 YEARS",
-    color: "text-[#ff6358]",
-    glow: "0 0 8px rgba(255,99,88,0.95), 0 0 20px rgba(255,99,88,0.75), 0 0 36px rgba(255,99,88,0.5)",
-  },
-  {
-    text: "CONTRACT RENOUNCED",
-    color: "text-[#ffffff]",
-    glow: "0 0 8px rgba(255,255,255,0.95), 0 0 20px rgba(210,228,255,0.8), 0 0 36px rgba(180,210,255,0.55)",
-  },
-  {
-    text: "1% BUY & 1% SELL TRUE BURN",
-    color: "text-[#ffd55e]",
-    glow: "0 0 8px rgba(255,213,94,0.95), 0 0 20px rgba(255,213,94,0.75), 0 0 36px rgba(255,213,94,0.5)",
-  },
-  {
-    text: "100% SENT TO LIQUIDITY POOL",
-    color: "text-[#4ade80]",
-    glow: "0 0 8px rgba(74,222,128,0.95), 0 0 20px rgba(74,222,128,0.75), 0 0 36px rgba(74,222,128,0.5)",
-  },
-  {
-    text: "TAX WALLET BLACKLISTED",
-    color: "text-[#ffffff]",
-    glow: "0 0 8px rgba(255,255,255,0.95), 0 0 20px rgba(210,228,255,0.8), 0 0 36px rgba(180,210,255,0.55)",
-  },
-  {
-    text: "0% TEAM TOKENS • NO PRESALE • NO WHITELIST",
-    color: "text-[#ff6358]",
-    glow: "0 0 8px rgba(255,99,88,0.95), 0 0 20px rgba(255,99,88,0.75), 0 0 36px rgba(255,99,88,0.5)",
-  },
+  "TOTAL SUPPLY: 10,000,000,000",
+  "LP LOCKED FOR 100 YEARS",
+  "CONTRACT RENOUNCED",
+  "1% BUY & 1% SELL TRUE BURN",
+  "100% SENT TO LIQUIDITY POOL",
+  "TAX WALLET BLACKLISTED",
+  "0% TEAM TOKENS • NO PRESALE • NO WHITELIST",
 ] as const;
 
 export function TokenomicsTicker() {
-  const repeated = [...TICKER_ITEMS, ...TICKER_ITEMS];
   return (
-    <div
-      aria-label="SURVIVOR tokenomics highlights"
-      className="kw-ticker font-[family-name:var(--font-jakarta)]"
-    >
+    <div aria-label="SURVIVOR tokenomics highlights" className="kw-ticker">
       <div className="kw-ticker-track">
-        {repeated.map((item, idx) => (
-          <span
-            key={`${item.text}-${idx}`}
-            aria-hidden={idx >= TICKER_ITEMS.length}
-            className="inline-flex items-center shrink-0"
-          >
-            <span
-              style={{ textShadow: item.glow, fontWeight: 800, WebkitTextStroke: "1.2px currentColor", paintOrder: "stroke fill" }}
-              className={`px-5 sm:px-7 text-sm sm:text-base md:text-lg lg:text-xl !font-extrabold tracking-[0.12em] uppercase whitespace-nowrap ${item.color}`}
-            >
-              {item.text}
-            </span>
-            <span
-              aria-hidden="true"
-              style={{ textShadow: "0 0 8px rgba(255,255,255,0.9), 0 0 18px rgba(255,255,255,0.6)" }}
-              className="text-[#ffffff] text-sm sm:text-base"
-            >
-              •
-            </span>
-          </span>
+        {[0, 1].map((k) => (
+          <div key={k} className="kw-ticker-set" aria-hidden={k === 1}>
+            {TICKER_ITEMS.map((text) => (
+              <span key={text}>
+                <i className="kw-tdot" />
+                {text}
+              </span>
+            ))}
+          </div>
         ))}
       </div>
     </div>
