@@ -708,7 +708,7 @@ html:has(dialog[data-site-intro][open]) {
 /* Shared gold-coins green background for every section */
 main.home-section-stack > section,
 main.home-section-stack > footer {
-  background: #06452f url("/images/gold-coins-green-bg.png") center / cover no-repeat !important;
+  background: #06452f url("/images/green-coins-light-bg.png") center / cover no-repeat !important;
 }
 
 /* No gold divider bar above the "In Honor of Women" section */
@@ -716,4 +716,9 @@ main.home-section-stack > footer {
   display: none !important;
   content: none !important;
   box-shadow: none !important;
+}
+
+/* "Changing the Narrative" section: its own custom background */
+main.home-section-stack > section.narrative-section {
+  background: #0a5a22 url("/images/narrative-green-bg.png") center / cover no-repeat !important;
 }

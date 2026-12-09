@@ -28,7 +28,6 @@ export function FactsCheckSection() {
         id="fact-check-title"
         risingLights
         title="SURVIVOR FACT CHECK"
-        tagline="LAUNCH • LIQUIDITY • TOKEN MECHANICS"
       />
       <div className="fact-check-container">
         <div className="fact-check-hero">
