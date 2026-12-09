@@ -24,11 +24,37 @@ const GOLD_GLINTS = Array.from({ length: 10 }, (_, i) => ({
   delay: -((i * 4.2) % 9),
 }));
 
+// Same rising, curving gold "rocket" lines used on the KillerWhale site.
+const ROCKET_LINES = Array.from({ length: 7 }, (_, i) => {
+  const x = [120, 380, 640, 880, 250, 510, 770][i];
+  const bend = (i % 2 ? -1 : 1) * (160 + (i % 3) * 50);
+  return {
+    d: `M${x} 1050 C ${x} 650, ${x + bend * 0.25} 250, ${x + bend} -50`,
+    delay: i < 4 ? i * 0.25 : 2.2 + (i - 4) * 0.25,
+  };
+});
+
 export function SectionFireworks() {
   return (
     <div className="survivor-section-fireworks" aria-hidden="true">
       <span className="survivor-aura survivor-aura-gold" />
       <span className="survivor-aura survivor-aura-magenta" />
+
+      <svg
+        className="survivor-rocket-lines"
+        viewBox="0 0 1000 1000"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        {ROCKET_LINES.map((line, index) => (
+          <path
+            key={index}
+            d={line.d}
+            pathLength={100}
+            style={{ animationDelay: `${line.delay}s` }}
+          />
+        ))}
+      </svg>
 
       {GOLD_DUST.map((particle, index) => (
         <span
