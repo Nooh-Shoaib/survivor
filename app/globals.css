@@ -865,3 +865,13 @@ main .htb-concierge-card a.btn-luxury-gold {
   background: linear-gradient(135deg, #f9e396 0%, #d4af37 48%, #a67c1e 100%) !important;
   border-color: transparent !important;
 }
+
+/* Equal title strips on desktop: every full-width title on one line, same size and height */
+@media (min-width: 701px) {
+  main .kw-title-strip:not(.kw-title-card):not(.dedication-card-title) .kw-title-heading {
+    max-width: none;
+    font-size: clamp(20px, 2.9vw, 54px);
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+}
