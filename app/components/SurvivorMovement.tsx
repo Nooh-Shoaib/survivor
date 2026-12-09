@@ -9,6 +9,7 @@ export function SurvivorMovement() {
       <SectionFireworks />
       <SectionTitleStrip
         id="movement-title"
+        className="kw-title-card"
         risingLights
         title="SURVIVOR WOMEN TOKEN IS A MOVEMENT"
       // tagline="EMPOWERING WOMEN • TRANSFORMING THE FUTURE OF FINANCE"

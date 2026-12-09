@@ -294,16 +294,42 @@ html:has(dialog[data-site-intro][open]) {
 }
 
 .kw-title-strip {
-  padding: clamp(22px, 2.6vw, 40px) clamp(12px, 3vw, 32px) clamp(10px, 1.6vw, 20px);
+  padding: clamp(22px, 2.6vw, 40px) 16px clamp(20px, 2.4vw, 36px);
   position: relative;
   width: 100%;
   text-align: center;
+  background:
+    radial-gradient(ellipse 55% 90% at 50% 100%, #c8dcff24, transparent 70%),
+    linear-gradient(180deg, #030817, #06112e);
+}
+
+.kw-title-strip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: #d4af37;
+  pointer-events: none;
+}
+
+.kw-title-strip-inner {
+  position: relative;
+}
+
+/* Card-style title (used by "Survivor Women Token Is A Movement") */
+.kw-title-strip.kw-title-card {
+  padding: clamp(22px, 2.6vw, 40px) clamp(12px, 3vw, 32px) clamp(10px, 1.6vw, 20px);
   background: transparent;
 }
 
-/* Title card: same glass card as the KillerWhale "A Decentralized Community Token" heading */
-.kw-title-strip-inner {
-  position: relative;
+.kw-title-strip.kw-title-card::after,
+.kw-title-strip.kw-title-card .kw-title-underline {
+  display: none;
+}
+
+.kw-title-strip.kw-title-card .kw-title-strip-inner {
   max-width: 1200px;
   margin-inline: auto;
   padding: clamp(24px, 3.4vw, 44px) clamp(18px, 4vw, 56px);
@@ -542,7 +568,7 @@ html:has(dialog[data-site-intro][open]) {
 }
 
 .kw-title-strip .kw-title-underline {
-  display: none;
+  display: block;
   width: min(180px, 42%);
   height: 2px;
   margin: 6px auto 0;
