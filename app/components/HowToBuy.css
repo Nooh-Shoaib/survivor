@@ -10,7 +10,7 @@
       rgba(3, 6, 16, 0.42) 50%,
       rgba(3, 6, 16, 0.58) 100%
     ),
-    url("/images/survivor-underwater-mobile.webp") center / 100% 100% no-repeat;
+    url("/images/green-silk-mobile-bg.png") center / cover no-repeat;
   color: #f7f4ec;
 }
 
@@ -174,7 +174,16 @@
         rgba(3, 6, 16, 0.36) 45%,
         rgba(3, 6, 16, 0.54) 100%
       ),
-      url("/images/survivor-underwater-desktop.webp") center / cover no-repeat;
+      url("/images/green-silk-large-desktop-bg.png") center / cover no-repeat;
+  }
+}
+
+/* Disclaimer section: green silk background on desktop */
+@media (min-width: 768px) {
+  .desktop-text-wave.disclaimer-green-bg {
+    background:
+      linear-gradient(180deg, rgba(2, 10, 8, 0.28) 0%, rgba(2, 10, 8, 0.12) 50%, rgba(2, 10, 8, 0.3) 100%),
+      url("/images/green-silk-desktop-bg.png") center / cover no-repeat;
   }
 }
 

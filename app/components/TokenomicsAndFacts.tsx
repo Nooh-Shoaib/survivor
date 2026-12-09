@@ -142,7 +142,7 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
       <section
         id="tokenomics"
         aria-labelledby="tokenomics-title"
-        className="ts-section"
+        className="ts-section ts-section--supply"
       >
         <SectionFireworks />
         <SectionTitleStrip
@@ -234,8 +234,19 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
           </LuxuryReveal>
         </div>
 
+      </section>
+
+      {/* SECURITY — SEPARATE SECTION */}
+      <section
+        id="security"
+        aria-label="Security"
+        className="ts-section ts-section--security"
+      >
+        <SectionFireworks />
+        <div aria-hidden="true" className="ts-orbit-bg" />
+
         {/* FULL-BLEED SECURITY SHOWCASE */}
-        <div className="relative z-10 mt-12">
+        <div className="relative z-10">
           <LuxuryReveal direction="up" delay={0.08}>
             <picture className="block w-full bg-[#060914]">
               <source

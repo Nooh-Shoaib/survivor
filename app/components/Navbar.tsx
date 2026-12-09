@@ -34,100 +34,84 @@ export function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "py-3 bg-[#07060a]/80 backdrop-blur-2xl border-b border-[#d4af37]/25 shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
-            : "py-5 bg-gradient-to-b from-[#050507]/85 via-[#050507]/40 to-transparent"
-        }`}
+        initial={{ opacity: 0, y: -30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed top-0 left-0 right-0 z-50"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Brand Crest */}
-          <a
-            href="#"
-            className="group flex items-center gap-3 focus:outline-none"
-            aria-label="SURVIVOR Home"
+        {/* Main bar */}
+        <div className="relative bg-[#06050a]/92 backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.65)]">
+          <div
+            className={`mx-auto max-w-7xl px-4 sm:px-8 flex items-center justify-between gap-6 transition-all duration-500 ${
+              scrolled ? "h-16" : "h-[68px] sm:h-[72px]"
+            }`}
           >
-            <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-br from-[#fceaa6]/60 via-[#d4af37]/30 to-transparent shadow-[0_0_25px_rgba(212,175,55,0.3)] group-hover:shadow-[0_0_32px_rgba(212,175,55,0.65)] transition-shadow duration-500">
-              <div className="w-full h-full rounded-full bg-[#09080c] flex items-center justify-center overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={SURVIVOR_ASSETS.headerLogo}
-                  alt="SURVIVOR Crest"
-                  className="w-11 h-11 sm:w-12 sm:h-12 object-contain transition-transform duration-500 group-hover:scale-110"
-                />
-              </div>
-            </div>
-            <div className="hidden xl:flex flex-col">
-              <span className="font-[family-name:var(--font-cinzel)] text-lg font-bold tracking-[0.22em] gold-text-gradient">
-                SURVIVOR
-              </span>
-              <span className="text-[10px] tracking-[0.28em] uppercase text-[#cfc6b2]/70">
-                Bullrun Ecosystem
-              </span>
-            </div>
-          </a>
-
-          {/* Desktop Navigation Links */}
-          <nav
-            aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-0.5 lg:gap-1 px-2 lg:px-3 py-1.5 rounded-full border border-[#d4af37]/25 bg-[#0c0b10]/70 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,243,196,0.12)]"
-          >
-            {DESKTOP_NAV_LINKS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target={item.external ? "_blank" : undefined}
-                rel={item.external ? "noopener noreferrer" : undefined}
-                className="group relative whitespace-nowrap px-2.5 xl:px-4 py-2 text-[10px] xl:text-xs font-semibold tracking-[0.14em] xl:tracking-[0.18em] uppercase text-[#ebe3d0] hover:text-[#fceaa6] transition-colors duration-300"
-              >
-                <span className="relative z-10">{item.label}</span>
-                <span className="absolute inset-0 rounded-full bg-[#d4af37]/0 group-hover:bg-[#d4af37]/12 transition-colors duration-300" />
-                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#fceaa6] to-transparent group-hover:w-3/4 transition-all duration-300" />
-              </a>
-            ))}
-          </nav>
-
-          {/* Right CTA & Mobile Trigger */}
-          <div className="flex items-center gap-3">
+            {/* Brand */}
             <a
-              href={SURVIVOR_LINKS.uniswap}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-luxury-gold text-xs font-bold tracking-[0.2em] uppercase"
-            >
-              <span>BUY SURVIVOR</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-
-            <a
-              href={SURVIVOR_LINKS.blockspot}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View SURVIVOR on Blockspot"
-              title="Blockspot Listing"
-              className="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full border border-[#d4af37]/50 bg-[#0c0b10]/85 text-[10px] font-bold tracking-[0.16em] uppercase text-[#fceaa6] hover:bg-[#d4af37] hover:text-[#050507] transition-all duration-300 shadow-[0_0_18px_rgba(212,175,55,0.15)]"
+              href="#"
+              aria-label="SURVIVOR Home"
+              className="group flex items-center gap-3 focus:outline-none"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={SURVIVOR_ASSETS.blockspotLogo}
-                alt=""
-                aria-hidden="true"
-                className="h-4 w-auto"
+                src={SURVIVOR_ASSETS.headerLogo}
+                alt="SURVIVOR Crest"
+                className="h-14 w-14 sm:h-[60px] sm:w-[60px] object-contain transition-transform duration-500 group-hover:scale-110"
               />
-              <span>BLOCKSPOT</span>
+              <span className="flex flex-col leading-none">
+                <span className="font-[family-name:var(--font-cinzel)] text-xl sm:text-2xl font-black tracking-[0.2em] gold-text-gradient">
+                  SURVIVOR
+                </span>
+                <span className="mt-1 hidden sm:block text-[9px] font-bold tracking-[0.42em] uppercase text-[#cfc6b2]/70">
+                  Bullrun Ecosystem
+                </span>
+              </span>
             </a>
 
-            <button
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="md:hidden relative w-11 h-11 rounded-full border border-[#d4af37]/45 bg-[#0e0d12]/80 backdrop-blur-md flex items-center justify-center text-[#fceaa6] hover:border-[#fceaa6] transition-colors"
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+            {/* Numbered links */}
+            <nav aria-label="Primary Navigation" className="hidden md:flex items-stretch self-stretch">
+              {DESKTOP_NAV_LINKS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  className="group relative flex flex-col items-center justify-center px-4 lg:px-6 text-[#ebe3d0] hover:text-[#fceaa6] transition-colors duration-300"
+                >
+                  <span className="text-xs font-extrabold tracking-[0.22em] uppercase">
+                    {item.label}
+                  </span>
+                  <span className="absolute inset-x-3 bottom-0 h-[3px] origin-center scale-x-0 bg-gradient-to-r from-transparent via-[#fceaa6] to-transparent group-hover:scale-x-100 transition-transform duration-300" />
+                  <span className="absolute inset-0 -z-10 bg-gradient-to-t from-[#d4af37]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </a>
+              ))}
+            </nav>
+
+            {/* CTA */}
+            <div className="flex items-center gap-3">
+              <a
+                href={SURVIVOR_LINKS.uniswap}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex btn-luxury-gold items-center gap-2 rounded-full px-7 py-3 text-xs font-extrabold tracking-[0.24em] uppercase"
+              >
+                <span>BUY SURVIVOR</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <button
+                type="button"
+                onClick={() => setMobileOpen((v) => !v)}
+                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+                className="md:hidden w-11 h-11 flex items-center justify-center border border-[#d4af37]/60 text-[#fceaa6] [clip-path:polygon(10px_0,100%_0,100%_calc(100%-10px),calc(100%-10px)_100%,0_100%,0_10px)]"
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
+          </div>
+
+          {/* Ornamental bottom edge */}
+          <div aria-hidden="true" className="relative h-[3px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent">
+            <span className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#fceaa6] shadow-[0_0_12px_rgba(252,234,166,0.9)]" />
           </div>
         </div>
       </motion.header>

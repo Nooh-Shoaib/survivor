@@ -78,7 +78,7 @@
         rgba(3, 6, 16, 0.44) 50%,
         rgba(3, 6, 16, 0.56) 100%
       ),
-      url("/images/mobile-wave-bg.jpg") center / 100% 100% no-repeat;
+      url("/images/green-silk-mobile-bg.png") center / cover no-repeat;
   }
 }
 
@@ -91,7 +91,7 @@
         rgba(3, 6, 16, 0.42) 50%,
         rgba(3, 6, 16, 0.56) 100%
       ),
-      url("/images/desktop-wave-bg.jpg") center / 100% 100% no-repeat;
+      url("/images/green-silk-desktop-bg.png") center / 100% 100% no-repeat;
   }
 }
 

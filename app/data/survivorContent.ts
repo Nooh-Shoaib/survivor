@@ -93,7 +93,7 @@ export const ABOUT_SURVIVOR_PARAGRAPHS = [
 ] as const;
 
 export const NARRATIVE_PARAGRAPHS = [
-  "Narrative celebrates the strength, resilience, and resourcefulness of women who overcome challenges and adversities. It highlights their ability to adapt, persevere, endurance, and thrive in difficult situations, be it in their family circle, workspace, crypto, and other environments.",
+  "Survivor celebrates the strength, resilience, and resourcefulness of women who overcome challenges and adversities. It highlights their ability to adapt, persevere, endurance, and thrive in difficult situations, be it in their family circle, workspace, crypto, and other environments.",
   "This narrative aims to break down stereotypes and showcase women as capable leaders, problem solvers, SURVIVORS in various aspects of life. It emphasizes empowerment and the recognition of women's achievements in the face of adversity.",
 ] as const;
 

@@ -1,5 +1,5 @@
 .fact-check-section {
-  --fact-check-waves: url("/images/desktop-wave-bg.jpg");
+  --fact-check-waves: url("/images/green-silk-desktop-bg.png");
   position: relative;
   scroll-margin-top: 5rem;
   color: #faf2e8;
@@ -214,7 +214,7 @@
 
 @media (max-width: 767px) {
   .fact-check-section {
-    --fact-check-waves: url("/images/mobile-wave-bg.jpg");
+    --fact-check-waves: url("/images/green-silk-mobile-bg.png");
   }
 
   .fact-check-hero {

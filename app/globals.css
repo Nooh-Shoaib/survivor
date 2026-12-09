@@ -59,6 +59,13 @@ body {
   content: "";
 }
 
+.home-section-stack > .ts-section--security::after,
+.ts-section--security::after {
+  display: none !important;
+  content: none !important;
+  box-shadow: none !important;
+}
+
 .home-section-stack > .queens-hero::after {
   top: var(--nav-h);
 }
@@ -253,7 +260,7 @@ html:has(dialog[data-site-intro][open]) {
       rgba(4, 6, 14, 0.24) 50%,
       rgba(4, 6, 14, 0.44) 100%
     ),
-    url("/images/mobile-wave-bg.jpg") center / 100% 100% no-repeat;
+    url("/images/green-silk-mobile-bg.png") center / cover no-repeat;
 }
 
 .luxury-glass {
@@ -282,7 +289,7 @@ html:has(dialog[data-site-intro][open]) {
         rgba(4, 6, 14, 0.26) 50%,
         rgba(4, 6, 14, 0.44) 100%
       ),
-      url("/images/desktop-wave-bg.jpg") center / 100% 100% no-repeat;
+      url("/images/green-silk-large-desktop-bg.png") center / 100% 100% no-repeat;
   }
 }
 

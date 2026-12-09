@@ -221,8 +221,8 @@ export function TokenomicsTicker() {
             className="inline-flex items-center shrink-0"
           >
             <span
-              style={{ textShadow: item.glow }}
-              className={`px-5 sm:px-7 text-sm sm:text-base md:text-lg lg:text-xl !font-black tracking-[0.12em] uppercase whitespace-nowrap ${item.color}`}
+              style={{ textShadow: item.glow, fontWeight: 800, WebkitTextStroke: "1.2px currentColor", paintOrder: "stroke fill" }}
+              className={`px-5 sm:px-7 text-sm sm:text-base md:text-lg lg:text-xl !font-extrabold tracking-[0.12em] uppercase whitespace-nowrap ${item.color}`}
             >
               {item.text}
             </span>

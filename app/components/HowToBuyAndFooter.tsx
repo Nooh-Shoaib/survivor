@@ -432,7 +432,7 @@ export function HowToBuyAndFooter() {
       />
 
       {/* DISCLAIMER SECTION */}
-      <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave">
+      <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave disclaimer-green-bg">
         <SectionFireworks />
         <div className="relative z-10 max-w-[1320px] mx-auto text-center">
           <LuxuryReveal direction="up" delay={0.1}>
