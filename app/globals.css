@@ -881,9 +881,11 @@ main.home-section-stack > section.dedication-section,
 main.home-section-stack > section.movement-section,
 main.home-section-stack > section.narrative-section,
 main.home-section-stack > section.fact-check-section,
+main.home-section-stack > section.ecosystem-banner-section,
 main.home-section-stack > section.ecosystem-section,
 main.home-section-stack > section.htb-section,
 main.home-section-stack > section.ts-section--supply,
+main.home-section-stack > section.ts-section--security-showcase,
 main.home-section-stack > section.ts-section--security-cards,
 main.home-section-stack > .end-group {
   background: #2a0512 url("/images/burgundy-bg.png") center / cover no-repeat !important;

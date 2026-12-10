@@ -1,7 +1,6 @@
 "use client";
 
 import { getImageProps } from "next/image";
-import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import welcomeHero from "../../public/images/survivor-welcome-hero.png";
 import { CONTRACT_ADDRESS, SURVIVOR_LINKS } from "../data/survivorContent";
@@ -77,7 +76,6 @@ export function HeroSection() {
             title={CONTRACT_ADDRESS}
             aria-label={`Copy contract address ${CONTRACT_ADDRESS}`}
           >
-            {copyStatus === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
             {copyStatus === "copied" ? "COPIED" : "COPY CONTRACT"}
           </button>
           <a

@@ -47,28 +47,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4em;
   padding: 0 0.5em;
+  border: 0;
   border-radius: 999px;
+  background: none;
+  box-shadow: none;
   font-family: var(--font-cinzel), Georgia, serif;
-  font-size: clamp(0.55rem, 1.2cqw, 1.3rem);
+  font-size: clamp(0.6rem, 1.35cqw, 1.45rem);
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-}
-
-.queens-hero-btn svg {
-  width: 1.1em;
-  height: 1.1em;
-  flex: none;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
 }
 
 .queens-hero-btn:hover {
-  transform: translate(-50%, calc(-50% - 2px)) scale(1.03);
+  transform: translate(-50%, calc(-50% - 2px)) scale(1.04);
 }
 
 .queens-hero-btn:focus-visible {
@@ -78,27 +75,33 @@
 
 .queens-hero-btn--buy {
   left: 26.3%;
-  background: linear-gradient(180deg, #fff3a1 0%, #ffc700 45%, #e09b00 85%, #b07000 100%);
-  color: #1a1000;
-  border: 2px solid #fff5b8;
-  box-shadow: 0 8px 25px rgba(255, 190, 0, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.8);
+  color: #ffd54a;
+}
+
+.queens-hero-btn--buy:hover {
+  color: #fff1a8;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 0 14px rgba(255, 199, 0, 0.8);
 }
 
 .queens-hero-btn--copy {
   left: 49.1%;
-  background: linear-gradient(180deg, #fffaf0 0%, #f3d98a 50%, #d9a441 100%);
-  color: #2c1608;
-  border: 2px solid #fff3c0;
-  box-shadow: 0 8px 25px rgba(243, 175, 59, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+  color: #fff4d6;
+}
+
+.queens-hero-btn--copy:hover {
+  color: #ffffff;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 0 14px rgba(243, 217, 138, 0.85);
 }
 
 .queens-hero-btn--dextools {
   left: 71.8%;
-  background: linear-gradient(180deg, #071526 0%, #030a14 100%);
   color: #ffffff;
-  border: 2px solid #00e5ff;
-  box-shadow: 0 8px 28px rgba(0, 229, 255, 0.45), inset 0 0 14px rgba(0, 229, 255, 0.25);
-  text-shadow: 0 0 10px rgba(0, 229, 255, 0.75);
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 229, 255, 0.75);
+}
+
+.queens-hero-btn--dextools:hover {
+  color: #c9fbff;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 229, 255, 0.95);
 }
 
 /* Small screens: the pills in the artwork are too small to tap, so the

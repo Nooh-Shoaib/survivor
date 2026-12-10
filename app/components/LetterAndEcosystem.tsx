@@ -4,8 +4,7 @@ import { SectionFireworks } from "./SectionFireworks";
 import { getImageProps } from "next/image";
 import { motion } from "framer-motion";
 import { Send, Globe } from "lucide-react";
-import ecosystemBanner from "../../public/images/ecosystem-showcase.jpg";
-import mobileEcosystemBanner from "../../public/images/ecosystem-showcase-mobile.png";
+import ecosystemBanner from "../../public/images/ecosystem-showcase-red.png";
 import { TwitterXIcon, YoutubeBrandIcon } from "./BrandIcons";
 import { ECOSYSTEM_TOKENS } from "../data/survivorContent";
 import {
@@ -13,18 +12,11 @@ import {
   SectionTitleStrip,
 } from "./MotionPrimitives";
 
-const bannerOptions = {
+const { props: ecosystemBannerProps } = getImageProps({
   alt: "Bullrun Ecosystem uniting BULLRUN.LIFE, SURVIVOR.WS, and KILLERWHALE.FUN",
   sizes: "100vw",
-};
-const { props: desktopBanner } = getImageProps({
-  ...bannerOptions,
   src: ecosystemBanner,
   className: "block w-full h-auto",
-});
-const { props: mobileBanner } = getImageProps({
-  ...bannerOptions,
-  src: mobileEcosystemBanner,
 });
 
 export function LetterAndEcosystem() {
@@ -36,16 +28,9 @@ export function LetterAndEcosystem() {
         title="BULLRUN ECOSYSTEM TOKENS"
       // tagline="BULLRUN • SURVIVOR • KILLER WHALE"
       />
-      <picture className="relative block border-b border-[#d4af37]/30">
-        <source
-          media="(max-width: 767px)"
-          srcSet={mobileBanner.srcSet}
-          sizes={mobileBanner.sizes}
-          width={mobileEcosystemBanner.width}
-          height={mobileEcosystemBanner.height}
-        />
-        <img {...desktopBanner} alt={desktopBanner.alt} />
-      </picture>
+      <div className="relative block border-b border-[#d4af37]/30">
+        <img {...ecosystemBannerProps} alt={ecosystemBannerProps.alt} />
+      </div>
     </section>
 
     <section className="ecosystem-section relative pb-24 sm:pb-32 pt-0 px-0 overflow-hidden bg-[#050507] desktop-text-wave">
