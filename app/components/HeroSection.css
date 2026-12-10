@@ -104,38 +104,34 @@
   text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 229, 255, 0.95);
 }
 
-/* Small screens: the pills in the artwork are too small to tap, so the
-   buttons move into a row beneath the image. */
-@media (max-width: 820px) {
-  .queens-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    padding: 0.9rem 1rem 1.1rem;
+/* Phones: a portrait artwork is shown, with its own three empty pills
+   (centred at ~21.9%, 49.7%, 78.1% across, ~65.1% down). */
+@media (max-width: 767px) {
+  .queens-hero-btn {
+    top: 65.1%;
+    width: 24%;
+    height: 4.6%;
+    padding: 0 0.2em;
+    font-size: clamp(0.5rem, 2.35cqw, 0.95rem);
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    white-space: normal;
+    text-align: center;
   }
 
-  .queens-hero-btn {
-    position: static;
-    transform: none;
-    flex: 1 1 calc(50% - 0.3rem);
-    width: auto;
-    height: auto;
-    min-height: 2.75rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
+  .queens-hero-btn--buy {
+    left: 21.9%;
   }
 
   .queens-hero-btn--copy {
-    order: 3;
-    flex-basis: 100%;
+    left: 49.7%;
   }
 
-  .queens-hero-btn:hover {
-    transform: translateY(-2px);
+  .queens-hero-btn--dextools {
+    left: 78.1%;
   }
 
   .queens-hero-copy-error {
-    top: auto;
-    bottom: 0.25rem;
+    top: 71%;
   }
 }

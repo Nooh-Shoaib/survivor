@@ -3,6 +3,7 @@
 import { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import welcomeHero from "../../public/images/survivor-welcome-hero.png";
+import welcomeHeroMobile from "../../public/images/survivor-welcome-hero-mobile.png";
 import { CONTRACT_ADDRESS, SURVIVOR_LINKS } from "../data/survivorContent";
 import "./HeroSection.css";
 
@@ -13,6 +14,12 @@ const { props: { alt: heroAlt, ...heroImageProps } } = getImageProps({
   className: "queens-hero-artwork",
   fetchPriority: "high",
   loading: "eager",
+});
+
+const { props: mobileHeroProps } = getImageProps({
+  src: welcomeHeroMobile,
+  alt: heroAlt,
+  sizes: "100vw",
 });
 
 export function HeroSection() {
@@ -56,10 +63,19 @@ export function HeroSection() {
       </h1>
 
       <div className="queens-hero-stage">
-        <img {...heroImageProps} alt={heroAlt} />
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcSet={mobileHeroProps.srcSet}
+            sizes={mobileHeroProps.sizes}
+            width={welcomeHeroMobile.width}
+            height={welcomeHeroMobile.height}
+          />
+          <img {...heroImageProps} alt={heroAlt} />
+        </picture>
 
         {/* Buttons sit over the three empty purple pills in the artwork on
-            desktop, and stack in a row under the image on small screens. */}
+            desktop and on the mobile artwork's own pills on phones. */}
         <div className="queens-hero-actions">
           <a
             href={SURVIVOR_LINKS.uniswap}

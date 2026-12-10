@@ -891,7 +891,7 @@ main.home-section-stack > .end-group {
   background: #2a0512 url("/images/burgundy-bg.png") center / cover no-repeat !important;
 }
 
-/* Mobile only: tall burgundy background on the text sections (not the banners) */
+/* Mobile only: tall burgundy background on text sections (not banners) */
 @media (max-width: 767px) {
   main.home-section-stack > section.dedication-section,
   main.home-section-stack > section.movement-section,
