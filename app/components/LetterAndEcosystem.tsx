@@ -5,6 +5,7 @@ import { getImageProps } from "next/image";
 import { motion } from "framer-motion";
 import { Send, Globe } from "lucide-react";
 import ecosystemBanner from "../../public/images/ecosystem-showcase-red.png";
+import mobileEcosystemBanner from "../../public/images/ecosystem-showcase-red-mobile.png";
 import { TwitterXIcon, YoutubeBrandIcon } from "./BrandIcons";
 import { ECOSYSTEM_TOKENS } from "../data/survivorContent";
 import {
@@ -18,6 +19,11 @@ const { props: ecosystemBannerProps } = getImageProps({
   src: ecosystemBanner,
   className: "block w-full h-auto",
 });
+const { props: mobileEcosystemBannerProps } = getImageProps({
+  alt: ecosystemBannerProps.alt ?? "",
+  sizes: "100vw",
+  src: mobileEcosystemBanner,
+});
 
 export function LetterAndEcosystem() {
   return (
@@ -28,9 +34,16 @@ export function LetterAndEcosystem() {
         title="BULLRUN ECOSYSTEM TOKENS"
       // tagline="BULLRUN • SURVIVOR • KILLER WHALE"
       />
-      <div className="relative block border-b border-[#d4af37]/30">
+      <picture className="relative block border-b border-[#d4af37]/30">
+        <source
+          media="(max-width: 767px)"
+          srcSet={mobileEcosystemBannerProps.srcSet}
+          sizes={mobileEcosystemBannerProps.sizes}
+          width={mobileEcosystemBanner.width}
+          height={mobileEcosystemBanner.height}
+        />
         <img {...ecosystemBannerProps} alt={ecosystemBannerProps.alt} />
-      </div>
+      </picture>
     </section>
 
     <section className="ecosystem-section relative pb-24 sm:pb-32 pt-0 px-0 overflow-hidden bg-[#050507] desktop-text-wave">
