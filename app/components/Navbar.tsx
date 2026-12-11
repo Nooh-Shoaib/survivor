@@ -5,10 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_LINKS, SURVIVOR_ASSETS, SURVIVOR_LINKS } from "../data/survivorContent";
 
-const DESKTOP_NAV_LINKS = NAV_LINKS.filter(
-  (item) => !("hideOnDesktop" in item && item.hideOnDesktop)
-);
-
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -21,13 +17,17 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!mobileOpen) return;
+
+    const desktopViewport = window.matchMedia("(min-width: 1120px)");
+    const closeOnDesktop = () => {
+      if (desktopViewport.matches) setMobileOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    desktopViewport.addEventListener("change", closeOnDesktop);
     return () => {
       document.body.style.overflow = "";
+      desktopViewport.removeEventListener("change", closeOnDesktop);
     };
   }, [mobileOpen]);
 
@@ -42,7 +42,7 @@ export function Navbar() {
         {/* Main bar */}
         <div className="relative bg-[#06050a]/92 backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.65)]">
           <div
-            className={`mx-auto max-w-7xl px-4 sm:px-8 flex items-center justify-between gap-6 transition-all duration-500 ${
+            className={`mx-auto max-w-7xl px-4 sm:px-6 xl:px-8 flex items-center justify-between gap-3 xl:gap-6 transition-all duration-500 ${
               scrolled ? "h-16" : "h-[68px] sm:h-[72px]"
             }`}
           >
@@ -50,7 +50,7 @@ export function Navbar() {
             <a
               href="#"
               aria-label="SURVIVOR Home"
-              className="group flex items-center gap-3 focus:outline-none"
+              className="group flex shrink-0 items-center gap-3 focus:outline-none"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -68,17 +68,16 @@ export function Navbar() {
               </span>
             </a>
 
-            {/* Numbered links */}
-            <nav aria-label="Primary Navigation" className="hidden md:flex items-stretch self-stretch">
-              {DESKTOP_NAV_LINKS.map((item) => (
+            <nav aria-label="Primary Navigation" className="hidden min-[1120px]:flex items-stretch self-stretch">
+              {NAV_LINKS.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener noreferrer" : undefined}
-                  className="group relative flex flex-col items-center justify-center px-4 lg:px-6 text-[#ebe3d0] hover:text-[#fceaa6] transition-colors duration-300"
+                  className="group relative flex flex-col items-center justify-center px-2 xl:px-4 text-[#ebe3d0] hover:text-[#fceaa6] transition-colors duration-300"
                 >
-                  <span className="text-xs font-extrabold tracking-[0.22em] uppercase">
+                  <span className="whitespace-nowrap text-[11px] xl:text-xs font-extrabold tracking-[0.15em] uppercase">
                     {item.label}
                   </span>
                   <span className="absolute inset-x-3 bottom-0 h-[3px] origin-center scale-x-0 bg-gradient-to-r from-transparent via-[#fceaa6] to-transparent group-hover:scale-x-100 transition-transform duration-300" />
@@ -88,12 +87,12 @@ export function Navbar() {
             </nav>
 
             {/* CTA */}
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-3">
               <a
                 href={SURVIVOR_LINKS.uniswap}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex btn-luxury-gold items-center gap-2 rounded-full px-7 py-3 text-xs font-extrabold tracking-[0.24em] uppercase"
+                className="hidden sm:inline-flex btn-luxury-gold items-center gap-2 rounded-full px-5 xl:px-7 py-3 text-xs font-extrabold tracking-[0.2em] uppercase"
               >
                 <span>BUY SURVIVOR</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -102,7 +101,8 @@ export function Navbar() {
                 type="button"
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-                className="md:hidden w-11 h-11 flex items-center justify-center border border-[#d4af37]/60 text-[#fceaa6] [clip-path:polygon(10px_0,100%_0,100%_calc(100%-10px),calc(100%-10px)_100%,0_100%,0_10px)]"
+                aria-expanded={mobileOpen}
+                className="min-[1120px]:hidden w-11 h-11 flex items-center justify-center border border-[#d4af37]/60 text-[#fceaa6] [clip-path:polygon(10px_0,100%_0,100%_calc(100%-10px),calc(100%-10px)_100%,0_100%,0_10px)]"
               >
                 {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -124,10 +124,10 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-40 md:hidden bg-[#050507]/95 backdrop-blur-2xl flex flex-col items-center justify-center px-6"
+            className="fixed inset-0 z-40 min-[1120px]:hidden bg-[#050507]/95 backdrop-blur-2xl flex flex-col items-center overflow-y-auto px-6 pt-24 pb-6"
           >
             <div className="absolute inset-0 luxury-grid-overlay opacity-40 pointer-events-none" />
-            <div className="relative z-10 flex flex-col items-center gap-5 w-full max-w-sm">
+            <nav aria-label="Mobile Navigation" className="relative z-10 my-auto flex shrink-0 flex-col items-center gap-3 w-full max-w-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={SURVIVOR_ASSETS.ornamentCrest}
@@ -161,7 +161,7 @@ export function Navbar() {
               >
                 BUY ON UNISWAP
               </motion.a>
-            </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>

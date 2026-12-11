@@ -49,6 +49,7 @@ export const SURVIVOR_LINKS = {
   uniswap: "https://app.uniswap.org/swap",
   dextools: "https://www.dextools.io/app/en/ether/pair-explorer/0xe119ffe651384ba6823063c5cc66156f40c9aeac",
   blockspot: "https://blockspot.io/coin/survivor-6/",
+  coinranking: "https://coinranking.com/coin/l9tMFqGo9+survivor-survivor",
   youtube: "https://youtube.com/@SteveBullRun?si=4B1qhQe1fUrNUy4z",
   youtubeWomen: "https://youtube.com/@BullRunLifeWomen?si=7G-dYjToXF4cdCIG",
   email: "mailto:info@killerwhale.fun",
@@ -62,7 +63,8 @@ export const NAV_LINKS = [
   { label: "Telegram", href: SURVIVOR_LINKS.telegram, external: true },
   { label: "Uniswap", href: SURVIVOR_LINKS.uniswap, external: true },
   { label: "Dextools", href: SURVIVOR_LINKS.dextools, external: true },
-  { label: "Blockspot", href: SURVIVOR_LINKS.blockspot, external: true, hideOnDesktop: true },
+  { label: "Blockspot", href: SURVIVOR_LINKS.blockspot, external: true },
+  { label: "Coinranking", href: SURVIVOR_LINKS.coinranking, external: true },
 ] as const;
 
 export const TOKEN_DEDICATION_LINES = [
