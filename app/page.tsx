@@ -93,9 +93,6 @@ export default function Home() {
         />
         <section className="survivor-woman relative text-center" aria-labelledby="survivor-woman-strength-title">
           <div className="survivor-woman-panel">
-            <p className="survivor-woman-lead">
-              A SURVIVOR WOMAN IS A SYMBOL OF STRENGTH, RESILIENCE, COURAGE AND TRANSFORMATION.
-            </p>
             <div className="survivor-woman-lines">
               <p>She rises in the face of adversity.</p>
               <p>She adapts when circumstances change.</p>
