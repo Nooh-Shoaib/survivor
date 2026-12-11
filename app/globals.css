@@ -839,16 +839,21 @@ main .htb-concierge-card a.btn-luxury-gold {
 }
 
 .survivor-woman {
-  padding: clamp(2.5rem, 6vw, 6rem) clamp(1rem, 4vw, 3rem);
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3rem);
 }
 
 .survivor-woman-panel {
-  width: min(100%, 62rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: stretch;
+  gap: clamp(0.75rem, 2vw, 2rem);
+  width: min(100%, 74rem);
   margin-inline: auto;
-  padding: clamp(1.75rem, 5vw, 4.25rem) clamp(1rem, 4vw, 3.5rem);
+  padding: clamp(0.75rem, 2.2vw, 2rem);
   border: 1px solid rgb(212 175 55 / 55%);
   border-radius: 1.25rem;
-  background: rgb(28 5 13 / 94%);
+  background: linear-gradient(145deg, rgb(45 8 23 / 97%), rgb(22 4 12 / 98%));
+  box-shadow: 0 1.25rem 3rem rgb(13 2 8 / 45%);
   font-family: var(--font-lora), Georgia, serif;
   font-weight: 700;
 }
@@ -874,18 +879,67 @@ main .kw-title-strip.survivor-woman-title-strip.survivor-woman-strength-title-st
 
 .survivor-woman-lines {
   display: grid;
-  gap: 0.35rem;
-  font-size: clamp(1.125rem, 2vw, 1.625rem);
-  line-height: 1.55;
+  align-content: center;
+  padding-inline: clamp(0.5rem, 1.5vw, 1rem);
+  color: #fff8ee;
+  font-size: clamp(1.125rem, 1.85vw, 1.5rem);
+  line-height: 1.45;
+  list-style: none;
   text-wrap: pretty;
 }
 
+.survivor-woman-lines li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.9rem;
+  padding-block: 0.72em;
+}
+
+.survivor-woman-lines li + li {
+  border-block-start: 1px solid rgb(252 234 166 / 16%);
+}
+
+.survivor-woman-lines li::before {
+  content: "";
+  width: 0.42em;
+  aspect-ratio: 1;
+  margin-block-start: 0.51em;
+  transform: rotate(45deg);
+  border: 1px solid var(--gold-light);
+  background: var(--gold-main);
+  box-shadow: 0 0 0.7em rgb(212 175 55 / 38%);
+}
+
 .survivor-woman-closing {
-  margin-block-start: 1.5rem;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: clamp(1.5rem, 3.2vw, 3rem) clamp(1rem, 2.7vw, 2.5rem);
+  border: 1px solid rgb(212 175 55 / 42%);
+  border-radius: 0.85rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(142 71 28 / 26%), transparent 70%),
+    #3a0c1d;
   color: var(--gold-light);
-  font-size: clamp(1.125rem, 2vw, 1.625rem);
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
   font-style: italic;
+  line-height: 1.4;
+  text-align: center;
   text-wrap: balance;
+}
+
+.survivor-woman-closing::before {
+  content: "";
+  width: 3.5rem;
+  height: 2px;
+  margin-block-end: 1rem;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+@media (max-width: 700px) {
+  .survivor-woman-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Burgundy gold-coin background on every text section */

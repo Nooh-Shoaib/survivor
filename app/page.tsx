@@ -91,15 +91,15 @@ export default function Home() {
           desktop={survivorWomanStrengthBanner}
           alt="A Survivor woman stands beside a gold-framed tribute to her strength, resilience, courage, and transformation."
         />
-        <section className="survivor-woman relative text-center" aria-labelledby="survivor-woman-strength-title">
+        <section className="survivor-woman relative" aria-labelledby="survivor-woman-strength-title">
           <div className="survivor-woman-panel">
-            <div className="survivor-woman-lines">
-              <p>She rises in the face of adversity.</p>
-              <p>She adapts when circumstances change.</p>
-              <p>She perseveres when others give up.</p>
-              <p>She endures storms designed to break her.</p>
-              <p>And despite every obstacle, she continues to thrive.</p>
-            </div>
+            <ul className="survivor-woman-lines" role="list">
+              <li>She rises in the face of adversity.</li>
+              <li>She adapts when circumstances change.</li>
+              <li>She perseveres when others give up.</li>
+              <li>She endures storms designed to break her.</li>
+              <li>And despite every obstacle, she continues to thrive.</li>
+            </ul>
             <p className="survivor-woman-closing">
               Her journey is not defined by comfort, but by the battles she overcame.
             </p>
