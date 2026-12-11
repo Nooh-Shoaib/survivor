@@ -69,32 +69,6 @@
   text-shadow: 0 2px 12px rgba(2, 5, 16, 0.95);
 }
 
-@media (max-width: 767px) {
-  .narrative-section {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(3, 6, 16, 0.54) 0%,
-        rgba(3, 6, 16, 0.44) 50%,
-        rgba(3, 6, 16, 0.56) 100%
-      ),
-      url("/images/green-silk-mobile-bg.png") center / cover no-repeat;
-  }
-}
-
-@media (min-width: 768px) {
-  .narrative-section {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(3, 6, 16, 0.54) 0%,
-        rgba(3, 6, 16, 0.42) 50%,
-        rgba(3, 6, 16, 0.56) 100%
-      ),
-      url("/images/green-silk-desktop-bg.png") center / 100% 100% no-repeat;
-  }
-}
-
 @media (max-width: 720px) {
   .narrative-copy {
     grid-template-columns: minmax(0, 1fr);

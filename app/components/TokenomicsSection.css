@@ -3,14 +3,6 @@
   isolation: isolate;
   overflow: clip;
   padding: 0 0 clamp(5rem, 8.5vw, 8.5rem);
-  background:
-    linear-gradient(
-      180deg,
-      rgba(4, 6, 14, 0.34) 0%,
-      rgba(4, 6, 14, 0.24) 50%,
-      rgba(4, 6, 14, 0.44) 100%
-    ),
-    url("/images/green-silk-mobile-bg.png") center / cover no-repeat;
   color: #f7f4ec;
 }
 
@@ -223,19 +215,6 @@
   font-family: var(--font-lora), Georgia, serif;
   font-weight: 700;
   line-height: 1.65;
-}
-
-@media (min-width: 768px) {
-  .ts-section {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(4, 6, 14, 0.34) 0%,
-        rgba(4, 6, 14, 0.24) 50%,
-        rgba(4, 6, 14, 0.44) 100%
-      ),
-      url("/images/green-silk-large-desktop-bg.png") center / cover no-repeat;
-  }
 }
 
 .ts-section--supply {

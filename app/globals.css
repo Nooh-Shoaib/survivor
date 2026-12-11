@@ -252,17 +252,6 @@ html:has(dialog[data-site-intro][open]) {
   background-size: 64px 64px;
 }
 
-.desktop-text-wave {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(4, 6, 14, 0.34) 0%,
-      rgba(4, 6, 14, 0.24) 50%,
-      rgba(4, 6, 14, 0.44) 100%
-    ),
-    url("/images/green-silk-mobile-bg.png") center / cover no-repeat;
-}
-
 .luxury-glass {
   background: linear-gradient(
     145deg,
@@ -278,19 +267,6 @@ html:has(dialog[data-site-intro][open]) {
     rgba(10, 12, 22, 0.66) 65%,
     rgba(212, 175, 55, 0.1) 100%
   );
-}
-
-@media (min-width: 768px) {
-  .desktop-text-wave {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(4, 6, 14, 0.34) 0%,
-        rgba(4, 6, 14, 0.26) 50%,
-        rgba(4, 6, 14, 0.44) 100%
-      ),
-      url("/images/green-silk-large-desktop-bg.png") center / 100% 100% no-repeat;
-  }
 }
 
 .kw-title-strip {
@@ -705,25 +681,11 @@ html:has(dialog[data-site-intro][open]) {
   }
 }
 
-/* Shared gold-coins green background for every section */
-main.home-section-stack > section,
-main.home-section-stack > footer,
-main.home-section-stack > .end-group {
-  background: #06452f url("/images/green-coins-light-bg.png") center / cover no-repeat !important;
-}
-
 /* No gold divider bar above the "In Honor of Women" section */
 .home-section-stack > .dedication-section::after {
   display: none !important;
   content: none !important;
   box-shadow: none !important;
-}
-
-/* "Changing the Narrative", "Security" and "Ecosystem" sections: custom background */
-main.home-section-stack > section.narrative-section,
-main.home-section-stack > section.ts-section--security-cards,
-main.home-section-stack > section.ecosystem-section {
-  background: #0a5a22 url("/images/narrative-green-bg.png") center / cover no-repeat !important;
 }
 
 /* Security showcase banner: image only, no extra padding */
@@ -876,8 +838,68 @@ main .htb-concierge-card a.btn-luxury-gold {
   }
 }
 
+.survivor-woman {
+  padding: clamp(2.5rem, 6vw, 6rem) clamp(1rem, 4vw, 3rem);
+}
+
+.survivor-woman-panel {
+  width: min(100%, 62rem);
+  margin-inline: auto;
+  padding: clamp(1.75rem, 5vw, 4.25rem) clamp(1rem, 4vw, 3.5rem);
+  border: 1px solid rgb(212 175 55 / 55%);
+  border-radius: 1.25rem;
+  background: rgb(28 5 13 / 94%);
+}
+
+.kw-title-strip.survivor-woman-title-strip .kw-title-heading {
+  animation: none;
+}
+
+main .kw-title-strip.survivor-woman-title-strip.survivor-woman-strength-title-strip .kw-title-heading {
+  max-width: none;
+  font-size: min(2.9vw, 54px);
+  white-space: pre;
+}
+
+@media (forced-colors: none) {
+  .kw-title-strip.survivor-woman-title-strip .kw-title-heading {
+    background: linear-gradient(180deg, #fff 30%, #e1e7ef 53%, #fff 78%);
+    background-clip: text;
+    color: #fff;
+    filter: drop-shadow(0 0 0.35em rgb(255 255 255 / 60%));
+  }
+}
+
+.survivor-woman-lead {
+  color: var(--gold-light);
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.survivor-woman-lines {
+  display: grid;
+  gap: 0.35rem;
+  margin-block-start: 1.5rem;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.survivor-woman-closing {
+  margin-block-start: 1.5rem;
+  color: var(--gold-light);
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-style: italic;
+  text-wrap: balance;
+}
+
 /* Burgundy gold-coin background on every text section */
 main.home-section-stack > section.dedication-section,
+main.home-section-stack > section.survivor-woman,
 main.home-section-stack > section.movement-section,
 main.home-section-stack > section.narrative-section,
 main.home-section-stack > section.fact-check-section,
@@ -894,9 +916,11 @@ main.home-section-stack > .end-group {
 /* Mobile only: tall burgundy background on text sections (not banners) */
 @media (max-width: 767px) {
   main.home-section-stack > section.dedication-section,
+  main.home-section-stack > section.survivor-woman,
   main.home-section-stack > section.movement-section,
   main.home-section-stack > section.narrative-section,
   main.home-section-stack > section.fact-check-section,
+  main.home-section-stack > section.ecosystem-banner-section,
   main.home-section-stack > section.ecosystem-section,
   main.home-section-stack > section.htb-section,
   main.home-section-stack > section.ts-section--supply,

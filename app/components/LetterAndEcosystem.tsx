@@ -28,7 +28,7 @@ const { props: mobileEcosystemBannerProps } = getImageProps({
 export function LetterAndEcosystem() {
   return (
     <>
-    <section className="ecosystem-banner-section relative pt-0 px-0 pb-0 overflow-hidden bg-[#050507] desktop-text-wave">
+    <section className="ecosystem-banner-section relative pt-0 px-0 pb-0 overflow-hidden bg-[#050507]">
       <SectionFireworks />
       <SectionTitleStrip
         title="BULLRUN ECOSYSTEM TOKENS"
@@ -46,7 +46,7 @@ export function LetterAndEcosystem() {
       </picture>
     </section>
 
-    <section className="ecosystem-section relative pb-24 sm:pb-32 pt-0 px-0 overflow-hidden bg-[#050507] desktop-text-wave">
+    <section className="ecosystem-section relative pb-24 sm:pb-32 pt-0 px-0 overflow-hidden bg-[#050507]">
       <SectionFireworks />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

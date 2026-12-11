@@ -1,18 +1,18 @@
 import { getImageProps, type StaticImageData } from "next/image";
 import dedicationBanner from "../public/images/survivor-dedication-banner.png";
 import mobileDedicationBanner from "../public/images/survivor-dedication-banner-mobile.png";
+import survivorWomanBanner from "../public/images/who-is-a-survivor-woman-banner.png";
+import survivorWomanStrengthBanner from "../public/images/survivor-woman-strength-banner.png";
+import financialIndependenceBanner from "../public/images/survivor-financial-independence-banner.png";
 import welcomeBanner from "../public/images/survivor-queens-welcome-banner.png";
 import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner-mobile.png";
 import narrativeBanner from "../public/images/survivor-changing-the-narrative-banner.png";
 import mobileNarrativeBanner from "../public/images/survivor-changing-the-narrative-banner-mobile.png";
-import tokenomicsBanner from "../public/images/tokenomics-banner-red.png";
-import mobileTokenomicsBanner from "../public/images/tokenomics-banner-red-mobile.png";
-import howToBuyBanner from "../public/images/how-to-buy-banner-burgundy.png";
-import mobileHowToBuyBanner from "../public/images/how-to-buy-banner-burgundy-mobile.png";
+import tokenomicsBanner from "../public/images/survivor-tokenomics-banner.png";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
-import { TokenomicsTicker } from "./components/MotionPrimitives";
+import { SectionTitleStrip, TokenomicsTicker } from "./components/MotionPrimitives";
 import { TokenDedication } from "./components/TokenDedication";
 import { SurvivorMovement } from "./components/SurvivorMovement";
 import { ChangingTheNarrative } from "./components/ChangingTheNarrative";
@@ -73,6 +73,45 @@ export default function Home() {
           mobile={mobileDedicationBanner}
           alt="SURVIVOR honors women globally. A gold Bullrun Women Token features a crowned woman."
         />
+        <SectionTitleStrip
+          id="survivor-woman-title"
+          className="survivor-woman-title-strip"
+          title="WHO IS A SURVIVOR WOMAN"
+        />
+        <ResponsiveBanner
+          desktop={survivorWomanBanner}
+          alt="Who is a Survivor Woman? Her journey takes her through pain, struggle, healing, recovery, and growth. Her journey is not defined by comfort, but by the battles she overcame."
+        />
+        <SectionTitleStrip
+          id="survivor-woman-strength-title"
+          className="survivor-woman-title-strip survivor-woman-strength-title-strip"
+          title={"A SURVIVOR WOMAN IS A SYMBOL OF STRENGTH,\nRESILIENCE, COURAGE AND TRANSFORMATION"}
+        />
+        <ResponsiveBanner
+          desktop={survivorWomanStrengthBanner}
+          alt="A Survivor woman stands beside a gold-framed tribute to her strength, resilience, courage, and transformation."
+        />
+        <section className="survivor-woman relative text-center" aria-labelledby="survivor-woman-strength-title">
+          <div className="survivor-woman-panel">
+            <p className="survivor-woman-lead">
+              A SURVIVOR WOMAN IS A SYMBOL OF STRENGTH, RESILIENCE, COURAGE AND TRANSFORMATION.
+            </p>
+            <div className="survivor-woman-lines">
+              <p>She rises in the face of adversity.</p>
+              <p>She adapts when circumstances change.</p>
+              <p>She perseveres when others give up.</p>
+              <p>She endures storms designed to break her.</p>
+              <p>And despite every obstacle, she continues to thrive.</p>
+            </div>
+            <p className="survivor-woman-closing">
+              Her journey is not defined by comfort, but by the battles she overcame.
+            </p>
+          </div>
+        </section>
+        <ResponsiveBanner
+          desktop={financialIndependenceBanner}
+          alt="For women, financial independence is a matter of necessity. Women gather by the waterfront above Survivor, BRL, and Ethereum gold coins."
+        />
         <SurvivorMovement />
         <ResponsiveBanner
           desktop={welcomeBanner}
@@ -87,17 +126,11 @@ export default function Home() {
         />
         <FactsCheckSection />
         <LetterAndEcosystem />
-        <ResponsiveBanner
-          desktop={howToBuyBanner}
-          mobile={mobileHowToBuyBanner}
-          alt="Four-step how-to-buy guide featuring MetaMask, ETH, Uniswap, and SURVIVOR gold coins."
-        />
         <HowToBuyAndFooter
           afterHowToBuy={
             <>
               <ResponsiveBanner
                 desktop={tokenomicsBanner}
-                mobile={mobileTokenomicsBanner}
                 alt="SURVIVOR.WS Tokenomics overview featuring 10,000,000,000 total supply, fair launch, 100-year LP lock, 1% true burn, and contract renounced."
               />
               <TokenomicsSection />

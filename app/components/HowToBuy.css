@@ -1,16 +1,51 @@
+.htb-banner {
+  position: relative;
+  container-type: inline-size;
+}
+
+.htb-banner-address {
+  position: absolute;
+  inset: 90% 7.3% 4.2% 46.4%;
+  display: grid;
+  place-items: center;
+  color: #210a25;
+  font: 700 1.68cqw / 1 var(--font-mono), monospace;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.htb-banner-copy {
+  position: absolute;
+  z-index: 21;
+  top: 92.5%;
+  left: 95.3%;
+  width: max(4.2%, 24px);
+  height: max(8.2%, 24px);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 0.35rem;
+  color: #fceaa6;
+  cursor: pointer;
+}
+
+.htb-banner-copy:focus-visible {
+  outline: 2px solid #fceaa6;
+}
+
+.htb-banner-copy svg {
+  width: 60%;
+  height: auto;
+  padding: 8%;
+  border-radius: 20%;
+  background: #210a25;
+}
+
 .htb-section {
   position: relative;
   isolation: isolate;
   overflow: clip;
   padding: 0 0 clamp(5rem, 8.5vw, 8.5rem);
-  background:
-    linear-gradient(
-      180deg,
-      rgba(3, 6, 16, 0.56) 0%,
-      rgba(3, 6, 16, 0.42) 50%,
-      rgba(3, 6, 16, 0.58) 100%
-    ),
-    url("/images/green-silk-mobile-bg.png") center / cover no-repeat;
   color: #f7f4ec;
 }
 
@@ -141,28 +176,6 @@
 
 .htb-step-card:hover::after {
   opacity: 1;
-}
-
-@media (min-width: 768px) {
-  .htb-section {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(3, 6, 16, 0.56) 0%,
-        rgba(3, 6, 16, 0.36) 45%,
-        rgba(3, 6, 16, 0.54) 100%
-      ),
-      url("/images/green-silk-large-desktop-bg.png") center / cover no-repeat;
-  }
-}
-
-/* Disclaimer section: green silk background on desktop */
-@media (min-width: 768px) {
-  .desktop-text-wave.disclaimer-green-bg {
-    background:
-      linear-gradient(180deg, rgba(2, 10, 8, 0.28) 0%, rgba(2, 10, 8, 0.12) 50%, rgba(2, 10, 8, 0.3) 100%),
-      url("/images/green-silk-desktop-bg.png") center / cover no-repeat;
-  }
 }
 
 /* KillerWhale-style Disclaimer */

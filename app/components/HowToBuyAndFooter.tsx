@@ -3,7 +3,8 @@
 import { SectionFireworks } from "./SectionFireworks";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { getImageProps, type StaticImageData } from "next/image";
+import Image, { getImageProps, type StaticImageData } from "next/image";
+import howToBuyBanner from "../../public/images/how-to-buy-survivor-banner.png";
 import queenLetterBanner from "../../public/images/survivor-queen-letter-banner-red.png";
 import mobileQueenLetterBanner from "../../public/images/survivor-queen-letter-banner-red-mobile.png";
 import {
@@ -124,6 +125,25 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
 
   return (
     <>
+      <div className="home-banner htb-banner">
+        <Image
+          src={howToBuyBanner}
+          alt="How to buy Survivor Token. Get a wallet, fund it with ETH, connect to Uniswap, and swap ETH for SURVIVOR."
+          sizes="100vw"
+          className="block h-auto w-full"
+        />
+        <code className="htb-banner-address" aria-label={`Survivor contract address: ${CONTRACT_ADDRESS}`}>
+          {CONTRACT_ADDRESS}
+        </code>
+        <button
+          type="button"
+          className="htb-banner-copy"
+          aria-label="Copy Survivor contract address from banner"
+          onClick={copyAddress}
+        >
+          {copyStatus === "copied" && <Check aria-hidden="true" />}
+        </button>
+      </div>
       {/* HOW TO BUY SURVIVOR SECTION */}
       <section
         id="how-to-buy"
@@ -429,7 +449,7 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
       <div className="end-group relative">
         <SectionFireworks />
       {/* BRAND + SOCIALS — ABOVE DISCLAIMER */}
-      <section className="relative pt-12 pb-2 sm:pt-16 sm:pb-3 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave disclaimer-green-bg">
+      <section className="relative pt-12 pb-2 sm:pt-16 sm:pb-3 px-4 sm:px-6 lg:px-8 bg-[#050507]">
         <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center justify-center gap-6 text-center">
           <a href="#home" aria-label="SURVIVOR Home" className="flex flex-col items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -510,7 +530,7 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
       </section>
 
       {/* DISCLAIMER SECTION */}
-      <section className="relative pt-4 pb-12 sm:pt-6 sm:pb-16 px-4 sm:px-6 lg:px-8 bg-[#050507] desktop-text-wave disclaimer-green-bg">
+      <section className="relative pt-4 pb-12 sm:pt-6 sm:pb-16 px-4 sm:px-6 lg:px-8 bg-[#050507]">
         <div className="relative z-10 max-w-[1320px] mx-auto text-center">
           <LuxuryReveal direction="up" delay={0.1}>
             <div className="klw-disc">

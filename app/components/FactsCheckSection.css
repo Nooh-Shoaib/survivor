@@ -1,11 +1,7 @@
 .fact-check-section {
-  --fact-check-waves: url("/images/green-silk-desktop-bg.png");
   position: relative;
   scroll-margin-top: 5rem;
   color: #faf2e8;
-  background:
-    linear-gradient(180deg, #02081940, #020819a8),
-    var(--fact-check-waves) center / cover no-repeat #050b1c;
 }
 
 .fact-check-container {
@@ -215,10 +211,6 @@
 }
 
 @media (max-width: 767px) {
-  .fact-check-section {
-    --fact-check-waves: url("/images/green-silk-mobile-bg.png");
-  }
-
   .fact-check-hero {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
