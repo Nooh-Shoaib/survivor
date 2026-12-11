@@ -3,7 +3,9 @@ import dedicationBanner from "../public/images/survivor-dedication-banner.png";
 import mobileDedicationBanner from "../public/images/survivor-dedication-banner-mobile.png";
 import survivorWomanBanner from "../public/images/who-is-a-survivor-woman-banner.png";
 import survivorWomanStrengthBanner from "../public/images/survivor-woman-strength-banner.png";
+import mobileSurvivorWomanStrengthBanner from "../public/images/survivor-woman-strength-banner-mobile.png";
 import financialIndependenceBanner from "../public/images/survivor-financial-independence-banner.png";
+import mobileFinancialIndependenceBanner from "../public/images/survivor-financial-independence-banner-mobile.png";
 import welcomeBanner from "../public/images/survivor-queens-welcome-banner.png";
 import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner-mobile.png";
 import narrativeBanner from "../public/images/survivor-changing-the-narrative-banner.png";
@@ -89,6 +91,7 @@ export default function Home() {
         />
         <ResponsiveBanner
           desktop={survivorWomanStrengthBanner}
+          mobile={mobileSurvivorWomanStrengthBanner}
           alt="A Survivor woman stands beside a gold-framed tribute to her strength, resilience, courage, and transformation."
         />
         <section className="survivor-woman relative" aria-labelledby="survivor-woman-strength-title">
@@ -107,6 +110,7 @@ export default function Home() {
         </section>
         <ResponsiveBanner
           desktop={financialIndependenceBanner}
+          mobile={mobileFinancialIndependenceBanner}
           alt="For women, financial independence is a matter of necessity. Women gather by the waterfront above Survivor, BRL, and Ethereum gold coins."
         />
         <SurvivorMovement />
