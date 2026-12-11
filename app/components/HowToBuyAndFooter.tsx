@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import Image, { getImageProps, type StaticImageData } from "next/image";
 import howToBuyBanner from "../../public/images/how-to-buy-survivor-banner.png";
+import mobileHowToBuyBanner from "../../public/images/how-to-buy-survivor-banner-mobile.png";
 import queenLetterBanner from "../../public/images/survivor-queen-letter-banner-red.png";
 import mobileQueenLetterBanner from "../../public/images/survivor-queen-letter-banner-red-mobile.png";
 import {
@@ -33,6 +34,15 @@ import {
 } from "../data/survivorContent";
 import { LuxuryReveal, SectionTitleStrip } from "./MotionPrimitives";
 import "./HowToBuy.css";
+
+const howToBuyBannerAlt =
+  "How to buy Survivor Token. Get a wallet, fund it with ETH, connect to Uniswap, and swap ETH for SURVIVOR.";
+
+const { props: mobileHowToBuyBannerProps } = getImageProps({
+  src: mobileHowToBuyBanner,
+  alt: howToBuyBannerAlt,
+  sizes: "100vw",
+});
 
 function ResponsiveBanner({
   desktop,
@@ -126,12 +136,21 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
   return (
     <>
       <div className="home-banner htb-banner">
-        <Image
-          src={howToBuyBanner}
-          alt="How to buy Survivor Token. Get a wallet, fund it with ETH, connect to Uniswap, and swap ETH for SURVIVOR."
-          sizes="100vw"
-          className="block h-auto w-full"
-        />
+        <picture className="block">
+          <source
+            media="(max-width: 620px)"
+            srcSet={mobileHowToBuyBannerProps.srcSet}
+            sizes={mobileHowToBuyBannerProps.sizes}
+            width={mobileHowToBuyBanner.width}
+            height={mobileHowToBuyBanner.height}
+          />
+          <Image
+            src={howToBuyBanner}
+            alt={howToBuyBannerAlt}
+            sizes="100vw"
+            className="block h-auto w-full"
+          />
+        </picture>
         <code className="htb-banner-address" aria-label={`Survivor contract address: ${CONTRACT_ADDRESS}`}>
           {CONTRACT_ADDRESS}
         </code>
