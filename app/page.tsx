@@ -11,6 +11,7 @@ import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner
 import narrativeBanner from "../public/images/survivor-changing-the-narrative-banner.png";
 import mobileNarrativeBanner from "../public/images/survivor-changing-the-narrative-banner-mobile.png";
 import tokenomicsBanner from "../public/images/survivor-tokenomics-banner.png";
+import mobileTokenomicsBanner from "../public/images/survivor-tokenomics-banner-mobile.png";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
@@ -132,6 +133,7 @@ export default function Home() {
             <>
               <ResponsiveBanner
                 desktop={tokenomicsBanner}
+                mobile={mobileTokenomicsBanner}
                 alt="SURVIVOR.WS Tokenomics overview featuring 10,000,000,000 total supply, fair launch, 100-year LP lock, 1% true burn, and contract renounced."
               />
               <TokenomicsSection />
