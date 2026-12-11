@@ -63,8 +63,11 @@ export const NAV_LINKS = [
   { label: "Telegram", href: SURVIVOR_LINKS.telegram, external: true },
   { label: "Uniswap", href: SURVIVOR_LINKS.uniswap, external: true },
   { label: "Dextools", href: SURVIVOR_LINKS.dextools, external: true },
-  { label: "Blockspot", href: SURVIVOR_LINKS.blockspot, external: true },
-  { label: "Coinranking", href: SURVIVOR_LINKS.coinranking, external: true },
+] as const;
+
+export const LISTING_LINKS = [
+  { label: "Blockspot", href: SURVIVOR_LINKS.blockspot },
+  { label: "Coinranking", href: SURVIVOR_LINKS.coinranking },
 ] as const;
 
 export const TOKEN_DEDICATION_LINES = [

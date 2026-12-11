@@ -3,7 +3,30 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { NAV_LINKS, SURVIVOR_ASSETS, SURVIVOR_LINKS } from "../data/survivorContent";
+import { LISTING_LINKS, NAV_LINKS, SURVIVOR_ASSETS, SURVIVOR_LINKS } from "../data/survivorContent";
+
+function ListingLinks({ className, onNavigate }: { className: string; onNavigate?: () => void }) {
+  return (
+    <div
+      role="group"
+      aria-label="Survivor token listings"
+      className={`flex shrink-0 divide-x divide-[#d4af37]/40 overflow-hidden rounded-xl border border-[#d4af37]/50 bg-[#100e15]/80 ${className}`}
+    >
+      {LISTING_LINKS.map(({ label, href }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onNavigate}
+          className="flex flex-1 items-center justify-center whitespace-nowrap px-3 py-3 text-[11px] font-extrabold tracking-[0.12em] uppercase text-[#fceaa6] transition-colors hover:bg-[#d4af37]/15 focus-visible:bg-[#d4af37]/20"
+        >
+          {label}
+        </a>
+      ))}
+    </div>
+  );
+}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -84,6 +107,7 @@ export function Navbar() {
                   <span className="absolute inset-0 -z-10 bg-gradient-to-t from-[#d4af37]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </a>
               ))}
+              <ListingLinks className="ml-2 self-center" />
             </nav>
 
             {/* CTA */}
@@ -150,6 +174,7 @@ export function Navbar() {
                   {item.label}
                 </motion.a>
               ))}
+              <ListingLinks className="w-full" onNavigate={() => setMobileOpen(false)} />
               <motion.a
                 href={SURVIVOR_LINKS.uniswap}
                 target="_blank"
