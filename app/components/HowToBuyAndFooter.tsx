@@ -8,6 +8,7 @@ import howToBuyBanner from "../../public/images/how-to-buy-survivor-banner.png";
 import mobileHowToBuyBanner from "../../public/images/how-to-buy-survivor-banner-mobile.png";
 import queenLetterBanner from "../../public/images/survivor-queen-awino-letter-banner.png";
 import mobileQueenLetterBanner from "../../public/images/survivor-queen-awino-letter-banner-mobile.png";
+import sheChangedTheGameBanner from "../../public/images/she-changed-the-game-banner.png";
 import {
   ArrowLeftRight,
   ArrowUpRight,
@@ -464,6 +465,12 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
         desktop={queenLetterBanner}
         mobile={mobileQueenLetterBanner}
         alt="A letter to the beautiful, brave, and determined Queen. You are worthy. You are a Survivor. You are a Queen."
+      />
+
+      <SectionTitleStrip title="SHE CHANGED THE GAME" />
+      <ResponsiveBanner
+        desktop={sheChangedTheGameBanner}
+        alt="She remembered who she was and the game changed. When a woman knows her worth, no challenge can stop her, no dream is too big, and no game is ever the same again."
       />
 
       <div className="end-group relative">
