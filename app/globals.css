@@ -953,6 +953,12 @@ main .kw-title-strip.survivor-woman-title-strip.survivor-woman-strength-title-st
   }
 }
 
+.home-section-stack > :is(.dedication-section, .end-group) {
+  --section-background-image:
+    linear-gradient(rgb(17 5 30 / 38%), rgb(17 5 30 / 38%)),
+    url("/images/bright-purple-gold-coin-background.png");
+}
+
 main.home-section-stack > section.dedication-section,
 main.home-section-stack > section.survivor-woman,
 main.home-section-stack > section.movement-section,
