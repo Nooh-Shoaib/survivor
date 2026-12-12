@@ -4,8 +4,8 @@ import { SectionFireworks } from "./SectionFireworks";
 import { getImageProps } from "next/image";
 import { motion } from "framer-motion";
 import { Send, Globe } from "lucide-react";
-import ecosystemBanner from "../../public/images/ecosystem-showcase-red.png";
-import mobileEcosystemBanner from "../../public/images/ecosystem-showcase-red-mobile.png";
+import ecosystemBanner from "../../public/images/ecosystem-showcase-purple.png";
+import mobileEcosystemBanner from "../../public/images/ecosystem-showcase-purple-mobile.png";
 import { TwitterXIcon, YoutubeBrandIcon } from "./BrandIcons";
 import { ECOSYSTEM_TOKENS } from "../data/survivorContent";
 import {

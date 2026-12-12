@@ -12,8 +12,8 @@
   overflow: auto;
   color: #fff2cb;
   background:
-    radial-gradient(ellipse at 50% 39%, #21254d 0%, #0e1128 34%, transparent 65%),
-    #05060c;
+    radial-gradient(ellipse at 50% 39%, #461366 0%, #220b39 34%, transparent 65%),
+    #0b0414;
 }
 
 .site-intro[open] {
@@ -82,7 +82,7 @@
   margin-bottom: 0.5rem;
   border: 1px solid #d6ab626e;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 43%, #7b521a45, #0e102a22 64%);
+  background: radial-gradient(circle at 50% 43%, #7b521a45, #220b3922 64%);
   color: #ffdb88;
   box-shadow: 0 0 4rem #da9d4038, inset 0 0 2rem #da9d4025;
 }
@@ -138,10 +138,10 @@
 @supports (background-clip: text) {
   .site-intro-title,
   .site-intro-subtitle {
-    background: linear-gradient(110deg, #d7e3ef, #fff 32%, #c1d4eb 46%, #fff 52%, #c4d5e7 70%, #eef6ff) 0 0 / 250% 100%;
+    background: linear-gradient(110deg, #e8dcf5, #fff 32%, #d9c2f2 46%, #fff 52%, #e0cdf4 70%, #f7efff) 0 0 / 250% 100%;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 0.65rem #9bd5ff66);
+    filter: drop-shadow(0 0 0.65rem #c697ff66);
   }
 
   @media (prefers-reduced-motion: no-preference) {

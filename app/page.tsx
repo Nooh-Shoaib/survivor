@@ -2,16 +2,15 @@ import { getImageProps, type StaticImageData } from "next/image";
 import dedicationBanner from "../public/images/survivor-dedication-banner.png";
 import mobileDedicationBanner from "../public/images/survivor-dedication-banner-mobile.png";
 import survivorWomanBanner from "../public/images/who-is-a-survivor-woman-banner.png";
-import survivorWomanStrengthBanner from "../public/images/survivor-woman-strength-banner.png";
-import mobileSurvivorWomanStrengthBanner from "../public/images/survivor-woman-strength-banner-mobile.png";
-import financialIndependenceBanner from "../public/images/survivor-financial-independence-banner.png";
-import mobileFinancialIndependenceBanner from "../public/images/survivor-financial-independence-banner-mobile.png";
+import bullrunWhalesQueensBanner from "../public/images/bullrun-whales-queens-banner.png";
+import financialIndependenceBanner from "../public/images/survivor-financial-independence-purple-banner.png";
+import mobileFinancialIndependenceBanner from "../public/images/survivor-financial-independence-purple-banner-mobile.jpg";
 import welcomeBanner from "../public/images/survivor-queens-welcome-banner.png";
 import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner-mobile.png";
 import narrativeBanner from "../public/images/survivor-changing-the-narrative-banner.png";
 import mobileNarrativeBanner from "../public/images/survivor-changing-the-narrative-banner-mobile.png";
-import tokenomicsBanner from "../public/images/survivor-tokenomics-banner.png";
-import mobileTokenomicsBanner from "../public/images/survivor-tokenomics-banner-mobile.png";
+import tokenomicsBanner from "../public/images/survivor-tokenomics-purple-banner.png";
+import mobileTokenomicsBanner from "../public/images/survivor-tokenomics-purple-banner-mobile.jpg";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
@@ -91,9 +90,8 @@ export default function Home() {
           title={"A SURVIVOR WOMAN IS A SYMBOL OF STRENGTH,\nRESILIENCE, COURAGE AND TRANSFORMATION"}
         />
         <ResponsiveBanner
-          desktop={survivorWomanStrengthBanner}
-          mobile={mobileSurvivorWomanStrengthBanner}
-          alt="A Survivor woman stands beside a gold-framed tribute to her strength, resilience, courage, and transformation."
+          desktop={bullrunWhalesQueensBanner}
+          alt="Survivor.ws Bullrun Whales Queens. Seven queens represent a global sisterhood united in education, blockchain, and financial empowerment."
         />
         <section className="survivor-woman relative" aria-labelledby="survivor-woman-strength-title">
           <div className="survivor-woman-panel">

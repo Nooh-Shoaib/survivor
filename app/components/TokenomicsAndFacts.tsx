@@ -5,8 +5,8 @@ import { getImageProps } from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
 import { Droplet, Flame, Globe, Lock, ShieldCheck } from "lucide-react";
-import securityShowcase from "../../public/images/security-showcase-red.png";
-import mobileSecurityShowcase from "../../public/images/security-showcase-red-mobile.png";
+import securityShowcase from "../../public/images/security-showcase-purple.png";
+import mobileSecurityShowcase from "../../public/images/security-showcase-purple-mobile.jpg";
 import { FactsCheckSection } from "./FactsCheckSection";
 import {
   GoldDivider,

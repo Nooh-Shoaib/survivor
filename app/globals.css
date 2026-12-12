@@ -710,15 +710,15 @@ main.home-section-stack > section.ecosystem-section::after {
   display: none !important;
 }
 
-/* Burgundy card test: ecosystem token cards */
+/* Purple ecosystem token cards */
 main.home-section-stack > section.ecosystem-section .luxury-glass {
-  background: linear-gradient(155deg, rgba(128, 24, 48, 0.92) 0%, rgba(84, 12, 32, 0.95) 55%, rgba(54, 6, 22, 0.97) 100%);
+  background: linear-gradient(155deg, rgba(82, 25, 126, 0.92) 0%, rgba(53, 13, 87, 0.95) 55%, rgba(32, 7, 58, 0.97) 100%);
   border: 1px solid rgba(212, 175, 55, 0.45);
-  box-shadow: 0 18px 44px -14px rgba(60, 4, 20, 0.8), inset 0 1px 0 rgba(255, 220, 160, 0.12);
+  box-shadow: 0 18px 44px -14px rgba(35, 5, 67, 0.8), inset 0 1px 0 rgba(255, 220, 160, 0.12);
 }
 
 
-/* Burgundy boxes: all cards site-wide */
+/* Purple card backgrounds */
 main .luxury-glass,
 main .narrative-card,
 main .fact-check-card,
@@ -727,47 +727,47 @@ main .htb-step-card,
 main .dedication-card,
 main .ts-fair-card,
 main .ts-security-card {
-  background: linear-gradient(155deg, rgba(128, 24, 48, 0.92) 0%, rgba(84, 12, 32, 0.95) 55%, rgba(54, 6, 22, 0.97) 100%) !important;
+  background: linear-gradient(155deg, rgba(82, 25, 126, 0.92) 0%, rgba(53, 13, 87, 0.95) 55%, rgba(32, 7, 58, 0.97) 100%) !important;
   border-color: rgba(212, 175, 55, 0.45) !important;
-  box-shadow: 0 18px 44px -14px rgba(60, 4, 20, 0.8), inset 0 1px 0 rgba(255, 220, 160, 0.12) !important;
+  box-shadow: 0 18px 44px -14px rgba(35, 5, 67, 0.8), inset 0 1px 0 rgba(255, 220, 160, 0.12) !important;
 }
 
-/* Burgundy: remaining text sections / boxes (title strips excluded) */
+/* Purple text panels */
 main .movement-pillar,
 main .movement-closing,
 main .fact-check-hero,
 main .klw-disc {
-  background: linear-gradient(155deg, rgba(128, 24, 48, 0.92) 0%, rgba(84, 12, 32, 0.95) 55%, rgba(54, 6, 22, 0.97) 100%) !important;
+  background: linear-gradient(155deg, rgba(82, 25, 126, 0.92) 0%, rgba(53, 13, 87, 0.95) 55%, rgba(32, 7, 58, 0.97) 100%) !important;
   border-color: rgba(212, 175, 55, 0.45) !important;
-  box-shadow: 0 18px 44px -14px rgba(60, 4, 20, 0.8), inset 0 1px 0 rgba(255, 220, 160, 0.12) !important;
+  box-shadow: 0 18px 44px -14px rgba(35, 5, 67, 0.8), inset 0 1px 0 rgba(255, 220, 160, 0.12) !important;
 }
 
-/* Nested boxes inside burgundy cards: slightly deeper burgundy */
+/* Darker purple backgrounds for nested panels */
 main .dedication-card .dedication-feature,
 main .htb-concierge-card .rounded-xl,
 main .htb-concierge-card .rounded-2xl,
 main .htb-step-card .rounded-2xl,
 main .ts-fair-card .rounded-2xl,
 main .rounded-2xl.bg-\[\#070a16\]\/85 {
-  background: linear-gradient(155deg, rgba(84, 12, 32, 0.95), rgba(46, 5, 18, 0.97)) !important;
+  background: linear-gradient(155deg, rgba(53, 13, 87, 0.95), rgba(27, 6, 47, 0.97)) !important;
   border-color: rgba(212, 175, 55, 0.4) !important;
 }
 
-/* Burgundy: card-style title box ("Survivor Women Token Is A Movement") */
+/* Card-style title border and shadow */
 main .kw-title-strip.kw-title-card .kw-title-strip-inner {
-  background: linear-gradient(155deg, rgba(128, 24, 48, 0.92) 0%, rgba(84, 12, 32, 0.95) 55%, rgba(54, 6, 22, 0.97) 100%) !important;
+  background: linear-gradient(155deg, rgba(82, 25, 126, 0.92) 0%, rgba(53, 13, 87, 0.95) 55%, rgba(32, 7, 58, 0.97) 100%) !important;
   border-color: rgba(212, 175, 55, 0.45) !important;
-  box-shadow: 0 18px 44px -14px rgba(60, 4, 20, 0.8), inset 0 1px 0 rgba(255, 220, 160, 0.12) !important;
+  box-shadow: 0 18px 44px -14px rgba(35, 5, 67, 0.8), inset 0 1px 0 rgba(255, 220, 160, 0.12) !important;
 }
 
-/* Burgundy: tokenomics supply panel + its badges */
+/* Purple tokenomics supply panel and badges */
 main .ts-monolith {
-  background: linear-gradient(155deg, rgba(128, 24, 48, 0.92) 0%, rgba(84, 12, 32, 0.95) 55%, rgba(54, 6, 22, 0.97) 100%) !important;
+  background: linear-gradient(155deg, rgba(82, 25, 126, 0.92) 0%, rgba(53, 13, 87, 0.95) 55%, rgba(32, 7, 58, 0.97) 100%) !important;
   border-color: rgba(212, 175, 55, 0.45) !important;
-  box-shadow: 0 18px 44px -14px rgba(60, 4, 20, 0.8), inset 0 1px 0 rgba(255, 220, 160, 0.12) !important;
+  box-shadow: 0 18px 44px -14px rgba(35, 5, 67, 0.8), inset 0 1px 0 rgba(255, 220, 160, 0.12) !important;
 }
 main .ts-monolith .rounded-full {
-  background: linear-gradient(155deg, rgba(84, 12, 32, 0.95), rgba(46, 5, 18, 0.97)) !important;
+  background: linear-gradient(155deg, rgba(53, 13, 87, 0.95), rgba(27, 6, 47, 0.97)) !important;
   border-color: rgba(212, 175, 55, 0.5) !important;
 }
 
@@ -800,29 +800,29 @@ main .ts-monolith .rounded-full {
   100% { stroke-dashoffset: -100; opacity: 0; }
 }
 
-/* Dark burgundy titles: full-width title strips */
+/* Dark purple full-width title strips */
 main .kw-title-strip:not(.kw-title-card):not(.dedication-card-title) {
   background:
-    radial-gradient(ellipse 55% 90% at 50% 100%, rgba(190, 50, 80, 0.2), transparent 70%),
-    linear-gradient(180deg, #3a0614, #260410) !important;
+    radial-gradient(ellipse 55% 90% at 50% 100%, rgba(151, 61, 223, 0.2), transparent 70%),
+    linear-gradient(180deg, #2a0b47, #1b062f) !important;
 }
 
-/* Dark burgundy titles: card-style title box */
+/* Dark purple card-style title background */
 main .kw-title-strip.kw-title-card .kw-title-strip-inner {
-  background: linear-gradient(155deg, #4a0a1c 0%, #340612 55%, #220410 100%) !important;
+  background: linear-gradient(155deg, #371054 0%, #250a41 55%, #19062c 100%) !important;
 }
 
-/* Outer container boxes: burgundy but translucent again (background shows through) */
+/* Translucent purple outer panels */
 main .dedication-card,
 main .ts-monolith,
 main .htb-concierge-card,
 main .fact-check-hero {
-  background: linear-gradient(155deg, rgba(128, 24, 48, 0.55) 0%, rgba(84, 12, 32, 0.6) 55%, rgba(54, 6, 22, 0.66) 100%) !important;
+  background: linear-gradient(155deg, rgba(82, 25, 126, 0.55) 0%, rgba(53, 13, 87, 0.6) 55%, rgba(32, 7, 58, 0.66) 100%) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* Keep the gold CTA button gold (it was caught by the nested-box burgundy rule) */
+/* Gold CTA inside the concierge card */
 main .htb-concierge-card a.btn-luxury-gold {
   background: linear-gradient(135deg, #f9e396 0%, #d4af37 48%, #a67c1e 100%) !important;
   border-color: transparent !important;
@@ -852,8 +852,8 @@ main .htb-concierge-card a.btn-luxury-gold {
   padding: clamp(0.75rem, 2.2vw, 2rem);
   border: 1px solid rgb(212 175 55 / 55%);
   border-radius: 1.25rem;
-  background: linear-gradient(145deg, rgb(45 8 23 / 97%), rgb(22 4 12 / 98%));
-  box-shadow: 0 1.25rem 3rem rgb(13 2 8 / 45%);
+  background: linear-gradient(145deg, rgb(31 9 52 / 97%), rgb(17 5 30 / 98%));
+  box-shadow: 0 1.25rem 3rem rgb(11 3 21 / 45%);
   font-family: var(--font-lora), Georgia, serif;
   font-weight: 700;
 }
@@ -919,7 +919,7 @@ main .kw-title-strip.survivor-woman-title-strip.survivor-woman-strength-title-st
   border-radius: 0.85rem;
   background:
     radial-gradient(ellipse at 50% 0%, rgb(142 71 28 / 26%), transparent 70%),
-    #3a0c1d;
+    #2c1047;
   color: var(--gold-light);
   font-size: clamp(1.25rem, 2.5vw, 2rem);
   font-style: italic;
@@ -942,7 +942,17 @@ main .kw-title-strip.survivor-woman-title-strip.survivor-woman-strength-title-st
   }
 }
 
-/* Burgundy gold-coin background on every text section */
+/* Purple gold-coin background on homepage sections */
+.home-section-stack {
+  --section-background-image: url("/images/purple-gold-coin-background-desktop.png");
+}
+
+@media (max-width: 767px) {
+  .home-section-stack {
+    --section-background-image: url("/images/purple-gold-coin-background.png");
+  }
+}
+
 main.home-section-stack > section.dedication-section,
 main.home-section-stack > section.survivor-woman,
 main.home-section-stack > section.movement-section,
@@ -955,22 +965,5 @@ main.home-section-stack > section.ts-section--supply,
 main.home-section-stack > section.ts-section--security-showcase,
 main.home-section-stack > section.ts-section--security-cards,
 main.home-section-stack > .end-group {
-  background: #2a0512 url("/images/burgundy-bg.png") center / cover no-repeat !important;
-}
-
-/* Mobile only: tall burgundy background on text sections (not banners) */
-@media (max-width: 767px) {
-  main.home-section-stack > section.dedication-section,
-  main.home-section-stack > section.survivor-woman,
-  main.home-section-stack > section.movement-section,
-  main.home-section-stack > section.narrative-section,
-  main.home-section-stack > section.fact-check-section,
-  main.home-section-stack > section.ecosystem-banner-section,
-  main.home-section-stack > section.ecosystem-section,
-  main.home-section-stack > section.htb-section,
-  main.home-section-stack > section.ts-section--supply,
-  main.home-section-stack > section.ts-section--security-cards,
-  main.home-section-stack > .end-group {
-    background: #2a0512 url("/images/text-section-burgundy-mobile.png") center / cover no-repeat !important;
-  }
+  background: #19062c var(--section-background-image) center / cover no-repeat !important;
 }
