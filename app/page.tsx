@@ -12,8 +12,8 @@ import narrativeBanner from "../public/images/survivor-changing-the-narrative-pu
 import mobileNarrativeBanner from "../public/images/survivor-changing-the-narrative-purple-banner-mobile.png";
 import tokenomicsBanner from "../public/images/survivor-tokenomics-blue-gold-banner.png";
 import mobileTokenomicsBanner from "../public/images/survivor-tokenomics-blue-gold-banner-mobile.png";
-import womenNetworkBanner from "../public/images/bullrun-survivor-women-network-banner.png";
-import mobileWomenNetworkBanner from "../public/images/bullrun-survivor-women-network-banner-mobile.png";
+import womenNetworkBanner from "../public/images/survivor-women-network-movement-banner.png";
+import mobileWomenNetworkBanner from "../public/images/survivor-women-network-movement-banner-mobile.png";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
