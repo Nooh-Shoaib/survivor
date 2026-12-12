@@ -15,6 +15,7 @@ import tokenomicsBanner from "../public/images/survivor-tokenomics-blue-gold-ban
 import mobileTokenomicsBanner from "../public/images/survivor-tokenomics-blue-gold-banner-mobile.png";
 import womenNetworkBanner from "../public/images/survivor-women-network-movement-banner-desktop.png";
 import mobileWomenNetworkBanner from "../public/images/survivor-women-network-movement-banner-mobile.png";
+import womenCommunityParticipationBanner from "../public/images/survivor-women-community-participation-banner.png";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
@@ -194,6 +195,10 @@ export default function Home() {
                   <p className="women-network-closing">SURVIVOR/ BULLRUN COMMUNITY IS A MOVEMENT.</p>
                 </div>
               </section>
+              <ResponsiveBanner
+                desktop={womenCommunityParticipationBanner}
+                alt="Roles and participation in the Bullrun Survivor Women community. Members can share insights, ask questions, and participate as contributors, moderators, or leaders."
+              />
             </>
           }
         />

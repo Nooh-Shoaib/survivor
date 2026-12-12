@@ -89,10 +89,10 @@ export function SiteIntro() {
           />
         </picture>
         <svg className="site-intro-ring site-intro-ring--desktop" viewBox="0 0 1536 1024" aria-hidden="true">
-          <circle cx="514" cy="371" r="220" pathLength="100" vectorEffect="non-scaling-stroke" />
+          <circle cx="524" cy="366" r="222" pathLength="100" vectorEffect="non-scaling-stroke" />
         </svg>
         <svg className="site-intro-ring site-intro-ring--mobile" viewBox="0 0 864 1821" aria-hidden="true">
-          <circle cx="429" cy="408" r="247" pathLength="100" vectorEffect="non-scaling-stroke" />
+          <circle cx="432" cy="476" r="217" pathLength="100" vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
       <button className="site-intro-enter" type="button" onClick={enterSite}>
