@@ -14,7 +14,7 @@ const ENTRANCE_ALT = "Survivor Bullrun Women Token artwork featuring a gold coin
 const { props: mobileArtwork } = getImageProps({
   src: mobileEntranceArtwork,
   alt: ENTRANCE_ALT,
-  sizes: "100vw",
+  sizes: "(max-aspect-ratio: 864/1821) 47.45vh, 100vw",
 });
 
 export function SiteIntro() {
@@ -83,7 +83,7 @@ export function SiteIntro() {
             src={entranceArtwork}
             alt={ENTRANCE_ALT}
             className="site-intro-artwork"
-            sizes="(min-aspect-ratio: 3/2) 150vh, 100vw"
+            sizes="(min-aspect-ratio: 3/2) 100vw, 150vh"
             loading="eager"
             fetchPriority="high"
           />
