@@ -5,8 +5,8 @@ import survivorWomanBanner from "../public/images/who-is-a-survivor-woman-purple
 import mobileSurvivorWomanBanner from "../public/images/who-is-a-survivor-woman-purple-banner-mobile.png";
 import bullrunWhalesQueensBanner from "../public/images/bullrun-whales-queens-banner.png";
 import mobileBullrunWhalesQueensBanner from "../public/images/bullrun-whales-queens-banner-mobile.png";
-import financialIndependenceBanner from "../public/images/survivor-financial-independence-purple-banner.png";
-import mobileFinancialIndependenceBanner from "../public/images/survivor-financial-independence-purple-banner-mobile.jpg";
+import financialIndependenceBanner from "../public/images/survivor-financial-independence-blue-gold-banner.png";
+import mobileFinancialIndependenceBanner from "../public/images/survivor-financial-independence-blue-gold-banner-mobile.png";
 import welcomeBanner from "../public/images/survivor-queens-welcome-banner.png";
 import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner-mobile.png";
 import narrativeBanner from "../public/images/survivor-changing-the-narrative-purple-banner.png";
