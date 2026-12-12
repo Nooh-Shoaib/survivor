@@ -1,7 +1,8 @@
 import { getImageProps, type StaticImageData } from "next/image";
 import dedicationBanner from "../public/images/survivor-dedication-banner.png";
 import mobileDedicationBanner from "../public/images/survivor-dedication-banner-mobile.png";
-import survivorWomanBanner from "../public/images/who-is-a-survivor-woman-banner.png";
+import survivorWomanBanner from "../public/images/who-is-a-survivor-woman-purple-banner.png";
+import mobileSurvivorWomanBanner from "../public/images/who-is-a-survivor-woman-purple-banner-mobile.png";
 import bullrunWhalesQueensBanner from "../public/images/bullrun-whales-queens-banner.png";
 import mobileBullrunWhalesQueensBanner from "../public/images/bullrun-whales-queens-banner-mobile.png";
 import financialIndependenceBanner from "../public/images/survivor-financial-independence-purple-banner.png";
@@ -87,6 +88,7 @@ export default function Home() {
         />
         <ResponsiveBanner
           desktop={survivorWomanBanner}
+          mobile={mobileSurvivorWomanBanner}
           alt="Who is a Survivor Woman? Her journey takes her through pain, struggle, healing, recovery, and growth. Her journey is not defined by comfort, but by the battles she overcame."
         />
         <section className="survivor-woman relative" aria-label="The Survivor Woman’s journey">
