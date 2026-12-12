@@ -3,6 +3,7 @@ import dedicationBanner from "../public/images/survivor-dedication-banner.png";
 import mobileDedicationBanner from "../public/images/survivor-dedication-banner-mobile.png";
 import survivorWomanBanner from "../public/images/who-is-a-survivor-woman-banner.png";
 import bullrunWhalesQueensBanner from "../public/images/bullrun-whales-queens-banner.png";
+import mobileBullrunWhalesQueensBanner from "../public/images/bullrun-whales-queens-banner-mobile.png";
 import financialIndependenceBanner from "../public/images/survivor-financial-independence-purple-banner.png";
 import mobileFinancialIndependenceBanner from "../public/images/survivor-financial-independence-purple-banner-mobile.jpg";
 import welcomeBanner from "../public/images/survivor-queens-welcome-banner.png";
@@ -23,6 +24,7 @@ import { TokenomicsSection } from "./components/TokenomicsAndFacts";
 import { LetterAndEcosystem } from "./components/LetterAndEcosystem";
 import { HowToBuyAndFooter } from "./components/HowToBuyAndFooter";
 import { SiteIntro } from "./components/SiteIntro";
+import "./components/SisterhoodSection.css";
 
 function ResponsiveBanner({
   desktop,
@@ -84,16 +86,7 @@ export default function Home() {
           desktop={survivorWomanBanner}
           alt="Who is a Survivor Woman? Her journey takes her through pain, struggle, healing, recovery, and growth. Her journey is not defined by comfort, but by the battles she overcame."
         />
-        <SectionTitleStrip
-          id="survivor-woman-strength-title"
-          className="survivor-woman-title-strip survivor-woman-strength-title-strip"
-          title={"A SURVIVOR WOMAN IS A SYMBOL OF STRENGTH,\nRESILIENCE, COURAGE AND TRANSFORMATION"}
-        />
-        <ResponsiveBanner
-          desktop={bullrunWhalesQueensBanner}
-          alt="Survivor.ws Bullrun Whales Queens. Seven queens represent a global sisterhood united in education, blockchain, and financial empowerment."
-        />
-        <section className="survivor-woman relative" aria-labelledby="survivor-woman-strength-title">
+        <section className="survivor-woman relative" aria-label="The Survivor Woman’s journey">
           <div className="survivor-woman-panel">
             <ul className="survivor-woman-lines" role="list">
               <li>She rises in the face of adversity.</li>
@@ -105,6 +98,30 @@ export default function Home() {
             <p className="survivor-woman-closing">
               Her journey is not defined by comfort, but by the battles she overcame.
             </p>
+          </div>
+        </section>
+        <SectionTitleStrip
+          id="survivor-woman-strength-title"
+          className="survivor-woman-title-strip survivor-woman-strength-title-strip"
+          title={"A SURVIVOR WOMAN IS A SYMBOL OF STRENGTH,\nRESILIENCE, COURAGE AND TRANSFORMATION"}
+        />
+        <ResponsiveBanner
+          desktop={bullrunWhalesQueensBanner}
+          mobile={mobileBullrunWhalesQueensBanner}
+          alt="Survivor.ws Bullrun Whales Queens. Seven queens represent a global sisterhood united in education, blockchain, and financial empowerment."
+        />
+        <section className="survivor-woman relative" aria-labelledby="global-sisterhood-title">
+          <div className="sisterhood-panel">
+            <h2 id="global-sisterhood-title" className="sisterhood-heading">
+              Global Sisterhood and Collective Women Power
+            </h2>
+            <ul className="survivor-woman-lines sisterhood-points" role="list">
+              <li>Alone, a woman is strong; united in a global sisterhood, we are an unstoppable force for change.</li>
+              <li>Empowered women don&apos;t compete for a seat at the table—they build a bigger table and invite their sisters around the world to join.</li>
+              <li>Across every border and culture, our shared vision of financial literacy and independence unites us.</li>
+              <li>When one woman rises, she leaves the door open and extends a hand to every sister behind her.</li>
+              <li>A thriving global community begins when women pool their wisdom, support each other&apos;s ambitions, and celebrate every win as a collective victory.</li>
+            </ul>
           </div>
         </section>
         <ResponsiveBanner
