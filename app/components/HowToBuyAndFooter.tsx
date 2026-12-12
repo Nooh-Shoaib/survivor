@@ -459,6 +459,7 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
       {afterHowToBuy}
 
       {/* QUEEN LETTER BANNER — ABOVE DISCLAIMER */}
+      <SectionTitleStrip title="BEAUTIFUL BRAVE AND DETERMINED QUEEN" />
       <ResponsiveBanner
         desktop={queenLetterBanner}
         mobile={mobileQueenLetterBanner}
