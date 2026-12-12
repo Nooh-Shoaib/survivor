@@ -13,7 +13,7 @@ import narrativeBanner from "../public/images/survivor-changing-the-narrative-pu
 import mobileNarrativeBanner from "../public/images/survivor-changing-the-narrative-purple-banner-mobile.png";
 import tokenomicsBanner from "../public/images/survivor-tokenomics-blue-gold-banner.png";
 import mobileTokenomicsBanner from "../public/images/survivor-tokenomics-blue-gold-banner-mobile.png";
-import womenNetworkBanner from "../public/images/survivor-women-network-movement-banner.png";
+import womenNetworkBanner from "../public/images/bullrun-survivor-women-network-banner.png";
 import mobileWomenNetworkBanner from "../public/images/survivor-women-network-movement-banner-mobile.png";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
@@ -165,33 +165,33 @@ export default function Home() {
               <section className="survivor-woman relative" aria-labelledby="women-network-title">
                 <div className="sisterhood-panel women-network-panel">
                   <h2 id="women-network-title" className="women-network-heading">
-                    Bullrun Survivor Women’s{" "}
-                    <span>Social Network and Financial Empowerment</span>
+                    BULLRUN- SURVIVOR WOMEN&apos;S{" "}
+                    <span>SOCIAL NETWORK AND FINANCIAL EMPOWERMENT.</span>
                   </h2>
                   <div className="women-network-content">
                     <div className="women-network-participation">
-                      <h3>Roles and Participation in the Community</h3>
+                      <h3>ROLES AND PARTICIPATION IN THE COMMUNITY</h3>
                       <p>
-                        Being part of the Survivor Bullrun community means more than being a silent observer.
+                        Being a part of the A SURVIVOR BULLRUN COMMUNITY means more than being a silent observer.
                         Members can take on roles like contributor, moderator, or leader. It’s about active
-                        participation: sharing insights, asking questions, or leading a subgroup. There’s a
+                        participation, sharing insights, asking questions, or leading a subgroup. There’s a
                         place for everyone, and every role adds value to the community.
                       </p>
                       <p>
                         Whether you are a content creator, a community leader, a social media influencer,
-                        or a positive individual who enjoys sharing and educating others about their
-                        experiences, you can take part in the spirit of decentralisation.
+                        or a positive individual who enjoys sharing and educating on their experiences,
+                        all in the spirit of decentralisation.
                       </p>
                     </div>
                     <div className="women-network-belief">
-                      <p><strong>We believe that an empowered woman empowers a generation.</strong></p>
+                      <p><strong>WE BELIEVE THAT AN EMPOWERED WOMAN EMPOWERS A GENERATION.</strong></p>
                       <p>
-                        Knowledge is power and a key to success. Survivor women are very engaged in
-                        community activities.
+                        KNOWLEDGE IS POWER/ AND A KEY TO SUCCESS. SURVIVOR WOMEN ARE VERY ENGAGED IN
+                        THE COMMUNITY ACTIVITIES.
                       </p>
                     </div>
                   </div>
-                  <p className="women-network-closing">The Survivor Bullrun community is a movement.</p>
+                  <p className="women-network-closing">SURVIVOR/ BULLRUN COMMUNITY IS A MOVEMENT.</p>
                 </div>
               </section>
             </>
