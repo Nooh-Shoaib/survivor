@@ -10,8 +10,8 @@ import welcomeBanner from "../public/images/survivor-queens-welcome-banner.png";
 import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner-mobile.png";
 import narrativeBanner from "../public/images/survivor-changing-the-narrative-purple-banner.png";
 import mobileNarrativeBanner from "../public/images/survivor-changing-the-narrative-purple-banner-mobile.png";
-import tokenomicsBanner from "../public/images/survivor-tokenomics-purple-banner.png";
-import mobileTokenomicsBanner from "../public/images/survivor-tokenomics-purple-banner-mobile.jpg";
+import tokenomicsBanner from "../public/images/survivor-tokenomics-blue-gold-banner.png";
+import mobileTokenomicsBanner from "../public/images/survivor-tokenomics-blue-gold-banner-mobile.png";
 import womenNetworkBanner from "../public/images/bullrun-survivor-women-network-banner.png";
 import mobileWomenNetworkBanner from "../public/images/bullrun-survivor-women-network-banner-mobile.png";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
@@ -152,7 +152,7 @@ export default function Home() {
               <ResponsiveBanner
                 desktop={tokenomicsBanner}
                 mobile={mobileTokenomicsBanner}
-                alt="SURVIVOR.WS Tokenomics overview featuring 10,000,000,000 total supply, fair launch, 100-year LP lock, 1% true burn, and contract renounced."
+                alt="SURVIVOR.WS Tokenomics overview highlighting a renounced contract, 1% true burn on buys and sells, liquidity locked for 100 years, and a community-driven launch with no team tokens, presale, or whitelist."
               />
               <TokenomicsSection />
               <ResponsiveBanner
