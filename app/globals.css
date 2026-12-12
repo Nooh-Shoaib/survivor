@@ -971,5 +971,9 @@ main.home-section-stack > section.ts-section--supply,
 main.home-section-stack > section.ts-section--security-showcase,
 main.home-section-stack > section.ts-section--security-cards,
 main.home-section-stack > .end-group {
-  background: #19062c var(--section-background-image) center / cover no-repeat !important;
+  background-color: #19062c !important;
+  background-image: var(--section-background-image) !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
 }
