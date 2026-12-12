@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import Image, { getImageProps, type StaticImageData } from "next/image";
 import howToBuyBanner from "../../public/images/how-to-buy-survivor-banner.png";
 import mobileHowToBuyBanner from "../../public/images/how-to-buy-survivor-banner-mobile.png";
-import queenLetterBanner from "../../public/images/survivor-queen-letter-banner-purple.png";
+import queenLetterBanner from "../../public/images/survivor-queen-awino-letter-banner.jpg";
 import mobileQueenLetterBanner from "../../public/images/survivor-queen-letter-banner-purple-mobile.png";
 import {
   ArrowLeftRight,
@@ -535,15 +535,6 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
               </a>
             </div>
 
-            <a
-              href={SURVIVOR_LINKS.uniswap}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-7 py-3 rounded-full btn-luxury-gold font-[family-name:var(--font-cinzel)] text-xs font-extrabold tracking-[0.22em] uppercase inline-flex items-center gap-2"
-            >
-              <span>BUY NOW</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
           </div>
         </div>
       </section>
