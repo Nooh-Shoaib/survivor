@@ -6,8 +6,8 @@ import { motion } from "framer-motion";
 import Image, { getImageProps, type StaticImageData } from "next/image";
 import howToBuyBanner from "../../public/images/how-to-buy-survivor-banner.png";
 import mobileHowToBuyBanner from "../../public/images/how-to-buy-survivor-banner-mobile.png";
-import queenLetterBanner from "../../public/images/survivor-queen-awino-letter-banner.jpg";
-import mobileQueenLetterBanner from "../../public/images/survivor-queen-letter-banner-purple-mobile.png";
+import queenLetterBanner from "../../public/images/survivor-queen-awino-letter-banner.png";
+import mobileQueenLetterBanner from "../../public/images/survivor-queen-awino-letter-banner-mobile.png";
 import {
   ArrowLeftRight,
   ArrowUpRight,

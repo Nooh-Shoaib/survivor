@@ -27,6 +27,7 @@ import { LetterAndEcosystem } from "./components/LetterAndEcosystem";
 import { HowToBuyAndFooter } from "./components/HowToBuyAndFooter";
 import { SiteIntro } from "./components/SiteIntro";
 import "./components/SisterhoodSection.css";
+import "./components/WomenNetworkSection.css";
 
 function ResponsiveBanner({
   desktop,
@@ -160,31 +161,35 @@ export default function Home() {
                 alt="Bullrun Survivor Women’s social network promotes financial empowerment, crypto and blockchain education, and weekly educational sessions on YouTube and Zoom."
               />
               <section className="survivor-woman relative" aria-labelledby="women-network-title">
-                <div className="sisterhood-panel">
-                  <h2 id="women-network-title" className="sisterhood-heading">
-                    Bullrun Survivor Women’s Social Network and Financial Empowerment
+                <div className="sisterhood-panel women-network-panel">
+                  <h2 id="women-network-title" className="women-network-heading">
+                    Bullrun Survivor Women’s{" "}
+                    <span>Social Network and Financial Empowerment</span>
                   </h2>
-                  <div className="space-y-4 font-serif text-base leading-relaxed text-[#fff8ee] sm:text-lg">
-                    <h3 className="font-display text-lg font-bold text-[#fceaa6] sm:text-xl">
-                      Roles and Participation in the Community
-                    </h3>
-                    <p>
-                      Being part of the Survivor Bullrun community means more than being a silent observer.
-                      Members can take on roles like contributor, moderator, or leader. It’s about active
-                      participation: sharing insights, asking questions, or leading a subgroup. There’s a
-                      place for everyone, and every role adds value to the community.
-                    </p>
-                    <p className="border-y border-[#d4af37]/30 py-4 font-semibold text-[#fceaa6]">
-                      We believe that an empowered woman empowers a generation. Knowledge is power and
-                      a key to success. Survivor women are very engaged in community activities.
-                    </p>
-                    <p>
-                      Whether you are a content creator, a community leader, a social media influencer,
-                      or a positive individual who enjoys sharing and educating others about their
-                      experiences, you can take part in the spirit of decentralisation.
-                    </p>
-                    <p className="font-bold text-[#fceaa6]">The Survivor Bullrun community is a movement.</p>
+                  <div className="women-network-content">
+                    <div className="women-network-participation">
+                      <h3>Roles and Participation in the Community</h3>
+                      <p>
+                        Being part of the Survivor Bullrun community means more than being a silent observer.
+                        Members can take on roles like contributor, moderator, or leader. It’s about active
+                        participation: sharing insights, asking questions, or leading a subgroup. There’s a
+                        place for everyone, and every role adds value to the community.
+                      </p>
+                      <p>
+                        Whether you are a content creator, a community leader, a social media influencer,
+                        or a positive individual who enjoys sharing and educating others about their
+                        experiences, you can take part in the spirit of decentralisation.
+                      </p>
+                    </div>
+                    <div className="women-network-belief">
+                      <p><strong>We believe that an empowered woman empowers a generation.</strong></p>
+                      <p>
+                        Knowledge is power and a key to success. Survivor women are very engaged in
+                        community activities.
+                      </p>
+                    </div>
                   </div>
+                  <p className="women-network-closing">The Survivor Bullrun community is a movement.</p>
                 </div>
               </section>
             </>
