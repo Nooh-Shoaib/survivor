@@ -1,12 +1,21 @@
 "use client";
 
-import Image from "next/image";
-import { SURVIVOR_ASSETS } from "../data/survivorContent";
+import Image, { getImageProps } from "next/image";
+import entranceArtwork from "../../public/images/survivor-entrance.png";
+import mobileEntranceArtwork from "../../public/images/survivor-entrance-mobile.png";
 import { useLayoutEffect, useRef } from "react";
 import "./SiteIntro.css";
 
 const INTRO_DURATION = 4200;
 const REVEAL_DURATION = 520;
+const MOBILE_ENTRANCE_MEDIA = "(max-width: 767px)";
+const ENTRANCE_ALT = "Survivor Bullrun Women Token artwork featuring a gold coin and a crowned woman";
+
+const { props: mobileArtwork } = getImageProps({
+  src: mobileEntranceArtwork,
+  alt: ENTRANCE_ALT,
+  sizes: "100vw",
+});
 
 export function SiteIntro() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -55,26 +64,40 @@ export function SiteIntro() {
       data-site-intro
       open
       className="site-intro"
-      aria-labelledby="intro-title"
-      aria-describedby="intro-description"
+      aria-label="Welcome to Survivor"
       onCancel={(event) => {
         event.preventDefault();
         enterSite();
       }}
     >
-      <div className="site-intro-frame" aria-hidden="true">
-        <i /><i /><i /><i />
+      <div className="site-intro-visual">
+        <picture>
+          <source
+            media={MOBILE_ENTRANCE_MEDIA}
+            srcSet={mobileArtwork.srcSet}
+            sizes={mobileArtwork.sizes}
+            width={mobileEntranceArtwork.width}
+            height={mobileEntranceArtwork.height}
+          />
+          <Image
+            src={entranceArtwork}
+            alt={ENTRANCE_ALT}
+            className="site-intro-artwork"
+            sizes="(min-aspect-ratio: 3/2) 150vh, 100vw"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </picture>
+        <svg className="site-intro-ring site-intro-ring--desktop" viewBox="0 0 1536 1024" aria-hidden="true">
+          <circle cx="514" cy="371" r="220" pathLength="100" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <svg className="site-intro-ring site-intro-ring--mobile" viewBox="0 0 864 1821" aria-hidden="true">
+          <circle cx="429" cy="408" r="247" pathLength="100" vectorEffect="non-scaling-stroke" />
+        </svg>
       </div>
-      <div className="site-intro-content">
-        <div className="site-intro-emblem" aria-hidden="true">
-          <picture>
-            <source media="(prefers-reduced-motion: reduce)" srcSet="/images/survivor-logo-still.webp" />
-            <Image src={SURVIVOR_ASSETS.headerLogo} alt="" width={360} height={360} loading="eager" unoptimized />
-          </picture>
-        </div>
-        <h2 id="intro-title" className="site-intro-title">Survivor<span>.ws</span></h2>
-        <p id="intro-description" className="site-intro-subtitle">Home of the Queens</p>
-      </div>
+      <button className="site-intro-enter" type="button" onClick={enterSite}>
+        Enter site
+      </button>
       <div className="site-intro-progress" aria-hidden="true" />
     </dialog>
   );
