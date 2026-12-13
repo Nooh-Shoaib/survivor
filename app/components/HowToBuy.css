@@ -209,9 +209,8 @@
   position: relative;
   padding: clamp(2.75rem, 6vw, 5.5rem) clamp(1.25rem, 6vw, 4rem);
   background:
-    radial-gradient(ellipse at 50% 0%, #55216b 0%, transparent 64%),
-    radial-gradient(ellipse at 50% 100%, #2f1146 0%, transparent 60%),
-    #180822;
+    linear-gradient(rgb(25 6 44 / 65%), rgb(25 6 44 / 80%)),
+    var(--section-background-image) center / cover no-repeat #19062c;
   color: #f9edfa;
 }
 
