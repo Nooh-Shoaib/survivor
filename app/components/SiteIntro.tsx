@@ -1,21 +1,13 @@
 "use client";
 
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import entranceArtwork from "../../public/images/survivor-entrance.png";
-import mobileEntranceArtwork from "../../public/images/survivor-entrance-mobile.png";
 import { useLayoutEffect, useRef } from "react";
 import "./SiteIntro.css";
 
 const INTRO_DURATION = 4200;
 const REVEAL_DURATION = 520;
-const MOBILE_ENTRANCE_MEDIA = "(max-width: 767px)";
-const ENTRANCE_ALT = "Survivor Bullrun Women Token entrance artwork featuring a crowned woman";
-
-const { props: mobileArtwork } = getImageProps({
-  src: mobileEntranceArtwork,
-  alt: ENTRANCE_ALT,
-  sizes: "(min-aspect-ratio: 859/1831) 100vw, 46.91vh",
-});
+const ENTRANCE_ALT = "Five queens welcome you to Survivor.ws, Home of the Queens. Success is all we know.";
 
 export function SiteIntro() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -70,31 +62,14 @@ export function SiteIntro() {
         enterSite();
       }}
     >
-      <div className="site-intro-visual">
-        <picture>
-          <source
-            media={MOBILE_ENTRANCE_MEDIA}
-            srcSet={mobileArtwork.srcSet}
-            sizes={mobileArtwork.sizes}
-            width={mobileEntranceArtwork.width}
-            height={mobileEntranceArtwork.height}
-          />
-          <Image
-            src={entranceArtwork}
-            alt={ENTRANCE_ALT}
-            className="site-intro-artwork"
-            sizes="(min-aspect-ratio: 1672/941) 100vw, 177.69vh"
-            loading="eager"
-            fetchPriority="high"
-          />
-        </picture>
-        <svg className="site-intro-ring site-intro-ring--desktop" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <circle cx="815" cy="221" r="282" pathLength="100" vectorEffect="non-scaling-stroke" />
-        </svg>
-        <svg className="site-intro-ring site-intro-ring--mobile" viewBox="0 0 859 1831" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <circle cx="422" cy="566" r="190" pathLength="100" vectorEffect="non-scaling-stroke" />
-        </svg>
-      </div>
+      <Image
+        src={entranceArtwork}
+        alt={ENTRANCE_ALT}
+        className="site-intro-artwork"
+        sizes="(min-aspect-ratio: 1672/941) 100vw, 177.69dvh"
+        loading="eager"
+        fetchPriority="high"
+      />
       <div className="site-intro-loading" role="status">
         <span>Loading</span>
         <div className="site-intro-progress" aria-hidden="true" />

@@ -154,6 +154,13 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
             className="block h-auto w-full"
           />
         </picture>
+        <a
+          className="htb-banner-buy"
+          href={SURVIVOR_LINKS.uniswap}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Buy Survivor on Uniswap"
+        />
         <code className="htb-banner-address" aria-label={`Survivor contract address: ${CONTRACT_ADDRESS}`}>
           {CONTRACT_ADDRESS}
         </code>

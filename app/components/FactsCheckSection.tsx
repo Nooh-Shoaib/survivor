@@ -1,7 +1,7 @@
 import { SectionFireworks } from "./SectionFireworks";
 import Image from "next/image";
 import { ArrowUpRight, Flame, LockKeyhole, Users } from "lucide-react";
-import survivorPortrait from "../../public/images/newimg.png";
+import survivorPortrait from "../../public/images/survivor-fact-check-portrait.png";
 import {
   CONTRACT_ADDRESS,
   FACT_CHECK_GROUPS,
@@ -49,11 +49,16 @@ export function FactsCheckSection() {
               >
                 Liquidity pool on DEXTools <ArrowUpRight aria-hidden="true" size={16} />
               </a>
-              {LISTING_LINKS.map(({ label, href }) => (
-                <a key={href} className="fact-check-secondary-link" href={href}>
-                  {label} <ArrowUpRight aria-hidden="true" size={16} />
-                </a>
-              ))}
+            </div>
+            <div className="fact-check-listings">
+              <span className="fact-check-listings-label">Listed on <span aria-hidden="true">–</span></span>
+              <div className="fact-check-listing-links">
+                {LISTING_LINKS.map(({ label, href }) => (
+                  <a key={href} className="fact-check-secondary-link" href={href}>
+                    {label}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 

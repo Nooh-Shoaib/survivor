@@ -63,7 +63,8 @@
   flex-shrink: 0;
 }
 
-.fact-check-links a:focus-visible {
+.fact-check-links a:focus-visible,
+.fact-check-listing-links a:focus-visible {
   outline: 2px solid #ffe8b9;
   outline-offset: 4px;
 }
@@ -88,6 +89,49 @@
 .fact-check-secondary-link:hover {
   color: #fff2d3;
   text-decoration-color: currentColor;
+}
+
+.fact-check-listings,
+.fact-check-listing-links {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.fact-check-listings {
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.fact-check-listings-label {
+  color: #fff2d3;
+}
+
+.fact-check-listing-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.fact-check-listing-links a + a {
+  border-inline-start: 2px solid #b68e59;
+  padding-inline-start: 0.65rem;
+}
+
+@media (max-width: 359px) {
+  .fact-check-listing-links {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 0 0.35rem;
+  }
+
+  .fact-check-listing-links a + a {
+    padding-inline-start: 0.35rem;
+  }
 }
 
 .fact-check-artwork {
