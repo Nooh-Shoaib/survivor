@@ -281,7 +281,7 @@
 
 .survivor-mission-closing {
   margin: 0;
-  padding: clamp(1rem, 2vw, 1.5rem);
+  padding: clamp(1rem, 2vw, 1.5rem) clamp(1rem, 6vw, 6rem);
   border-block: 1px solid #e6bc7959;
   background: linear-gradient(90deg, transparent, #4f226b95, transparent);
   color: #fce4ad;
