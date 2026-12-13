@@ -106,8 +106,10 @@ export const ABOUT_BULLRUN_COPY =
   "In the blockchain industry, gender continues to be apparent, where women’s involvement and representation are noticeably lower compared to men. Being analyzed, studies consistently show that women are underrepresented in blockchain and cryptocurrency in general.";
 
 export const MISSION_PARAGRAPHS = [
-  "BULLRUN intends to bridge the gender gap in the blockchain. Our mission is to bring financial inclusion and economic empowerment to women globally. This will have a strong impact on reducing poverty, increasing education, and overall development of global women's communities.",
-  "This is apparent because improving gender economic equality leads to remarkable communal growth and development. The SURVIVOR token was purposely developed to serve as the first community token exclusively dedicated in Honor to all women in the crypto industry.",
+  "SURVIVOR. is driven by a bold vision: to bridge the gender gap in the blockchain industry and create meaningful opportunities for women worldwide.",
+  "Our mission is to advance financial inclusion and economic empowerment by equipping women with access to decentralized technologies, digital assets, and wealth-building tools. Through this, we aim to unlock new pathways to independence, leadership, and long-term prosperity.",
+  "We believe that empowering women in blockchain creates a ripple effect—reducing poverty, expanding access to education, and accelerating sustainable development across global communities.",
+  "SURVIVOR is more than a token.\nIt is a movement to elevate women as innovators, leaders, and key contributors in the future of finance.",
 ] as const;
 
 export const POSSIBILITARIAN_LINES = [

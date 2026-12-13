@@ -32,15 +32,14 @@
   overflow-wrap: anywhere;
 }
 
-/* Desktop: three buttons laid over the empty purple pills in the artwork
-   (pills centred at ~26.3%, 49.1%, 71.8% across, ~83.5% down). */
+/* Align the buttons with the three purple frames in each banner. */
 .queens-hero-actions {
   display: contents;
 }
 
 .queens-hero-btn {
   position: absolute;
-  top: 83.5%;
+  top: 83.9%;
   width: 16.4%;
   height: 6.6%;
   transform: translate(-50%, -50%);
@@ -74,7 +73,7 @@
 }
 
 .queens-hero-btn--buy {
-  left: 26.3%;
+  left: 26.6%;
   color: #ffd54a;
 }
 
@@ -94,7 +93,7 @@
 }
 
 .queens-hero-btn--dextools {
-  left: 71.8%;
+  left: 72%;
   color: #ffffff;
   text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 229, 255, 0.75);
 }
@@ -104,13 +103,11 @@
   text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 229, 255, 0.95);
 }
 
-/* Phones: a portrait artwork is shown, with its own three empty pills
-   (centred at ~21.9%, 49.7%, 78.1% across, ~65.1% down). */
 @media (max-width: 767px) {
   .queens-hero-btn {
-    top: 65.1%;
-    width: 24%;
-    height: 4.6%;
+    top: 63.8%;
+    width: 22%;
+    height: 4.1%;
     padding: 0 0.2em;
     font-size: clamp(0.5rem, 2.35cqw, 0.95rem);
     letter-spacing: 0.03em;
@@ -120,15 +117,15 @@
   }
 
   .queens-hero-btn--buy {
-    left: 21.9%;
+    left: 21.5%;
   }
 
   .queens-hero-btn--copy {
-    left: 49.7%;
+    left: 49.6%;
   }
 
   .queens-hero-btn--dextools {
-    left: 78.1%;
+    left: 78%;
   }
 
   .queens-hero-copy-error {

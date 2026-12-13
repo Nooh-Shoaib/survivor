@@ -37,7 +37,7 @@ export function LetterAndEcosystem() {
       <picture className="relative block border-b border-[#d4af37]/30">
         <source
           media="(max-width: 767px)"
-          srcSet={mobileEcosystemBannerProps.srcSet}
+          srcSet={mobileEcosystemBannerProps.srcSet ?? mobileEcosystemBannerProps.src}
           sizes={mobileEcosystemBannerProps.sizes}
           width={mobileEcosystemBanner.width}
           height={mobileEcosystemBanner.height}

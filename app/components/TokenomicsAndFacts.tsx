@@ -248,7 +248,7 @@ export function TokenomicsSection({ afterSupply }: { afterSupply?: ReactNode }) 
             <picture className="block w-full bg-[#060914]">
               <source
                 media="(max-width: 767px)"
-                srcSet={mobileSecurityImage.srcSet}
+                srcSet={mobileSecurityImage.srcSet ?? mobileSecurityImage.src}
                 sizes={mobileSecurityImage.sizes}
                 width={mobileSecurityShowcase.width}
                 height={mobileSecurityShowcase.height}

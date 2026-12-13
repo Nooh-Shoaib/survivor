@@ -66,7 +66,7 @@ export function HeroSection() {
         <picture>
           <source
             media="(max-width: 767px)"
-            srcSet={mobileHeroProps.srcSet}
+            srcSet={mobileHeroProps.srcSet ?? mobileHeroProps.src}
             sizes={mobileHeroProps.sizes}
             width={welcomeHeroMobile.width}
             height={welcomeHeroMobile.height}

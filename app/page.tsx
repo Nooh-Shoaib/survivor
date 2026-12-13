@@ -50,16 +50,16 @@ function ResponsiveBanner({
     sizes,
     className: "block h-auto w-full",
   });
-  const mobileSrcSet = mobile
-    ? getImageProps({ src: mobile, alt, sizes }).props.srcSet
+  const mobileProps = mobile
+    ? getImageProps({ src: mobile, alt, sizes }).props
     : undefined;
 
   return (
     <picture className="home-banner relative block">
-      {mobile && mobileSrcSet && (
+      {mobile && mobileProps && (
         <source
           media="(max-width: 620px)"
-          srcSet={mobileSrcSet}
+          srcSet={mobileProps.srcSet ?? mobileProps.src}
           sizes={sizes}
           width={mobile.width}
           height={mobile.height}

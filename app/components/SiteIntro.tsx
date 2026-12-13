@@ -71,7 +71,7 @@ export function SiteIntro() {
       <picture>
         <source
           media="(max-width: 767px) and (orientation: portrait)"
-          srcSet={mobileArtwork.srcSet}
+          srcSet={mobileArtwork.srcSet ?? mobileArtwork.src}
           sizes={mobileArtwork.sizes}
           width={mobileEntranceArtwork.width}
           height={mobileEntranceArtwork.height}

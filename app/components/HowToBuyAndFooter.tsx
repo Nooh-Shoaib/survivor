@@ -33,6 +33,7 @@ import {
   CONTRACT_ADDRESS,
   DISCLAIMER_TEXT,
   HOW_TO_BUY_STEPS,
+  MISSION_PARAGRAPHS,
   SURVIVOR_ASSETS,
   SURVIVOR_LINKS,
 } from "../data/survivorContent";
@@ -41,6 +42,8 @@ import "./HowToBuy.css";
 
 const howToBuyBannerAlt =
   "How to buy Survivor Token. Get a wallet, fund it with ETH, connect to Uniswap, and swap ETH for SURVIVOR.";
+
+const [missionIntro, missionDetails, missionImpact, missionClosing] = MISSION_PARAGRAPHS;
 
 const { props: mobileHowToBuyBannerProps } = getImageProps({
   src: mobileHowToBuyBanner,
@@ -64,16 +67,16 @@ function ResponsiveBanner({
     sizes,
     className: "block h-auto w-full",
   });
-  const mobileSrcSet = mobile
-    ? getImageProps({ src: mobile, alt, sizes }).props.srcSet
+  const mobileProps = mobile
+    ? getImageProps({ src: mobile, alt, sizes }).props
     : undefined;
 
   return (
     <picture className="home-banner relative block">
-      {mobile && mobileSrcSet && (
+      {mobile && mobileProps && (
         <source
           media="(max-width: 620px)"
-          srcSet={mobileSrcSet}
+          srcSet={mobileProps.srcSet ?? mobileProps.src}
           sizes={sizes}
           width={mobile.width}
           height={mobile.height}
@@ -143,7 +146,7 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
         <picture className="block">
           <source
             media="(max-width: 620px)"
-            srcSet={mobileHowToBuyBannerProps.srcSet}
+            srcSet={mobileHowToBuyBannerProps.srcSet ?? mobileHowToBuyBannerProps.src}
             sizes={mobileHowToBuyBannerProps.sizes}
             width={mobileHowToBuyBanner.width}
             height={mobileHowToBuyBanner.height}
@@ -484,6 +487,23 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
         alt="A queen sits beside a golden bull. She remembered who she was and the game changed."
       />
 
+      <section className="survivor-mission" aria-labelledby="survivor-mission-title">
+        <div className="survivor-mission-inner">
+          <header className="survivor-mission-heading">
+            <h2 id="survivor-mission-title">
+              <span>SURVIVOR WOMEN TOKEN</span>
+              Mission &amp; Purpose
+            </h2>
+            <p>{missionIntro}</p>
+          </header>
+          <div className="survivor-mission-copy">
+            <p>{missionDetails}</p>
+            <p>{missionImpact}</p>
+          </div>
+          <p className="survivor-mission-closing">{missionClosing}</p>
+        </div>
+      </section>
+
       <div className="end-group relative">
         <SectionFireworks />
       <section className="disclaimer-banner relative" aria-label="Disclaimer">
@@ -535,22 +555,6 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
                 className="w-11 h-11 rounded-full border border-[#d4af37]/40 bg-[#0c0b10] flex items-center justify-center text-[#fceaa6] hover:bg-[#d4af37] hover:text-[#050507] transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.12)]"
               >
                 <YoutubeBrandIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={SURVIVOR_LINKS.blockspot}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="SURVIVOR on Blockspot"
-                title="Blockspot Listing"
-                className="w-11 h-11 rounded-full border border-[#d4af37]/40 bg-[#0c0b10] flex items-center justify-center text-[#fceaa6] hover:bg-[#d4af37] hover:text-[#050507] transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.12)]"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={SURVIVOR_ASSETS.blockspotLogo}
-                  alt=""
-                  aria-hidden="true"
-                  className="h-4 w-auto"
-                />
               </a>
               <a
                 href={SURVIVOR_LINKS.email}
