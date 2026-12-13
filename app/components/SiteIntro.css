@@ -1,5 +1,5 @@
 .site-intro {
-  --intro-controls-height: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  --intro-backdrop-image: url("/images/survivor-entrance.png");
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -25,8 +25,16 @@
 
 .site-intro-visual {
   position: absolute;
-  inset: 0 0 var(--intro-controls-height);
+  inset: 0;
   animation: site-intro-arrive 780ms cubic-bezier(0.2, 0.75, 0.28, 1) both;
+}
+
+.site-intro-visual::before {
+  position: absolute;
+  inset: -2rem;
+  background: var(--intro-backdrop-image) center / cover no-repeat;
+  filter: blur(1.5rem) brightness(0.6);
+  content: "";
 }
 
 .site-intro-visual picture {
@@ -64,6 +72,10 @@
 }
 
 @media (max-width: 767px) {
+  .site-intro {
+    --intro-backdrop-image: url("/images/survivor-entrance-mobile.png");
+  }
+
   .site-intro-ring--desktop {
     display: none;
   }
@@ -102,6 +114,14 @@
 .site-intro-enter:focus-visible {
   outline: 1px solid #fff0bc;
   outline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .site-intro-enter {
+    right: max(1.25rem, env(safe-area-inset-right));
+    left: auto;
+    transform: none;
+  }
 }
 
 .site-intro-progress {
