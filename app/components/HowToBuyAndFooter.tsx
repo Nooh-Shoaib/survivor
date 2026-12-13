@@ -9,6 +9,7 @@ import mobileHowToBuyBanner from "../../public/images/how-to-buy-survivor-banner
 import queenLetterBanner from "../../public/images/survivor-queen-awino-letter-banner.png";
 import mobileQueenLetterBanner from "../../public/images/survivor-queen-awino-letter-banner-mobile.png";
 import sheChangedTheGameBanner from "../../public/images/she-changed-the-game-banner.png";
+import mobileSheChangedTheGameBanner from "../../public/images/she-remembered-banner-mobile.png";
 import disclaimerBanner from "../../public/images/survivor-disclaimer-banner.png";
 import mobileDisclaimerBanner from "../../public/images/survivor-disclaimer-banner-mobile.png";
 import {
@@ -479,7 +480,8 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
       <SectionTitleStrip title="SHE CHANGED THE GAME" />
       <ResponsiveBanner
         desktop={sheChangedTheGameBanner}
-        alt="She remembered who she was and the game changed. When a woman knows her worth, no challenge can stop her, no dream is too big, and no game is ever the same again."
+        mobile={mobileSheChangedTheGameBanner}
+        alt="A queen sits beside a golden bull. She remembered who she was and the game changed."
       />
 
       <div className="end-group relative">
