@@ -9,7 +9,7 @@ import "./SiteIntro.css";
 const INTRO_DURATION = 4200;
 const REVEAL_DURATION = 520;
 const MOBILE_ENTRANCE_MEDIA = "(max-width: 767px)";
-const ENTRANCE_ALT = "Survivor Bullrun Women Token artwork featuring a gold coin and a crowned woman";
+const ENTRANCE_ALT = "Survivor Bullrun Women Token entrance artwork featuring a crowned woman";
 
 const { props: mobileArtwork } = getImageProps({
   src: mobileEntranceArtwork,
@@ -83,13 +83,13 @@ export function SiteIntro() {
             src={entranceArtwork}
             alt={ENTRANCE_ALT}
             className="site-intro-artwork"
-            sizes="(min-aspect-ratio: 3/2) 100vw, 150vh"
+            sizes="(min-aspect-ratio: 1672/941) 100vw, 177.69vh"
             loading="eager"
             fetchPriority="high"
           />
         </picture>
-        <svg className="site-intro-ring site-intro-ring--desktop" viewBox="0 0 1536 1024" aria-hidden="true">
-          <circle cx="524" cy="366" r="222" pathLength="100" vectorEffect="non-scaling-stroke" />
+        <svg className="site-intro-ring site-intro-ring--desktop" viewBox="0 0 1672 941" aria-hidden="true">
+          <circle cx="815" cy="221" r="282" pathLength="100" vectorEffect="non-scaling-stroke" />
         </svg>
         <svg className="site-intro-ring site-intro-ring--mobile" viewBox="0 0 864 1821" aria-hidden="true">
           <circle cx="432" cy="476" r="217" pathLength="100" vectorEffect="non-scaling-stroke" />

@@ -23,8 +23,8 @@
 }
 
 .site-intro-visual {
-  --artwork-ratio: 1.5;
-  --artwork-position-y: 28%;
+  --artwork-ratio: calc(1672 / 941);
+  --artwork-position-y: 65%;
   position: absolute;
   top: var(--artwork-position-y);
   left: 50%;
