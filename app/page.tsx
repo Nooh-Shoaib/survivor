@@ -118,8 +118,8 @@ export default function Home() {
         </section>
         <SectionTitleStrip
           id="survivor-woman-strength-title"
-          className="survivor-woman-title-strip survivor-woman-strength-title-strip"
-          title={"A SURVIVOR WOMAN IS A SYMBOL OF STRENGTH,\nRESILIENCE, COURAGE AND TRANSFORMATION"}
+          className="survivor-woman-title-strip kw-title-wrap"
+          title="A SURVIVOR WOMAN IS A SYMBOL OF STRENGTH, RESILIENCE, COURAGE AND TRANSFORMATION"
         />
         <ResponsiveBanner
           desktop={bullrunWhalesQueensBanner}

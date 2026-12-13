@@ -14,7 +14,7 @@ const ENTRANCE_ALT = "Survivor Bullrun Women Token entrance artwork featuring a 
 const { props: mobileArtwork } = getImageProps({
   src: mobileEntranceArtwork,
   alt: ENTRANCE_ALT,
-  sizes: "(min-aspect-ratio: 864/1821) 100vw, 47.45vh",
+  sizes: "(min-aspect-ratio: 859/1831) 100vw, 46.91vh",
 });
 
 export function SiteIntro() {
@@ -91,8 +91,8 @@ export function SiteIntro() {
         <svg className="site-intro-ring site-intro-ring--desktop" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
           <circle cx="815" cy="221" r="282" pathLength="100" vectorEffect="non-scaling-stroke" />
         </svg>
-        <svg className="site-intro-ring site-intro-ring--mobile" viewBox="0 0 864 1821" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <circle cx="432" cy="476" r="217" pathLength="100" vectorEffect="non-scaling-stroke" />
+        <svg className="site-intro-ring site-intro-ring--mobile" viewBox="0 0 859 1831" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="422" cy="566" r="190" pathLength="100" vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
       <div className="site-intro-loading" role="status">

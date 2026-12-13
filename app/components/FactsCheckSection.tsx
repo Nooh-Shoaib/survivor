@@ -5,6 +5,7 @@ import survivorPortrait from "../../public/images/newimg.png";
 import {
   CONTRACT_ADDRESS,
   FACT_CHECK_GROUPS,
+  LISTING_LINKS,
   SURVIVOR_LINKS,
 } from "../data/survivorContent";
 import { SectionTitleStrip } from "./MotionPrimitives";
@@ -48,6 +49,11 @@ export function FactsCheckSection() {
               >
                 Liquidity pool on DEXTools <ArrowUpRight aria-hidden="true" size={16} />
               </a>
+              {LISTING_LINKS.map(({ label, href }) => (
+                <a key={href} className="fact-check-secondary-link" href={href}>
+                  {label} <ArrowUpRight aria-hidden="true" size={16} />
+                </a>
+              ))}
             </div>
           </div>
 

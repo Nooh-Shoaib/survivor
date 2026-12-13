@@ -841,6 +841,8 @@ main .htb-concierge-card a.btn-luxury-gold {
 .kw-title-strip.kw-title-wrap .kw-title-heading {
   max-width: 34ch;
   font-size: clamp(16px, 3.2vw, 44px);
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .survivor-woman {
@@ -865,12 +867,6 @@ main .htb-concierge-card a.btn-luxury-gold {
 
 .kw-title-strip.survivor-woman-title-strip .kw-title-heading {
   animation: none;
-}
-
-main .kw-title-strip.survivor-woman-title-strip.survivor-woman-strength-title-strip .kw-title-heading {
-  max-width: none;
-  font-size: min(2.9vw, 54px);
-  white-space: pre;
 }
 
 @media (forced-colors: none) {
