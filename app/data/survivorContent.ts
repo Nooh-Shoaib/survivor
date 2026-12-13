@@ -39,7 +39,7 @@ export const SURVIVOR_ASSETS = {
   howToBuyBackground: "https://survivor.ws/images/gold-2.jpeg",
   metamaskIcon: "/images/2048px-MetaMask_Fox.svg.png",
   uniswapIcon: "/images/1026px-Uniswap_Logo.svg.png",
-  blockspotLogo: "https://blockspot.io/resources/brand/icons/full-color/icon-full-color.svg",
+  blockspotLogo: "/images/blockspot-mark.png",
 } as const;
 
 export const SURVIVOR_LINKS = {
@@ -66,8 +66,8 @@ export const NAV_LINKS = [
 ] as const;
 
 export const LISTING_LINKS = [
-  { label: "Blockspot", href: SURVIVOR_LINKS.blockspot },
-  { label: "Coinranking", href: SURVIVOR_LINKS.coinranking },
+  { label: "Blockspot", href: SURVIVOR_LINKS.blockspot, logo: SURVIVOR_ASSETS.blockspotLogo },
+  { label: "Coinranking", href: SURVIVOR_LINKS.coinranking, logo: "/images/coinranking-mark.png" },
 ] as const;
 
 export const TOKEN_DEDICATION_LINES = [

@@ -5,11 +5,11 @@
 
 .htb-banner-address {
   position: absolute;
-  inset: 89.3% 7.5% 4.4% 49%;
+  inset: 89.1% 7.5% 4.8% 49%;
   display: grid;
   place-items: center;
   color: #210a25;
-  font: 700 1.55cqw / 1 var(--font-mono), monospace;
+  font: 700 1.2cqw / 1 var(--font-mono), monospace;
   white-space: nowrap;
   user-select: all;
 }
@@ -17,15 +17,15 @@
 .htb-banner-buy {
   position: absolute;
   z-index: 21;
-  inset: 83.1% 53.3% 2.7% 20%;
+  inset: 82.2% 52.9% 2.4% 19.5%;
   border-radius: 999px;
 }
 
 .htb-banner-copy {
   position: absolute;
   z-index: 21;
-  top: 91.5%;
-  left: 95.6%;
+  top: 91.1%;
+  left: 95.7%;
   width: max(4.2%, 24px);
   height: max(8.2%, 24px);
   transform: translate(-50%, -50%);
@@ -57,7 +57,7 @@
 
   .htb-banner-address {
     inset: 91.2% 15.7% 4.4% 8.8%;
-    font-size: 2.75cqw;
+    font-size: 2.25cqw;
   }
 
   .htb-banner-copy {
@@ -245,7 +245,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 130px;
+  height: clamp(3.5rem, 5vw, 4rem);
   pointer-events: none;
   overflow: hidden;
   z-index: 1;

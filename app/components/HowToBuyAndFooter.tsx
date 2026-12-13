@@ -492,8 +492,8 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
       </section>
 
       {/* BRAND + SOCIALS */}
-      <section className="relative pt-12 pb-2 sm:pt-16 sm:pb-3 px-4 sm:px-6 lg:px-8 bg-[#050507]">
-        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center justify-center gap-6 text-center">
+      <section className="relative pt-6 sm:pt-8 px-4 sm:px-6 lg:px-8 bg-[#050507]">
+        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center justify-center gap-4 text-center">
           <a href="#home" aria-label="SURVIVOR Home" className="flex flex-col items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -564,24 +564,10 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
       </section>
 
       {/* LUXURY FOOTER */}
-      <footer className="relative overflow-hidden pt-12 pb-32 px-4 sm:px-6 lg:px-8 bg-[#050507]">
-        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center justify-center gap-6 text-center">
-
-          <div className="text-center">
-            <p className="font-[family-name:var(--font-lora)] text-sm sm:text-base text-[#cfc6b2]">
-              © 2026 By SURVIVORS. All Rights Reserved.
-            </p>
-            <a
-              href={SURVIVOR_LINKS.blockspot}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-2 inline-flex items-center gap-1.5 font-[family-name:var(--font-cinzel)] text-[11px] font-bold tracking-[0.22em] uppercase text-[#f2ce98] hover:text-[#fceaa6] transition-colors"
-            >
-              <span>View on Blockspot</span>
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
+      <footer className="relative overflow-hidden pt-3 pb-12 sm:pt-4 sm:pb-14 px-4 sm:px-6 lg:px-8 bg-[#050507]">
+        <p className="relative z-10 text-center font-[family-name:var(--font-lora)] text-sm sm:text-base text-[#cfc6b2]">
+          © 2026 By SURVIVORS. All Rights Reserved.
+        </p>
 
         {/* Two opposing golden waves: opposite phase and direction, seamless loops */}
         <div className="footer-waves" aria-hidden="true">

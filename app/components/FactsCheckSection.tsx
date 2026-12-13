@@ -17,6 +17,36 @@ const groupIcons = {
   community: Users,
 };
 
+function PlatformLink({
+  label,
+  href,
+  logo,
+  detail,
+  featured = false,
+}: {
+  label: string;
+  href: string;
+  logo: string;
+  detail?: string;
+  featured?: boolean;
+}) {
+  return (
+    <a
+      className={featured ? "fact-check-platform fact-check-platform-featured" : "fact-check-platform"}
+      href={href}
+    >
+      <span className="fact-check-platform-icon">
+        <Image src={logo} alt="" width={28} height={28} unoptimized />
+      </span>
+      <span>
+        <span className="fact-check-platform-name">{label}</span>
+        {detail && <span className="fact-check-platform-detail">{detail}</span>}
+      </span>
+      <ArrowUpRight aria-hidden="true" size={17} />
+    </a>
+  );
+}
+
 export function FactsCheckSection() {
   return (
     <section
@@ -33,32 +63,28 @@ export function FactsCheckSection() {
       <div className="fact-check-container">
         <div className="fact-check-hero">
           <div className="fact-check-intro">
-            <p className="fact-check-description">
-              What SURVIVOR reports about its launch, liquidity, and token mechanics.
-            </p>
-            <div className="fact-check-links">
-              <a
-                className="fact-check-primary-link"
-                href={`https://etherscan.io/token/${CONTRACT_ADDRESS}`}
-              >
-                Contract on Etherscan <ArrowUpRight aria-hidden="true" size={16} />
-              </a>
-              <a
-                className="fact-check-secondary-link"
-                href={SURVIVOR_LINKS.dextools}
-              >
-                Liquidity pool on DEXTools <ArrowUpRight aria-hidden="true" size={16} />
-              </a>
+            <h3 className="fact-check-listings-title">
+              SURVIVOR.WS <span>LISTED ON</span>
+            </h3>
+            <div className="fact-check-listing-links">
+              {LISTING_LINKS.map((listing) => (
+                <PlatformLink key={listing.href} {...listing} />
+              ))}
             </div>
-            <div className="fact-check-listings">
-              <span className="fact-check-listings-label">Listed on <span aria-hidden="true">–</span></span>
-              <div className="fact-check-listing-links">
-                {LISTING_LINKS.map(({ label, href }) => (
-                  <a key={href} className="fact-check-secondary-link" href={href}>
-                    {label}
-                  </a>
-                ))}
-              </div>
+            <div className="fact-check-tool-links">
+              <PlatformLink
+                label="Etherscan"
+                detail="Token contract"
+                logo="/images/etherscan-mark.svg"
+                href={`https://etherscan.io/token/${CONTRACT_ADDRESS}`}
+                featured
+              />
+              <PlatformLink
+                label="DEXTools"
+                detail="Liquidity pool"
+                logo="/images/dextools-mark.png"
+                href={SURVIVOR_LINKS.dextools}
+              />
             </div>
           </div>
 
@@ -72,6 +98,9 @@ export function FactsCheckSection() {
           </div>
         </div>
 
+        <p className="fact-check-description">
+          What SURVIVOR reports about its launch, liquidity, and token mechanics.
+        </p>
         <div className="fact-check-groups">
           {FACT_CHECK_GROUPS.map(({ id, title, value, detail, claims }) => {
             const Icon = groupIcons[id];
