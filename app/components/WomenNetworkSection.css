@@ -53,9 +53,12 @@
 }
 
 .women-network-belief strong {
+  display: block;
   color: var(--gold-light);
-  font-size: clamp(1.125rem, 2vw, 1.4rem);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
   line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .women-network-closing {

@@ -5,8 +5,8 @@ import survivorWomanBanner from "../public/images/who-is-a-survivor-woman-purple
 import mobileSurvivorWomanBanner from "../public/images/who-is-a-survivor-woman-purple-banner-mobile.png";
 import bullrunWhalesQueensBanner from "../public/images/bullrun-whales-queens-banner.png";
 import mobileBullrunWhalesQueensBanner from "../public/images/bullrun-whales-queens-banner-mobile.png";
-import financialIndependenceBanner from "../public/images/survivor-financial-independence-blue-gold-banner.png";
-import mobileFinancialIndependenceBanner from "../public/images/survivor-financial-independence-blue-gold-banner-mobile.png";
+import sheRememberedBanner from "../public/images/she-remembered-banner.png";
+import mobileSheRememberedBanner from "../public/images/she-remembered-banner-mobile.png";
 import welcomeBanner from "../public/images/survivor-queens-welcome-banner.png";
 import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner-mobile.png";
 import narrativeBanner from "../public/images/survivor-changing-the-narrative-purple-banner.png";
@@ -16,6 +16,7 @@ import mobileTokenomicsBanner from "../public/images/survivor-tokenomics-blue-go
 import womenNetworkBanner from "../public/images/survivor-women-network-movement-banner-desktop.png";
 import mobileWomenNetworkBanner from "../public/images/survivor-women-network-movement-banner-mobile.png";
 import womenCommunityParticipationBanner from "../public/images/survivor-women-community-participation-banner.png";
+import mobileWomenCommunityParticipationBanner from "../public/images/survivor-women-community-participation-banner-mobile.png";
 import { LuxuryAtmosphere } from "./components/LuxuryAtmosphere";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
@@ -92,6 +93,15 @@ export default function Home() {
           mobile={mobileSurvivorWomanBanner}
           alt="Who is a Survivor Woman? Her journey takes her through pain, struggle, healing, recovery, and growth. Her journey is not defined by comfort, but by the battles she overcame."
         />
+        <SectionTitleStrip
+          className="kw-title-wrap"
+          title="SHE REMEMBER WHO SHE WAS AND THE GAME CHANGED"
+        />
+        <ResponsiveBanner
+          desktop={sheRememberedBanner}
+          mobile={mobileSheRememberedBanner}
+          alt="She remembered who she was and the game changed. When a woman knows her worth, she rises, leads, and creates a legacy. Know your power. Own your future."
+        />
         <section className="survivor-woman relative" aria-label="The Survivor Woman’s journey">
           <div className="survivor-woman-panel">
             <ul className="survivor-woman-lines" role="list">
@@ -131,9 +141,9 @@ export default function Home() {
           </div>
         </section>
         <ResponsiveBanner
-          desktop={financialIndependenceBanner}
-          mobile={mobileFinancialIndependenceBanner}
-          alt="For women, financial independence is a matter of necessity. Women gather by the waterfront above Survivor, BRL, and Ethereum gold coins."
+          desktop={narrativeBanner}
+          mobile={mobileNarrativeBanner}
+          alt="Women are changing the narrative. Independent, educated, financially empowered and globally united."
         />
         <SurvivorMovement />
         <ResponsiveBanner
@@ -142,11 +152,6 @@ export default function Home() {
           alt="Seven women in gold-trimmed attire. Survivor Queens are educated, informed and empowered."
         />
         <ChangingTheNarrative />
-        <ResponsiveBanner
-          desktop={narrativeBanner}
-          mobile={mobileNarrativeBanner}
-          alt="Women are changing the narrative. Independent, educated, financially empowered and globally united."
-        />
         <FactsCheckSection />
         <LetterAndEcosystem />
         <HowToBuyAndFooter
@@ -187,7 +192,7 @@ export default function Home() {
                     <div className="women-network-belief">
                       <p><strong>WE BELIEVE THAT AN EMPOWERED WOMAN EMPOWERS A GENERATION.</strong></p>
                       <p>
-                        KNOWLEDGE IS POWER/ AND A KEY TO SUCCESS. SURVIVOR WOMEN ARE VERY ENGAGED IN
+                        KNOWLEDGE IS POWER AND A KEY TO SUCCESS. SURVIVOR WOMEN ARE VERY ENGAGED IN
                         THE COMMUNITY ACTIVITIES.
                       </p>
                     </div>
@@ -197,6 +202,7 @@ export default function Home() {
               </section>
               <ResponsiveBanner
                 desktop={womenCommunityParticipationBanner}
+                mobile={mobileWomenCommunityParticipationBanner}
                 alt="Roles and participation in the Bullrun Survivor Women community. Members can share insights, ask questions, and participate as contributors, moderators, or leaders."
               />
             </>

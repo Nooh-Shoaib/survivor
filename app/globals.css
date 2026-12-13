@@ -830,12 +830,17 @@ main .htb-concierge-card a.btn-luxury-gold {
 
 /* Equal title strips on desktop: every full-width title on one line, same size and height */
 @media (min-width: 701px) {
-  main .kw-title-strip:not(.kw-title-card):not(.dedication-card-title) .kw-title-heading {
+  main .kw-title-strip:not(.kw-title-card):not(.dedication-card-title):not(.kw-title-wrap) .kw-title-heading {
     max-width: none;
     font-size: clamp(20px, 2.9vw, 54px);
     white-space: nowrap;
     text-wrap: nowrap;
   }
+}
+
+.kw-title-strip.kw-title-wrap .kw-title-heading {
+  max-width: 34ch;
+  font-size: clamp(16px, 3.2vw, 44px);
 }
 
 .survivor-woman {
@@ -957,6 +962,12 @@ main .kw-title-strip.survivor-woman-title-strip.survivor-woman-strength-title-st
   --section-background-image:
     linear-gradient(rgb(17 5 30 / 38%), rgb(17 5 30 / 38%)),
     url("/images/bright-purple-gold-coin-background.png");
+}
+
+@media (max-width: 767px) {
+  .home-section-stack > .end-group {
+    --section-background-image: url("/images/purple-gold-coin-background.png");
+  }
 }
 
 main.home-section-stack > section.dedication-section,
