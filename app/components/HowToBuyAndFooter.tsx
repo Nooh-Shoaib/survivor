@@ -484,7 +484,14 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
 
       <div className="end-group relative">
         <SectionFireworks />
-      {/* BRAND + SOCIALS — ABOVE DISCLAIMER */}
+      <section className="disclaimer-banner relative" aria-label="Disclaimer">
+        <ResponsiveBanner desktop={disclaimerBanner} mobile={mobileDisclaimerBanner} alt="" />
+        <div className="disclaimer-banner-copy">
+          <p>{DISCLAIMER_TEXT}</p>
+        </div>
+      </section>
+
+      {/* BRAND + SOCIALS */}
       <section className="relative pt-12 pb-2 sm:pt-16 sm:pb-3 px-4 sm:px-6 lg:px-8 bg-[#050507]">
         <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center justify-center gap-6 text-center">
           <a href="#home" aria-label="SURVIVOR Home" className="flex flex-col items-center gap-2">
@@ -553,13 +560,6 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
             </div>
 
           </div>
-        </div>
-      </section>
-
-      <section className="disclaimer-banner relative" aria-label="Disclaimer">
-        <ResponsiveBanner desktop={disclaimerBanner} mobile={mobileDisclaimerBanner} alt="" />
-        <div className="disclaimer-banner-copy">
-          <p>{DISCLAIMER_TEXT}</p>
         </div>
       </section>
 

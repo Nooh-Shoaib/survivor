@@ -11,6 +11,8 @@ import welcomeBanner from "../public/images/survivor-queens-welcome-banner.png";
 import mobileWelcomeBanner from "../public/images/survivor-queens-welcome-banner-mobile.png";
 import narrativeBanner from "../public/images/survivor-changing-the-narrative-purple-banner.png";
 import mobileNarrativeBanner from "../public/images/survivor-changing-the-narrative-purple-banner-mobile.png";
+import survivorQueenNarrativeBanner from "../public/images/survivor-queen-narrative-banner.png";
+import mobileSurvivorQueenNarrativeBanner from "../public/images/survivor-queen-narrative-banner-mobile.png";
 import tokenomicsBanner from "../public/images/survivor-tokenomics-purple-gold-banner.png";
 import mobileTokenomicsBanner from "../public/images/survivor-tokenomics-purple-gold-banner-mobile.png";
 import womenNetworkBanner from "../public/images/survivor-women-network-movement-banner-desktop.png";
@@ -152,6 +154,11 @@ export default function Home() {
           alt="Seven women in gold-trimmed attire. Survivor Queens are educated, informed and empowered."
         />
         <ChangingTheNarrative />
+        <ResponsiveBanner
+          desktop={survivorQueenNarrativeBanner}
+          mobile={mobileSurvivorQueenNarrativeBanner}
+          alt="A Survivor Woman is a symbol of strength, resilience, courage, and transformation. She rises in the face of adversity, adapts when circumstances change, perseveres when others give up, endures storms designed to break her, and continues to thrive. Her journey is defined by the battles she overcame. Survivor Queen."
+        />
         <FactsCheckSection />
         <LetterAndEcosystem />
         <HowToBuyAndFooter

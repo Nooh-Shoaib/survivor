@@ -1,13 +1,19 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import entranceArtwork from "../../public/images/survivor-entrance.png";
+import mobileEntranceArtwork from "../../public/images/survivor-entrance-mobile.png";
 import { useLayoutEffect, useRef } from "react";
 import "./SiteIntro.css";
 
 const INTRO_DURATION = 4200;
 const REVEAL_DURATION = 520;
-const ENTRANCE_ALT = "Five queens welcome you to Survivor.ws, Home of the Queens. Success is all we know.";
+const ENTRANCE_ALT = "Bullrun Survivor Token, Bullrun Ecosystem. A queen stands beside a golden bull.";
+const { props: mobileArtwork } = getImageProps({
+  src: mobileEntranceArtwork,
+  alt: ENTRANCE_ALT,
+  sizes: "(min-aspect-ratio: 1/2) 100vw, 50dvh",
+});
 
 export function SiteIntro() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -62,14 +68,23 @@ export function SiteIntro() {
         enterSite();
       }}
     >
-      <Image
-        src={entranceArtwork}
-        alt={ENTRANCE_ALT}
-        className="site-intro-artwork"
-        sizes="(min-aspect-ratio: 1672/941) 100vw, 177.69dvh"
-        loading="eager"
-        fetchPriority="high"
-      />
+      <picture>
+        <source
+          media="(max-width: 767px) and (orientation: portrait)"
+          srcSet={mobileArtwork.srcSet}
+          sizes={mobileArtwork.sizes}
+          width={mobileEntranceArtwork.width}
+          height={mobileEntranceArtwork.height}
+        />
+        <Image
+          src={entranceArtwork}
+          alt={ENTRANCE_ALT}
+          className="site-intro-artwork"
+          sizes="(min-aspect-ratio: 1672/941) 100vw, 177.69dvh"
+          loading="eager"
+          fetchPriority="high"
+        />
+      </picture>
       <div className="site-intro-loading" role="status">
         <span>Loading</span>
         <div className="site-intro-progress" aria-hidden="true" />
