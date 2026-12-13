@@ -9,6 +9,8 @@ import mobileHowToBuyBanner from "../../public/images/how-to-buy-survivor-banner
 import queenLetterBanner from "../../public/images/survivor-queen-awino-letter-banner.png";
 import mobileQueenLetterBanner from "../../public/images/survivor-queen-awino-letter-banner-mobile.png";
 import sheChangedTheGameBanner from "../../public/images/she-changed-the-game-banner.png";
+import disclaimerBanner from "../../public/images/survivor-disclaimer-banner.png";
+import mobileDisclaimerBanner from "../../public/images/survivor-disclaimer-banner-mobile.png";
 import {
   ArrowLeftRight,
   ArrowUpRight,
@@ -547,15 +549,10 @@ export function HowToBuyAndFooter({ afterHowToBuy }: { afterHowToBuy?: ReactNode
         </div>
       </section>
 
-      {/* DISCLAIMER SECTION */}
-      <section className="relative pt-4 pb-12 sm:pt-6 sm:pb-16 px-4 sm:px-6 lg:px-8 bg-[#050507]">
-        <div className="relative z-10 max-w-[1320px] mx-auto text-center">
-          <LuxuryReveal direction="up" delay={0.1}>
-            <div className="klw-disc">
-              <h3 className="klw-disc-title">Disclaimer</h3>
-              <p>{DISCLAIMER_TEXT}</p>
-            </div>
-          </LuxuryReveal>
+      <section className="disclaimer-banner relative" aria-label="Disclaimer">
+        <ResponsiveBanner desktop={disclaimerBanner} mobile={mobileDisclaimerBanner} alt="" />
+        <div className="disclaimer-banner-copy">
+          <p>{DISCLAIMER_TEXT}</p>
         </div>
       </section>
 

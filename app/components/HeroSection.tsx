@@ -2,14 +2,14 @@
 
 import { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
-import welcomeHero from "../../public/images/survivor-welcome-hero.png";
+import welcomeHero from "../../public/images/survivor-welcome-hero-preview.png";
 import welcomeHeroMobile from "../../public/images/survivor-welcome-hero-mobile.png";
 import { CONTRACT_ADDRESS, SURVIVOR_LINKS } from "../data/survivorContent";
 import "./HeroSection.css";
 
 const { props: { alt: heroAlt, ...heroImageProps } } = getImageProps({
   src: welcomeHero,
-  alt: "Welcome to Survivor.ws, Home of the Queens. Five crowned women in gold armor. Success is all we know. Empower women, build wealth, create opportunity, achieve financial freedom, generate generational wealth.",
+  alt: "Welcome to Survivor.ws, Home of the Queens. Empowered women build a future of financial freedom.",
   sizes: "100vw",
   className: "queens-hero-artwork",
   fetchPriority: "high",
@@ -74,8 +74,6 @@ export function HeroSection() {
           <img {...heroImageProps} alt={heroAlt} />
         </picture>
 
-        {/* Buttons sit over the three empty purple pills in the artwork on
-            desktop and on the mobile artwork's own pills on phones. */}
         <div className="queens-hero-actions">
           <a
             href={SURVIVOR_LINKS.uniswap}
@@ -83,7 +81,7 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className="queens-hero-btn queens-hero-btn--buy"
           >
-            BUY SURVIVOR
+            <span>BUY SURVIVOR</span>
           </a>
           <button
             type="button"
@@ -91,8 +89,9 @@ export function HeroSection() {
             onClick={copyAddress}
             title={CONTRACT_ADDRESS}
             aria-label={`Copy contract address ${CONTRACT_ADDRESS}`}
+            data-copied={copyStatus === "copied" ? "true" : undefined}
           >
-            {copyStatus === "copied" ? "COPIED" : "COPY CONTRACT"}
+            <span>{copyStatus === "copied" ? "COPIED" : "COPY CONTRACT"}</span>
           </button>
           <a
             href={SURVIVOR_LINKS.dextools}
@@ -100,7 +99,7 @@ export function HeroSection() {
             rel="noopener noreferrer"
             className="queens-hero-btn queens-hero-btn--dextools"
           >
-            DEXTOOLS
+            <span>DEXTOOLS</span>
           </a>
         </div>
 
