@@ -14,7 +14,7 @@ const ENTRANCE_ALT = "Survivor Bullrun Women Token entrance artwork featuring a 
 const { props: mobileArtwork } = getImageProps({
   src: mobileEntranceArtwork,
   alt: ENTRANCE_ALT,
-  sizes: "(min-aspect-ratio: 864/1821) 47.45vh, 100vw",
+  sizes: "(min-aspect-ratio: 864/1821) 100vw, 47.45vh",
 });
 
 export function SiteIntro() {
@@ -83,22 +83,22 @@ export function SiteIntro() {
             src={entranceArtwork}
             alt={ENTRANCE_ALT}
             className="site-intro-artwork"
-            sizes="(min-aspect-ratio: 1672/941) 177.69vh, 100vw"
+            sizes="(min-aspect-ratio: 1672/941) 100vw, 177.69vh"
             loading="eager"
             fetchPriority="high"
           />
         </picture>
-        <svg className="site-intro-ring site-intro-ring--desktop" viewBox="0 0 1672 941" aria-hidden="true">
+        <svg className="site-intro-ring site-intro-ring--desktop" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
           <circle cx="815" cy="221" r="282" pathLength="100" vectorEffect="non-scaling-stroke" />
         </svg>
-        <svg className="site-intro-ring site-intro-ring--mobile" viewBox="0 0 864 1821" aria-hidden="true">
+        <svg className="site-intro-ring site-intro-ring--mobile" viewBox="0 0 864 1821" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <circle cx="432" cy="476" r="217" pathLength="100" vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
-      <button className="site-intro-enter" type="button" onClick={enterSite}>
-        Enter site
-      </button>
-      <div className="site-intro-progress" aria-hidden="true" />
+      <div className="site-intro-loading" role="status">
+        <span>Loading</span>
+        <div className="site-intro-progress" aria-hidden="true" />
+      </div>
     </dialog>
   );
 }
