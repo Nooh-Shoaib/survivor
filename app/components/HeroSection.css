@@ -32,16 +32,17 @@
   overflow-wrap: anywhere;
 }
 
+/* Desktop: three buttons laid over the empty purple pills in the artwork
+   (pills centred at ~26.3%, 49.1%, 71.8% across, ~83.5% down). */
 .queens-hero-actions {
   display: contents;
 }
 
 .queens-hero-btn {
   position: absolute;
-  top: var(--hero-button-y);
-  left: 61.75%;
-  width: 36.7%;
-  height: 9.4%;
+  top: 83.5%;
+  width: 16.4%;
+  height: 6.6%;
   transform: translate(-50%, -50%);
   display: inline-flex;
   align-items: center;
@@ -73,7 +74,7 @@
 }
 
 .queens-hero-btn--buy {
-  --hero-button-y: 59.3%;
+  left: 26.3%;
   color: #ffd54a;
 }
 
@@ -83,7 +84,7 @@
 }
 
 .queens-hero-btn--copy {
-  --hero-button-y: 38.4%;
+  left: 49.1%;
   color: #fff4d6;
 }
 
@@ -93,7 +94,7 @@
 }
 
 .queens-hero-btn--dextools {
-  --hero-button-y: 49%;
+  left: 71.8%;
   color: #ffffff;
   text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 229, 255, 0.75);
 }
@@ -132,26 +133,5 @@
 
   .queens-hero-copy-error {
     top: 71%;
-  }
-}
-
-/* Desktop preview artwork includes the button labels. */
-@media (min-width: 768px) {
-  .queens-hero-btn:hover {
-    transform: translate(-50%, -50%);
-    box-shadow: 0 0 1.15rem #ffe4a7;
-  }
-
-  .queens-hero-btn span {
-    opacity: 0;
-  }
-
-  .queens-hero-btn[data-copied="true"] {
-    background: linear-gradient(#532394, #200238);
-    box-shadow: inset 0 0 0 2px #f3c976;
-  }
-
-  .queens-hero-btn[data-copied="true"] span {
-    opacity: 1;
   }
 }

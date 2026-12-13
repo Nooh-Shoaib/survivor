@@ -1,7 +1,7 @@
 import { SectionFireworks } from "./SectionFireworks";
 import Image from "next/image";
 import { Globe, Venus } from "lucide-react";
-import portrait from "../../public/images/newimg.png";
+import portrait from "../../public/images/survivor-fact-check-portrait.png";
 import { TOKEN_DEDICATION_LINES } from "../data/survivorContent";
 import { SectionTitleStrip } from "./MotionPrimitives";
 import "./TokenDedication.css";
